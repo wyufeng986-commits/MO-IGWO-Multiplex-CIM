@@ -1,0 +1,12 @@
+dataset,run,param,level,unique_evals,runtime_s,hv,igd,n_nd
+Oryctolagus,5,default,"default",2000,4.0317261,0.6529383828,0,11
+Oryctolagus,5,Kcand,"K=8",2000,4.2056362,0.65002800775,0.003675331,11
+Oryctolagus,5,Kcand,"K=32",2000,3.8905501,0.6529383828,0,11
+Oryctolagus,5,popSize,"pop=20",2000,3.5061506,0.6529383828,0,11
+Oryctolagus,5,popSize,"pop=80",2000,3.4492453,0.6503324403,0.00236903863636364,11
+Oryctolagus,5,archiveSize,"Na=50",2000,3.9777671,0.6529383828,0,11
+Oryctolagus,5,archiveSize,"Na=200",2000,3.4997837,0.6529383828,0,11
+Oryctolagus,5,pCrossRange,"pc=[0.5,0.2]",2000,3.4926105,0.6529383828,0,11
+Oryctolagus,5,pCrossRange,"pc=[0.8,0.4]",2000,3.7489152,0.6529383828,0,11
+Oryctolagus,5,wLeaders,"w=unif",2000,3.4271939,0.6529383828,0,11
+Oryctolagus,5,wLeaders,"w=0.7/0.2/0.1",2000,3.5813409,0.6529383828,0,11

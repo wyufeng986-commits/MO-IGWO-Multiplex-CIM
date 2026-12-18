@@ -19,6 +19,7 @@ plt.rcParams.update({
     "mathtext.rm": "Times New Roman",
     "mathtext.it": "Times New Roman:italic",
     "mathtext.bf": "Times New Roman:bold",
+    "mathtext.bfit": "Times New Roman:bold:italic",
     "mathtext.cal": "Times New Roman:italic",
     "mathtext.default": "it",
     "font.size": 12,
@@ -59,7 +60,7 @@ def fmt_p(p):
 DIR4 = [("CKM_Peoria", "CKM-Peoria"), ("Oryctolagus", "Oryctolagus"),
         ("CElegans", r"\textit{C.\ elegans}"), ("Plasmodium", "Plasmodium")]
 DIR4_FIG = [("CKM_Peoria", "CKM-Peoria"), ("Oryctolagus", "Oryctolagus"),
-            ("CElegans", r"$\mathit{C.\ elegans}$"), ("Plasmodium", "Plasmodium")]
+            ("CElegans", r"$\mathbfit{C.\ elegans}$"), ("Plasmodium", "Plasmodium")]
 
 # =========================================================================
 # 1. CKM-Peoria row for Main Tables 4, 5, 6 (30 runs, Holm m=36->40? note: per-table!)
@@ -100,7 +101,7 @@ VAR_LABEL = {
     "v4_full": "Full", "v4_noTrace": "w/o Trace", "v4_noHVGap": "w/o HV-gap",
     "v4_noCross": "w/o Recomb.", "v4_noInitPrior": "w/o Prior-init", "v4_noLongRange": "w/o Long-rng.",
 }
-VAR_COLORS = ["#C0392B", "#2E86C1", "#28B463", "#D68910", "#884EA0", "#7F8C8D"]
+VAR_COLORS = ["#D55E00", "#5D8AA8", "#5D8AA8", "#5D8AA8", "#5D8AA8", "#5D8AA8"]
 
 abl_stats = []
 for dkey, _ in DIR4:
@@ -131,8 +132,9 @@ for idx_a, (ax, tag, (dkey, dlab)) in enumerate(zip(axes.flat, tags, DIR4_FIG)):
     means = [sub[sub["algorithm"] == v]["hv"].mean() for v in VAR_ORDER]
     stds = [sub[sub["algorithm"] == v]["hv"].std(ddof=1) for v in VAR_ORDER]
     xs = np.arange(len(VAR_ORDER))
-    ax.bar(xs, means, yerr=stds, capsize=3.0, width=0.64, color=VAR_COLORS, edgecolor="black", linewidth=0.6, error_kw=dict(lw=0.85))
-    ax.axhline(means[0], color="#C0392B", linestyle="--", linewidth=0.9, alpha=0.65)
+    ax.set_facecolor("#FBFBFA")
+    ax.bar(xs, means, yerr=stds, capsize=3.0, width=0.62, color=VAR_COLORS, alpha=0.88, edgecolor="#333333", linewidth=0.65, error_kw=dict(lw=0.85, ecolor="#333333"))
+    ax.axhline(means[0], color="#D55E00", linestyle="--", linewidth=0.95, alpha=0.70)
     for i, v in enumerate(VAR_ORDER[1:], start=1):
         sr = ast[(ast["dataset"] == dkey) & (ast["algorithm"] == v) & (ast["metric"] == "hv")].iloc[0]
         if sr["p_rs_holm"] < 0.05 and sr["gain"] > 0:
@@ -178,11 +180,12 @@ for idx, (dkey, dlab) in enumerate(DIR4):
     if idx < 3: print(r"\midrule")
 
 # =========================================================================
-# 3. SENSITIVITY (CKM-Peoria, C. elegans, Plasmodium)
+# 3. SENSITIVITY (CKM-Peoria, Oryctolagus, C. elegans, Plasmodium)
 # =========================================================================
 print("\n================ 2. SENSITIVITY (fig06_sensitivity) ================")
 sens_raw = pd.concat([
     pd.read_csv(os.path.join(CKM, "sensitivity_all_runs.csv")),
+    pd.read_csv(os.path.join(REV2, "sensitivity", "Oryctolagus", "all_runs.csv")),
     pd.read_csv(os.path.join(V4, "sensitivity", "sensitivity_all_datasets.csv")),
 ], ignore_index=True)
 LEVEL_ORDER = [
@@ -193,16 +196,20 @@ LEVEL_ORDER = [
     ("pCrossRange", "pc=[0.5,0.2]", r"$p_c\,[0.5,0.2]$"), ("pCrossRange", "pc=[0.8,0.4]", r"$p_c\,[0.8,0.4]$"),
     ("wLeaders", "w=0.7/0.2/0.1", r"$w\,0.7/0.2/0.1$"), ("wLeaders", "w=unif", r"$w\,\mathrm{unif.}$"),
 ]
-fig, axes = plt.subplots(3, 1, figsize=(6.14, 6.6), sharex=True, constrained_layout=True)
-sens_ds = [("CKM_Peoria", "(a) CKM-Peoria"), ("CElegans", r"(b) $\mathit{C.\ elegans}$"), ("Plasmodium", "(c) Plasmodium")]
+fig, axes = plt.subplots(4, 1, figsize=(6.14, 7.6), sharex=True, constrained_layout=True)
+sens_ds = [
+    ("CKM_Peoria", "(a) CKM-Peoria"),
+    ("Oryctolagus", "(b) Oryctolagus"),
+    ("CElegans", r"(c) $\mathbfit{C.\ elegans}$"),
+    ("Plasmodium", "(d) Plasmodium"),
+]
 for idx_s, (ax, (dkey, dlab)) in enumerate(zip(axes, sens_ds)):
     sub = sens_raw[sens_raw["dataset"] == dkey]
     ys, es, labs = [], [], []
     for p, lv, lb in LEVEL_ORDER:
         vals = sub[(sub["param"] == p) & (sub["level"] == lv)]["hv"].to_numpy(float)
         ys.append(vals.mean()); es.append(vals.std(ddof=1)); labs.append(lb)
-    if dkey == "CKM_Peoria":
-        print(f"  CKM-Peoria sensitivity HV: default={ys[0]:.4f}+/-{es[0]:.4f}, min={min(ys):.4f}, max={max(ys):.4f}")
+    print(f"  {dkey:12s} sensitivity HV: default={ys[0]:.4f}+/-{es[0]:.4f}, min={min(ys):.4f}, max={max(ys):.4f}")
     xs = np.arange(len(ys))
     ax.axhspan(ys[0] - es[0], ys[0] + es[0], color="#FADBD8", alpha=0.45, zorder=0)
     ax.axhline(ys[0], color="#C0392B", linestyle="--", linewidth=1.0, zorder=1)
@@ -210,7 +217,7 @@ for idx_s, (ax, (dkey, dlab)) in enumerate(zip(axes, sens_ds)):
     for i in range(len(ys)):
         ax.errorbar(xs[i], ys[i], yerr=es[i], fmt="o", color=colors[i], ms=5.5, capsize=3, lw=1.1, zorder=3)
     ax.set_xticks(xs)
-    if idx_s == 2: ax.set_xticklabels(labs, rotation=32, ha="right", fontsize=10.0)
+    if idx_s == 3: ax.set_xticklabels(labs, rotation=32, ha="right", fontsize=10.0)
     ax.tick_params(axis="y", labelsize=10.5)
     ax.set_ylabel("Normalized HV", fontsize=12)
     ax.set_title(dlab, loc="left", fontweight="bold", fontsize=12, pad=4)
@@ -292,3 +299,4 @@ for i, (dkey, dlab) in enumerate(DIR4):
         sc_tex = r["sc"].replace("_", r"\_")
         print(f"{pref}{sc_tex} & ${r['wstr']}$ & $\\mathbf{{{r['ahv']:.4f} \\pm {r['ahvs']:.4f}}}$ & ${r['bhv']:.4f} \\pm {r['bhvs']:.4f}$ & ${r['dhv']:+.4f}$ & ${r['aigd']:.4f}$ / ${r['bigd']:.4f}$ \\\\")
     if i < 3: print(r"\midrule")
+

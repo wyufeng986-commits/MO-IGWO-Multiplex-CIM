@@ -229,14 +229,14 @@ for di = 1:size(specs, 1)
         mcT = uint32(randi([1, intmax('int32')-1], mcTest, 1));
         initSets = make_shared_init(A_eff, S_neg, out_deg, N, k, popSize);
 
-        archs = cell(1, 5); ue = zeros(1, 5);
+        archs = cell(1, 5); ue = zeros(1, 5); rt = zeros(1, 5);
         rng(seed+1, 'twister');
         o = struct('popSize', popSize, 'MC', mcSearch, 'mcSeeds', mcS, 'useAsync', 1, 'initSets', initSets);
         [archs{1}, st] = MO_IGWO_v4(A_ml, w_l, S_neg, out_deg, k, Bcut, archiveSize, o);
-        ue(1) = st.evals;
+        ue(1) = st.evals; rt(1) = st.runtime_s;
         for ai = 2:5
             rng(seed+ai, 'twister');
-            [archs{ai}, ue(ai), ~, ~] = run_cont(algs{ai}, rp, ci, av, N, k, S_neg, out_deg, popSize, Bcut, archiveSize, contMaxIter, mcS, 1);
+            [archs{ai}, ue(ai), ~, rt(ai)] = run_cont(algs{ai}, rp, ci, av, N, k, S_neg, out_deg, popSize, Bcut, archiveSize, contMaxIter, mcS, 1);
         end
         tc = containers.Map('KeyType','char','ValueType','any');
         Fs = cell(1, 5); pooled = zeros(0, 2);
@@ -245,11 +245,11 @@ for di = 1:size(specs, 1)
             pooled = [pooled; Fs{ai}]; %#ok<AGROW>
         end
         m = compute_metrics_all(Fs, pooled);
-        rows = cell(5, 6);
+        rows = cell(5, 8);
         for ai = 1:5
-            rows(ai, :) = {dsName, Bcut, r, algs{ai}, ue(ai), m.hv(ai)};
+            rows(ai, :) = {dsName, Bcut, r, algs{ai}, ue(ai), rt(ai), m.hv(ai), m.igd(ai)};
         end
-        writetable(cell2table(rows, 'VariableNames', {'dataset','B_cut','run','algorithm','unique_evals','hv'}), rc);
+        writetable(cell2table(rows, 'VariableNames', {'dataset','B_cut','run','algorithm','unique_evals','runtime_s','hv','igd'}), rc);
     end
     fprintf('  %s (B=%d) done.\n', dsName, Bcut);
 end
