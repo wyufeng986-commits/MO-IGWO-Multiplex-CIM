@@ -1,0 +1,3 @@
+dataset,scenario,ko_ratio,use_async,k_O,run,algorithm,unique_evals,runtime_s,hv,igd
+Oryctolagus,ko_1.0_sync,1,0,7,7,MO_IGWO_v4,2000,3.9231463,0.640398013,0.0053539949090909
+Oryctolagus,ko_1.0_sync,1,0,7,7,NSGA2,1792,8.8260587,0.61619403885,0.0463051330745641

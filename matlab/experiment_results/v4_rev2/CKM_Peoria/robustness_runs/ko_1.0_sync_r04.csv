@@ -1,0 +1,3 @@
+dataset,scenario,ko_ratio,use_async,k_O,run,algorithm,unique_evals,runtime_s,hv,igd
+CKM_Peoria,ko_1.0_sync,1,0,6,4,MO_IGWO_v4,2000,3.9950363,0.701851430446058,0.00262867027894631
+CKM_Peoria,ko_1.0_sync,1,0,6,4,NSGA2,1204,7.0042695,0.612554845915912,0.0946231255652431

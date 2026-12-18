@@ -1,0 +1,3 @@
+dataset,scheme,weights,run,algorithm,unique_evals,runtime_s,hv,igd,cov_other
+CSAarhus,sqrt,0.357/0.286/0.358,2,MO_IGWO_v4,2000,3.9816956,0.697967600906186,0,0.272727272727273
+CSAarhus,sqrt,0.357/0.286/0.358,2,NSGA2,576,5.456721,0.638220716533006,0.0502628555908393,1

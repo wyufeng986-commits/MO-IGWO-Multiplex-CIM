@@ -1,0 +1,3 @@
+dataset,scenario,ko_ratio,use_async,k_O,run,algorithm,unique_evals,runtime_s,hv,igd
+Plasmodium,ko_1.0_async,1,1,60,10,MO_IGWO_v4,2000,36.8150883,0.752541989290043,0.0047712281203675
+Plasmodium,ko_1.0_async,1,1,60,10,NSGA2,2000,39.1416934,0.597010880917667,0.119669677612085

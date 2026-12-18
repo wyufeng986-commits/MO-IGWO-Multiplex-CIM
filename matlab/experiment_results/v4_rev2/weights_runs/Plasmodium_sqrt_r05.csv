@@ -1,0 +1,3 @@
+dataset,scheme,weights,run,algorithm,unique_evals,runtime_s,hv,igd,cov_other
+Plasmodium,sqrt,0.939/0.019/0.042,5,MO_IGWO_v4,2000,29.1653271,0.763201719517855,0,0
+Plasmodium,sqrt,0.939/0.019/0.042,5,NSGA2,2000,31.0985164,0.564630470761457,0.151055703557781,1

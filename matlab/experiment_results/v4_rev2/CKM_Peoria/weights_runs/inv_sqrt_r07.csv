@@ -1,0 +1,3 @@
+dataset,scheme,weights,run,algorithm,unique_evals,runtime_s,hv,igd
+CKM_Peoria,inv_sqrt,0.283/0.354/0.363,7,MO_IGWO_v4,2000,4.1205874,0.731724771648307,0.00776502732229868
+CKM_Peoria,inv_sqrt,0.283/0.354/0.363,7,NSGA2,993,6.4895368,0.66933597591606,0.0826208812120157

@@ -1,0 +1,3 @@
+dataset,scheme,weights,run,algorithm,unique_evals,runtime_s,hv,igd,cov_other
+Oryctolagus,inv_sqrt,0.123/0.797/0.080,7,MO_IGWO_v4,2000,2.9568983,0.593711840888067,0,0.727272727272727
+Oryctolagus,inv_sqrt,0.123/0.797/0.080,7,NSGA2,1086,5.9868748,0.565349213691027,0.055979222390084,1

@@ -1,0 +1,7 @@
+dataset,run,algorithm,unique_evals,total_calls,runtime_s,hv,igd,igd_plus,n_nd,cov_alg_v4,cov_v4_alg
+Oryctolagus,10,v4_full,2000,2914,4.5577245,0.6434156977,0,0,11,1,1
+Oryctolagus,10,v4_noTrace,2000,2402,4.7733014,0.6434156977,0,0,11,1,1
+Oryctolagus,10,v4_noCross,2000,5667,4.4822486,0.6434156977,0,0,11,1,1
+Oryctolagus,10,v4_noHVGap,2000,2417,3.9578685,0.6434156977,0,0,11,1,1
+Oryctolagus,10,v4_noLongRange,2000,2964,4.2774498,0.6434156977,0,0,11,1,1
+Oryctolagus,10,v4_noInitPrior,2000,3307,4.3646602,0.6434156977,0,0,11,1,1

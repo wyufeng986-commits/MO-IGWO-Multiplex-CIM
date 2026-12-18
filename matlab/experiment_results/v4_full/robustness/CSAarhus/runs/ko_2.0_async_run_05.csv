@@ -1,0 +1,3 @@
+dataset,scenario,ko_ratio,use_async,k_O,run,algorithm,unique_evals,runtime_s,hv,igd
+CSAarhus,ko_2.0_async,2,1,6,5,MO_IGWO_v4,2000,4.9724307,0.672549070581844,0.0
+CSAarhus,ko_2.0_async,2,1,6,5,NSGA2,372,7.0421353,0.63775609424835,0.0326362347719644

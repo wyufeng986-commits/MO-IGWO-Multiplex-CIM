@@ -1,0 +1,6 @@
+method,f1,f2,seeds
+Degree,7.874,101,21;26;34
+Closeness,7.874,101,21;26;34
+Betweenness,6.117,96,21;23;34
+PageRank,7.874,101,21;26;34
+KShell,3.556,29,1;2;3

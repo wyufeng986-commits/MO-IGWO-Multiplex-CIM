@@ -1,0 +1,3 @@
+dataset,scenario,ko_ratio,use_async,k_O,run,algorithm,unique_evals,runtime_s,hv,igd
+CElegans,ko_1.0_sync,1,0,14,4,MO_IGWO_v4,2000,12.0150358,0.653023143681847,0.0062573998414578
+CElegans,ko_1.0_sync,1,0,14,4,NSGA2,2000,15.2820037,0.493850314919995,0.172960079239602

@@ -1,0 +1,3 @@
+dataset,scheme,weights,run,algorithm,unique_evals,runtime_s,hv,igd,cov_other
+Oryctolagus,equal,0.333/0.333/0.333,1,MO_IGWO_v4,2000,3.2229481,0.600027733755943,0,0.909090909090909
+Oryctolagus,equal,0.333/0.333/0.333,1,NSGA2,1906,7.134111,0.598205229793978,0.00967599409826615,1

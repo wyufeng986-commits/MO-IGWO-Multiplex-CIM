@@ -1,0 +1,3 @@
+dataset,scheme,weights,run,algorithm,unique_evals,runtime_s,hv,igd,cov_other
+CElegans,equal,0.333/0.333/0.333,3,MO_IGWO_v4,2000,10.3648862,0.609552378091341,0,0
+CElegans,equal,0.333/0.333/0.333,3,NSGA2,2000,12.7453554,0.493402390480185,0.1077031100503,1
