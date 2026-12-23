@@ -1,0 +1,11 @@
+dataset,ref_type,N,kP,C_min,C_max,ref_size,hv_fixed,max_sigma_P
+Dolphins,exact_true_pareto_front,62,3,3,29,24,0.248838,15.699
+NetScience,independent_empirical_reference_front,379,19,19,199,108,0.242023,87.941
+WS200,independent_empirical_reference_front,200,10,323,390,28,0.262203,42.303
+ER200,independent_empirical_reference_front,200,10,150,305,63,0.174061,29.98
+BA200,independent_empirical_reference_front,200,10,90,352,79,0.133555,18.336
+CSAarhus,exact_true_pareto_front,61,3,7,101,34,0.17401,8.999
+Oryctolagus,independent_empirical_reference_front,144,7,0,12,11,0.125088,11.618
+CElegans,independent_empirical_reference_front,279,14,64,572,128,0.19143,50.173
+Plasmodium,independent_empirical_reference_front,1203,60,0,415,202,0.215127,231.622
+CKM_Peoria,independent_empirical_reference_front,117,6,0,70,44,0.195894,20.062

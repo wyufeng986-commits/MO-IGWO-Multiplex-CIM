@@ -1,0 +1,38 @@
+=== STAGE 4B: NEGATIVE-SEED ROBUSTNESS START: 2026-12-19 11:29:10 ===
+
+[NEG] CKM_Peoria | N1_top_outdeg (kP=6, kN=6)
+  done 50/50 in 284.0 s
+
+[NEG] CKM_Peoria | N2_random (kP=6, kN=6)
+  done 50/50 in 285.4 s
+
+[NEG] CKM_Peoria | N3_betweenness (kP=6, kN=6)
+  done 50/50 in 274.8 s
+
+[NEG] Oryctolagus | N1_top_outdeg (kP=7, kN=7)
+  done 50/50 in 225.5 s
+
+[NEG] Oryctolagus | N2_random (kP=7, kN=7)
+  done 50/50 in 212.9 s
+
+[NEG] Oryctolagus | N3_betweenness (kP=7, kN=7)
+  done 50/50 in 214.3 s
+
+[NEG] CElegans | N1_top_outdeg (kP=14, kN=14)
+  done 50/50 in 641.6 s
+
+[NEG] CElegans | N2_random (kP=14, kN=14)
+  done 50/50 in 758.6 s
+
+[NEG] CElegans | N3_betweenness (kP=14, kN=14)
+  done 50/50 in 644.5 s
+
+[NEG] Plasmodium | N1_top_outdeg (kP=60, kN=60)
+  done 50/50 in 1856.1 s
+
+[NEG] Plasmodium | N2_random (kP=60, kN=60)
+  done 50/50 in 2116.4 s
+
+[NEG] Plasmodium | N3_betweenness (kP=60, kN=60)
+  done 50/50 in 1900.7 s
+=== STAGE 4B COMPLETE in 9420.7 s (157.0 min) ===

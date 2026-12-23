@@ -1,0 +1,32 @@
+=== STAGE 5: TRACE MECHANISM VALIDATION START: 2026-12-19 14:19:13 ===
+
+--- PART A & C1: Attribution & Frontier Correlation (R=500) ---
+  [A+C1] CKM_Peoria: 40 sets (240 pairs) done in 4.9 s
+  [A+C1] Oryctolagus: 35 sets (245 pairs) done in 2.2 s
+  [A+C1] CElegans: 20 sets (280 pairs) done in 8.5 s
+  [A+C1] Plasmodium: 10 sets (600 pairs) done in 40.0 s
+  Saved D:\学术论文写作\多层网络多目标优化\MO_IGWO_Project\Revised\Tables\Attribution_Marginal_Correlation.csv and D:\学术论文写作\多层网络多目标优化\MO_IGWO_Project\Revised\Tables\Frontier_Exposure_Analysis.csv
+
+--- PART B + C2: 2x2 Trace Ablation (30 runs x 4 variants x 4 nets = 480 tasks) ---
+
+[ABL] CKM_Peoria (N=117, k=6, seedBase=20331218)
+  CKM_Peoria progress: run 10/30 (40/120 files), elapsed 185.9 s
+  CKM_Peoria progress: run 20/30 (80/120 files), elapsed 370.9 s
+  CKM_Peoria progress: run 30/30 (120/120 files), elapsed 555.0 s
+
+[ABL] Oryctolagus (N=144, k=7, seedBase=20331217)
+  Oryctolagus progress: run 10/30 (40/120 files), elapsed 142.0 s
+  Oryctolagus progress: run 20/30 (80/120 files), elapsed 282.7 s
+  Oryctolagus progress: run 30/30 (120/120 files), elapsed 421.3 s
+
+[ABL] CElegans (N=279, k=14, seedBase=20341217)
+  CElegans progress: run 10/30 (40/120 files), elapsed 499.4 s
+  CElegans progress: run 20/30 (80/120 files), elapsed 1003.2 s
+  CElegans progress: run 30/30 (120/120 files), elapsed 1504.9 s
+
+[ABL] Plasmodium (N=1203, k=60, seedBase=20351217)
+  Plasmodium progress: run 10/30 (40/120 files), elapsed 1470.3 s
+  Plasmodium progress: run 20/30 (80/120 files), elapsed 2935.3 s
+  Plasmodium progress: run 30/30 (120/120 files), elapsed 4402.5 s
+
+=== STAGE 5 COMPLETE in 6939.8 s (115.7 min) ===

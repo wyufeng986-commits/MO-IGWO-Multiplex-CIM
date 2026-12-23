@@ -1,0 +1,15 @@
+suite,dataset,n_run_csv,n_front_csv,algorithms
+v4_full/main,BA200,30,210,MO_IGWO_v4;RandomSwap;NSGA2;MOPSO;MOGWO;MOEAD
+v4_full/main,CElegans,30,210,MO_IGWO_v4;RandomSwap;NSGA2;MOPSO;MOGWO;MOEAD
+v4_full/main,CSAarhus,30,210,MO_IGWO_v4;RandomSwap;NSGA2;MOPSO;MOGWO;MOEAD
+v4_full/main,Dolphins,30,210,MO_IGWO_v4;RandomSwap;NSGA2;MOPSO;MOGWO;MOEAD
+v4_full/main,ER200,30,210,MO_IGWO_v4;RandomSwap;NSGA2;MOPSO;MOGWO;MOEAD
+v4_full/main,NetScience,30,210,MO_IGWO_v4;RandomSwap;NSGA2;MOPSO;MOGWO;MOEAD
+v4_full/main,Oryctolagus,30,210,MO_IGWO_v4;RandomSwap;NSGA2;MOPSO;MOGWO;MOEAD
+v4_full/main,Plasmodium,30,210,MO_IGWO_v4;RandomSwap;NSGA2;MOPSO;MOGWO;MOEAD
+v4_full/main,WS200,30,210,MO_IGWO_v4;RandomSwap;NSGA2;MOPSO;MOGWO;MOEAD
+v4_full/main,main_all_datasets.csv,0,0,
+v4_rev2/CKM_Peoria,CKM_Peoria,30,150,MO_IGWO_v4;MOPSO;MOGWO;NSGA2;MOEAD
+v4_full/ablation,CElegans;CSAarhus;Oryctolagus;Plasmodium,-1,-1,see_subfolders
+v4_full/sensitivity,CElegans;CSAarhus;Plasmodium,-1,-1,see_subfolders
+v4_full/robustness,CElegans;CSAarhus;Oryctolagus;Plasmodium,-1,-1,see_subfolders

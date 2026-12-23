@@ -1,0 +1,7 @@
+Highlights
+
+- Competitive seeding balances positive spread and deployment cost.
+- MO-IGWO searches fixed-cardinality seed sets using diffusion traces.
+- MO-IGWO improves fixed-reference hypervolume and IGD over four baselines.
+- MO-IGWO achieves the lowest mean IGD+ on all ten networks.
+- MO-IGWO attains the highest mean maximum positive spread on all ten networks.

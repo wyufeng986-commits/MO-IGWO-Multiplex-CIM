@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or dataset archive, please cite it as below."
-title: "Trace-Guided Discrete MO-IGWO for Competitive Influence Maximization on Directed Multiplex Networks"
+title: "Competitive influence maximization on directed multi-layer networks using a multi-objective improved grey wolf optimizer"
 version: 1.0.0
 date-released: 2026-12-18
 license: MIT

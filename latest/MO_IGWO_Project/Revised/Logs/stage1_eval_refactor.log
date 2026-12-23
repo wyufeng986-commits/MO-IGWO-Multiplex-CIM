@@ -1,0 +1,15 @@
+=== STAGE 1: EVALUATION SYSTEM REFACTOR ===
+Start: 2026-12-18 20:17:43
+=== STAGE 1 UNIT TESTS ===
+  [PASS] 1. HV exact geometry & dominated-point invariance
+  [PASS] 2. IGD/IGD+/GD/GD+/Spacing/SetCoverage identities
+  [PASS] 3. Fixed normalization bounds & degenerate handling
+         Stripped self-loops in Oryctolagus: [2 0 1] (new nnz=[40 1 99], Cmin=0, Cmax=12)
+         Stripped self-loops in CElegans   : [3 0 0] (new nnz=[1027 1639 3193], Cmin=64, Cmax=572)
+         Stripped self-loops in Plasmodium : [61 0 1] (new nnz=[2454 1 4], Cmin=0, Cmax=415)
+  [PASS] 4. All 10 datasets loop-free, column-normalized, valid bounds
+  [PASS] 5. Multilayer-vs-effective incoming influence equivalence (max err=2.22e-16)
+=== ALL STAGE 1 UNIT TESTS PASSED ===
+正在使用 'Processes' 配置文件启动并行池(parpool)...
+保留 ID 为 30 的作业，因为它们包含崩溃转储文件。
+您可以使用 'delete(myCluster.Jobs)' 来删除使用配置文件 Processes 创建的所有作业。要创建 'myCluster'，请使用 'myCluster = parcluster('Processes')'。

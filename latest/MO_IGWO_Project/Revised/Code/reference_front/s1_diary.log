@@ -1,0 +1,12 @@
+[EXACT] Dolphins: N=62, k=3, |U|=59, C(|U|,k)=32509, R_ref=1000, seed=20269901
+  [EXACT Dolphins] 8127/32509 (25.0%) elapsed=43.3s
+  [EXACT Dolphins] 16255/32509 (50.0%) elapsed=93.2s
+  [EXACT Dolphins] 24382/32509 (75.0%) elapsed=136.0s
+  [EXACT Dolphins] 32509/32509 (100.0%) elapsed=182.5s
+[EXACT] Dolphins done in 182.5 s | True PF size = 24 | Fixed-bound HV = 0.248838 | max sigma_P = 15.699 (g2=28)
+[EXACT] CSAarhus: N=61, k=3, |U|=58, C(|U|,k)=30856, R_ref=1000, seed=20269901
+  [EXACT CSAarhus] 7714/30856 (25.0%) elapsed=41.2s
+  [EXACT CSAarhus] 15428/30856 (50.0%) elapsed=85.1s
+  [EXACT CSAarhus] 23142/30856 (75.0%) elapsed=126.3s
+  [EXACT CSAarhus] 30856/30856 (100.0%) elapsed=167.3s
+[EXACT] CSAarhus done in 167.3 s | True PF size = 34 | Fixed-bound HV = 0.174010 | max sigma_P = 8.999 (g2=96)

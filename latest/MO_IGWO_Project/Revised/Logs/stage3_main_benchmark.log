@@ -1,0 +1,62 @@
+=== STAGE 3 SMART CRN-PAIRED MAIN BENCHMARK START: 2026-12-18 21:34:55 ===
+
+  Pending tasks: 60 / 60
+[MAIN] Dolphins done in 295.4 s (4.9 min)
+
+  Pending tasks: 60 / 60
+[MAIN] CSAarhus done in 286.8 s (4.8 min)
+
+  Pending tasks: 60 / 60
+[MAIN] WS200 done in 561.3 s (9.4 min)
+
+  Pending tasks: 60 / 60
+[MAIN] ER200 done in 533.5 s (8.9 min)
+
+  Pending tasks: 60 / 60
+[MAIN] BA200 done in 525.3 s (8.8 min)
+
+  Pending tasks: 60 / 60
+[MAIN] NetScience done in 759.6 s (12.7 min)
+
+  Pending tasks: 90 / 90
+[MAIN] CKM_Peoria done in 414.2 s (6.9 min)
+
+  Pending tasks: 240 / 240
+  [Oryctolagus] 15/240 done (last: r02 MOGWO HV=0.12373 IGD=0.00809 3.4s)
+  [Oryctolagus] 30/240 done (last: r04 MOPSO HV=0.12243 IGD=0.04576 3.5s)
+  [Oryctolagus] 45/240 done (last: r06 NSGA2 HV=0.12388 IGD=0.00807 7.3s)
+  [Oryctolagus] 105/240 done (last: r14 MO_IGWO_v4 HV=0.12506 IGD=0.00010 3.2s)
+  [Oryctolagus] 120/240 done (last: r15 MOEAD HV=0.11932 IGD=0.05425 1.9s)
+  [Oryctolagus] 135/240 done (last: r17 MOGWO HV=0.12376 IGD=0.00096 3.2s)
+  [Oryctolagus] 150/240 done (last: r19 MOPSO HV=0.12359 IGD=0.00114 3.4s)
+  [Oryctolagus] 165/240 done (last: r21 NSGA2 HV=0.12436 IGD=0.00065 6.8s)
+  [Oryctolagus] 225/240 done (last: r29 MO_IGWO_v4 HV=0.12457 IGD=0.00043 3.2s)
+  [Oryctolagus] 240/240 done (last: r30 MOEAD HV=0.12004 IGD=0.07656 2.9s)
+[MAIN] Oryctolagus done in 910.9 s (15.2 min)
+
+  Pending tasks: 240 / 240
+  [CElegans] 15/240 done (last: r02 MOGWO HV=0.13685 IGD=0.07686 9.2s)
+  [CElegans] 30/240 done (last: r04 MOPSO HV=0.13853 IGD=0.11081 9.4s)
+  [CElegans] 45/240 done (last: r06 NSGA2 HV=0.15206 IGD=0.05299 11.4s)
+  [CElegans] 105/240 done (last: r14 MO_IGWO_v4 HV=0.18644 IGD=0.00752 10.0s)
+  [CElegans] 120/240 done (last: r15 MOEAD HV=0.15032 IGD=0.06846 10.3s)
+  [CElegans] 135/240 done (last: r17 MOGWO HV=0.13676 IGD=0.10136 9.6s)
+  [CElegans] 150/240 done (last: r19 MOPSO HV=0.13539 IGD=0.08725 9.5s)
+  [CElegans] 165/240 done (last: r21 NSGA2 HV=0.15275 IGD=0.05562 11.6s)
+  [CElegans] 225/240 done (last: r29 MO_IGWO_v4 HV=0.18564 IGD=0.00670 9.9s)
+  [CElegans] 240/240 done (last: r30 MOEAD HV=0.14675 IGD=0.07149 9.9s)
+[MAIN] CElegans done in 2657.8 s (44.3 min)
+
+  Pending tasks: 240 / 240
+  [Plasmodium] 15/240 done (last: r02 MOGWO HV=0.13477 IGD=0.12118 27.5s)
+  [Plasmodium] 30/240 done (last: r04 MOPSO HV=0.14025 IGD=0.13398 27.5s)
+  [Plasmodium] 45/240 done (last: r06 NSGA2 HV=0.16667 IGD=0.06034 29.9s)
+  [Plasmodium] 105/240 done (last: r14 MO_IGWO_v4 HV=0.20994 IGD=0.00607 28.0s)
+  [Plasmodium] 120/240 done (last: r15 MOEAD HV=0.12745 IGD=0.18505 28.4s)
+  [Plasmodium] 135/240 done (last: r17 MOGWO HV=0.13224 IGD=0.15934 27.6s)
+  [Plasmodium] 150/240 done (last: r19 MOPSO HV=0.13897 IGD=0.13509 27.2s)
+  [Plasmodium] 165/240 done (last: r21 NSGA2 HV=0.16841 IGD=0.05937 30.0s)
+  [Plasmodium] 225/240 done (last: r29 MO_IGWO_v4 HV=0.20944 IGD=0.00635 27.8s)
+  [Plasmodium] 240/240 done (last: r30 MOEAD HV=0.13467 IGD=0.15711 27.9s)
+[MAIN] Plasmodium done in 7888.6 s (131.5 min)
+=== STAGE 3 COMPLETE in 14839.0 s (247.3 min) ===

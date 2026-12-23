@@ -1,0 +1,100 @@
+=== STAGE 10: LAYER-WEIGHT SENSITIVITY START: 2026-12-21 10:40:58 ===
+datasets=CKM_Peoria | schemes=equal,invsqrt,sqrt | nRuns=1 | B=100
+
+[S10-LW] equal | CKM_Peoria | B=100 | edges=[242 154 147] | weights=[0.333333 0.333333 0.333333] | seedBase=20331218
+  equal CKM_Peoria progress: run 1/1 (4/4 files), elapsed 2.3 s
+  done 4/4 in 2.3 s
+
+[S10-LW] invsqrt | CKM_Peoria | B=100 | edges=[242 154 147] | weights=[0.282755 0.354452 0.362793] | seedBase=20331218
+  invsqrt CKM_Peoria progress: run 1/1 (4/4 files), elapsed 1.5 s
+  done 4/4 in 1.5 s
+
+[S10-LW] sqrt | CKM_Peoria | B=100 | edges=[242 154 147] | weights=[0.388032 0.309542 0.302426] | seedBase=20331218
+  sqrt CKM_Peoria progress: run 1/1 (4/4 files), elapsed 1.6 s
+  done 4/4 in 1.6 s
+
+=== STAGE 10 LAYER-WEIGHT SENSITIVITY COMPLETE in 5.6 s (0.1 min) ===
+=== STAGE 10: LAYER-WEIGHT SENSITIVITY START: 2026-12-21 10:41:48 ===
+datasets=CKM_Peoria | schemes=sqrt | nRuns=1 | B=2000
+
+[S10-LW] sqrt | CKM_Peoria | B=2000 | edges=[242 154 147] | weights=[0.388032 0.309542 0.302426] | seedBase=20331218
+  sqrt CKM_Peoria progress: run 1/1 (4/4 files), elapsed 21.8 s
+  done 4/4 in 21.8 s
+
+=== STAGE 10 LAYER-WEIGHT SENSITIVITY COMPLETE in 22.5 s (0.4 min) ===
+=== STAGE 10: LAYER-WEIGHT SENSITIVITY START: 2026-12-21 10:42:56 ===
+datasets=CKM_Peoria,Oryctolagus,CElegans,Plasmodium | schemes=equal,invsqrt | nRuns=30 | B=2000
+
+[S10-LW] equal | CKM_Peoria | B=2000 | edges=[242 154 147] | weights=[0.333333 0.333333 0.333333] | seedBase=20331218
+  equal CKM_Peoria progress: run 5/30 (20/120 files), elapsed 106.7 s
+  equal CKM_Peoria progress: run 10/30 (40/120 files), elapsed 212.0 s
+  equal CKM_Peoria progress: run 15/30 (60/120 files), elapsed 325.0 s
+  equal CKM_Peoria progress: run 20/30 (80/120 files), elapsed 425.8 s
+  equal CKM_Peoria progress: run 25/30 (100/120 files), elapsed 521.6 s
+  equal CKM_Peoria progress: run 30/30 (120/120 files), elapsed 617.2 s
+  done 120/120 in 617.2 s
+
+[S10-LW] equal | Oryctolagus | B=2000 | edges=[40 1 99] | weights=[0.333333 0.333333 0.333333] | seedBase=20331217
+  equal Oryctolagus progress: run 5/30 (20/120 files), elapsed 73.7 s
+  equal Oryctolagus progress: run 10/30 (40/120 files), elapsed 149.2 s
+  equal Oryctolagus progress: run 15/30 (60/120 files), elapsed 222.5 s
+  equal Oryctolagus progress: run 20/30 (80/120 files), elapsed 296.6 s
+  equal Oryctolagus progress: run 25/30 (100/120 files), elapsed 370.0 s
+  equal Oryctolagus progress: run 30/30 (120/120 files), elapsed 443.2 s
+  done 120/120 in 443.2 s
+
+[S10-LW] equal | CElegans | B=2000 | edges=[1027 1639 3193] | weights=[0.333333 0.333333 0.333333] | seedBase=20341217
+  equal CElegans progress: run 5/30 (20/120 files), elapsed 250.1 s
+  equal CElegans progress: run 10/30 (40/120 files), elapsed 496.4 s
+  equal CElegans progress: run 15/30 (60/120 files), elapsed 749.9 s
+  equal CElegans progress: run 20/30 (80/120 files), elapsed 997.3 s
+  equal CElegans progress: run 25/30 (100/120 files), elapsed 1247.6 s
+  equal CElegans progress: run 30/30 (120/120 files), elapsed 1492.9 s
+  done 120/120 in 1493.0 s
+
+[S10-LW] equal | Plasmodium | B=2000 | edges=[2454 1 4] | weights=[0.333333 0.333333 0.333333] | seedBase=20351217
+  equal Plasmodium progress: run 5/30 (20/120 files), elapsed 585.3 s
+  equal Plasmodium progress: run 10/30 (40/120 files), elapsed 1168.3 s
+  equal Plasmodium progress: run 15/30 (60/120 files), elapsed 1748.5 s
+  equal Plasmodium progress: run 20/30 (80/120 files), elapsed 2329.5 s
+  equal Plasmodium progress: run 25/30 (100/120 files), elapsed 2910.8 s
+  equal Plasmodium progress: run 30/30 (120/120 files), elapsed 3493.2 s
+  done 120/120 in 3493.2 s
+
+[S10-LW] invsqrt | CKM_Peoria | B=2000 | edges=[242 154 147] | weights=[0.282755 0.354452 0.362793] | seedBase=20331218
+  invsqrt CKM_Peoria progress: run 5/30 (20/120 files), elapsed 94.8 s
+  invsqrt CKM_Peoria progress: run 10/30 (40/120 files), elapsed 189.6 s
+  invsqrt CKM_Peoria progress: run 15/30 (60/120 files), elapsed 284.9 s
+  invsqrt CKM_Peoria progress: run 20/30 (80/120 files), elapsed 382.7 s
+  invsqrt CKM_Peoria progress: run 25/30 (100/120 files), elapsed 479.9 s
+  invsqrt CKM_Peoria progress: run 30/30 (120/120 files), elapsed 575.0 s
+  done 120/120 in 575.0 s
+
+[S10-LW] invsqrt | Oryctolagus | B=2000 | edges=[40 1 99] | weights=[0.125625 0.794522 0.0798525] | seedBase=20331217
+  invsqrt Oryctolagus progress: run 5/30 (20/120 files), elapsed 68.1 s
+  invsqrt Oryctolagus progress: run 10/30 (40/120 files), elapsed 135.9 s
+  invsqrt Oryctolagus progress: run 15/30 (60/120 files), elapsed 203.9 s
+  invsqrt Oryctolagus progress: run 20/30 (80/120 files), elapsed 272.1 s
+  invsqrt Oryctolagus progress: run 25/30 (100/120 files), elapsed 340.8 s
+  invsqrt Oryctolagus progress: run 30/30 (120/120 files), elapsed 410.4 s
+  done 120/120 in 410.4 s
+
+[S10-LW] invsqrt | CElegans | B=2000 | edges=[1027 1639 3193] | weights=[0.42396 0.335599 0.240442] | seedBase=20341217
+  invsqrt CElegans progress: run 5/30 (20/120 files), elapsed 247.3 s
+  invsqrt CElegans progress: run 10/30 (40/120 files), elapsed 496.0 s
+  invsqrt CElegans progress: run 15/30 (60/120 files), elapsed 741.3 s
+  invsqrt CElegans progress: run 20/30 (80/120 files), elapsed 990.4 s
+  invsqrt CElegans progress: run 25/30 (100/120 files), elapsed 1237.3 s
+  invsqrt CElegans progress: run 30/30 (120/120 files), elapsed 1487.9 s
+  done 120/120 in 1487.9 s
+
+[S10-LW] invsqrt | Plasmodium | B=2000 | edges=[2454 1 4] | weights=[0.013279 0.657814 0.328907] | seedBase=20351217
+  invsqrt Plasmodium progress: run 5/30 (20/120 files), elapsed 409.2 s
+  invsqrt Plasmodium progress: run 10/30 (40/120 files), elapsed 813.4 s
+  invsqrt Plasmodium progress: run 15/30 (60/120 files), elapsed 1218.7 s
+  invsqrt Plasmodium progress: run 20/30 (80/120 files), elapsed 1624.1 s
+  invsqrt Plasmodium progress: run 25/30 (100/120 files), elapsed 2028.4 s
+  invsqrt Plasmodium progress: run 30/30 (120/120 files), elapsed 2437.0 s
+  done 120/120 in 2437.0 s
+
+=== STAGE 10 LAYER-WEIGHT SENSITIVITY COMPLETE in 10957.5 s (182.6 min) ===

@@ -1,0 +1,16 @@
+ 
+要开始，请键入 doc。
+有关产品信息，请访问 www.mathworks.com。
+ 
+=== STAGE 9 KERNEL VALIDATION START: 2026-12-20 00:47:47 ===
+uniform match CKM_Peoria maxAbs=0.000e+00
+uniform match CElegans maxAbs=0.000e+00
+mode=Uniform meanSpread=8.4250 specMean=0.5000 specVar=0.0833
+mode=Beta05 meanSpread=9.9250 specMean=0.5000 specVar=0.1250
+mode=Beta22 meanSpread=7.5000 specMean=0.5000 specVar=0.0500
+mode=Beta25 meanSpread=10.3375 specMean=0.2857 specVar=0.0255
+mode=Beta52 meanSpread=6.0375 specMean=0.7143 specVar=0.0255
+mode=Deg04 meanSpread=6.3625 specMean=0.5321 specVar=0.0393
+mode=Deg08 meanSpread=6.0000 specMean=0.5641 specVar=0.0403
+uniform comparisons=2 maxAbs=0.000e+00
+=== STAGE 9 KERNEL VALIDATION COMPLETE ===

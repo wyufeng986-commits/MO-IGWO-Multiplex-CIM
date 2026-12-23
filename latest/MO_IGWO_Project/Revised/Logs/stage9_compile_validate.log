@@ -1,0 +1,11 @@
+ 
+要开始，请键入 doc。
+有关产品信息，请访问 www.mathworks.com。
+ 
+NO_CPP_COMPILER
+错误使用 mex
+未检测到支持的编译器。您可以安装免费提供的 MinGW-w64 C/C++ 编译器；请访问 https://www.mathworks.com/matlabcentral/fileexchange/52848-matlab-support-for-mingw-w64-c-c-compiler。有关更多选项，请
+访问 https://www.mathworks.com/support/compilers。
+
+出错 compile_cltm_trace_thr_mex (第 9 行)
+mex('-R2018a', '-O', src, '-outdir', thisDir);

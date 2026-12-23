@@ -1,0 +1,5 @@
+dataset,N,L,k,ms_per_200mc,det_max_err,credit_sum_err,nonseed_credit_max,max_col_sum,has_self_loop,sample_pos,sample_neg
+Dolphins,62,1,3,587.9849,0,0,0,1,0,4.78,15.335
+CSAarhus,61,3,3,1.3332,0,8.88178419700125e-16,0,1,0,5.2,19.035
+Oryctolagus,144,3,7,1.1655,0,0,0,0.942794186055796,1,7.305,57.58
+CElegans,279,3,14,4.8185,0,3.5527136788005e-15,0,1,1,20.985,120.03

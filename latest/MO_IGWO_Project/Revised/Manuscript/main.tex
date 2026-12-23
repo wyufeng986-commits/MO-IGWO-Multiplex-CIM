@@ -1,0 +1,1266 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{mathptmx}
+
+% For Overleaf drafting, set true to use draft figures and compile faster. For the final version, set false.
+\newif\ifoverleafdraft
+\overleafdraftfalse
+
+\usepackage{tikz}
+\usepackage{float}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\DontPrintSemicolon
+\SetKwHangingKw{KwIn}{Input}
+\SetKwHangingKw{KwOut}{Output}
+\usepackage{indentfirst}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=3cm]{geometry}
+\usepackage{bm}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{multicol}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\ifoverleafdraft
+  \setkeys{Gin}{draft}
+\fi
+\usepackage{longtable}
+\usepackage[justification=centering]{caption}
+\usepackage{amsthm}
+\DeclareMathOperator*{\argmax}{argmax}
+\RequirePackage{subcaption}
+\usepackage{mathrsfs}
+\usepackage{natbib}
+\usepackage{url}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[normalem]{ulem}
+\usepackage{algpseudocode}
+\newcommand{\simidx}[1]{\uline{#1}}
+\newcommand{\sameidx}[1]{\uuline{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\usepackage{threeparttable}
+\usepackage{adjustbox}
+\usepackage{verbatim}
+\usepackage{bbm}
+\usepackage{diagbox}
+\usepackage{marvosym}
+\usepackage{latexsym}
+
+% Custom colors
+\definecolor{positivecolor}{RGB}{240, 108, 6}      % orange
+\definecolor{negativecolor}{RGB}{192, 40, 36}      % reddish brown
+\definecolor{posactivatedcolor}{RGB}{251, 209, 176} % light orange
+\definecolor{negactivatedcolor}{RGB}{217, 149, 143} % light reddish brown
+
+% Color markers with black outlines
+\newcommand{\positivecircle}{\tikz[baseline=-0.5ex]{\filldraw[fill=positivecolor, draw=black, line width=0.4pt] (0,0) circle (5pt);}}
+\newcommand{\negativecircle}{\tikz[baseline=-0.5ex]{\filldraw[fill=negativecolor, draw=black, line width=0.4pt] (0,0) circle (5pt);}}
+\newcommand{\posactivatedcircle}{\tikz[baseline=-0.5ex]{\filldraw[fill=posactivatedcolor, draw=black, line width=0.4pt] (0,0) circle (5pt);}}
+\newcommand{\negactivatedcircle}{\tikz[baseline=-0.5ex]{\filldraw[fill=negactivatedcolor, draw=black, line width=0.4pt] (0,0) circle (5pt);}}
+\newcommand{\unactivatedcircle}{\tikz[baseline=-0.5ex]{\filldraw[fill=white, draw=black, line width=0.4pt] (0,0) circle (5pt);}}
+\newcommand\diff{\,\mathrm{d}}
+\newcommand{\tabincell}[2]{\begin{tabular}{@{}#1@{}}#2\end{tabular}}
+\makeatletter
+\newcommand{\rmnum}[1]{\romannumeral #1}
+\newcommand{\Rmnum}[1]{\expandafter\@slowromancap\romannumeral #1@}
+\makeatother
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{cleveref}
+\usepackage{flafter}
+\usepackage{placeins}
+\makeatletter
+\newcommand{\Needspace}[1]{%
+  \par
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax
+    \newpage
+  \fi
+}
+\makeatother
+\usepackage{etoolbox}
+% Keep pending floats inside the current section. A barrier on every
+% subsection was ending the page early whenever the next figure did not fit.
+\AtBeginDocument{%
+  \pretocmd{\section}{\FloatBarrier}{}{}%
+}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{8}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+\makeatletter
+\setlength{\@fptop}{0pt plus 1fil}
+\setlength{\@fpsep}{12pt plus 1fil}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\hyphenation{Networks op-ti-miz-er}
+
+\begin{document}
+
+\begin{frontmatter}
+\title{Competitive influence maximization on directed multi-layer networks using a multi-objective improved grey wolf optimizer}
+
+\author[1]{Lu Wang}
+\author[2]{Yufeng Wang}
+\author[2,3]{Chao Wang
+\hspace{0pt}\texorpdfstring{\textsuperscript{\Letter}}{}}
+          \ead{ wangchao@ahpu.edu.cn }
+\author[2]{Zhengnan Zhang}
+\address[1]{Department of Mechanical Engineering, Anhui University of Technology, Anhui, Ma'anshan 243002, PR China}
+\address[2]{School of Computer Science and Technology, Anhui University of Technology, Anhui, Ma'anshan 243002, PR China}
+\address[3]{Key Laboratory of Mechanics, Anhui Polytechnic University, Anhui, Wuhu 241000, PR China} 
+
+\begin{abstract}
+Competitive influence maximization on directed multiplex networks requires selecting positive seeds that achieve broad residual spread against an existing negative campaign while controlling deployment cost. Continuous random-key encodings can decode different vectors to the same seed set, and evaluation that returns only an objective value leaves unused the information recorded along simulated cascades. We formulate the task as a bi-objective problem under a competitive linear threshold model, with deployment cost measured by the outgoing arcs of the selected seeds across all layers, and develop MO-IGWO, a trace-guided discrete multi-objective improved grey wolf optimizer. The method searches fixed-cardinality seed sets and uses root-seed attribution and cascade-frontier exposure frequency recorded during the diffusion evaluations. On ten networks with 30 paired runs and a maximum of $2{,}000$ unique evaluations, MO-IGWO obtains higher fixed-reference hypervolume and lower inverted generational distance than NSGA-II, MOPSO, MOGWO, and MOEA/D in all 40 network and baseline pairs for each indicator, and every difference is significant after Holm--Bonferroni adjustment. It also achieves the best mean values of hypervolume, inverted generational distance, IGD+, and maximum positive spread among the five algorithms on all ten networks. On the four directed empirical multiplexes, root-seed attribution is strongly associated with leave-one-out marginal gain, with Spearman correlations from $0.867$ to $0.935$. The ablation shows that the effect of each trace signal depends on the network. Overall, the results support the use of diffusion traces to guide discrete search for cost-aware seed sets under competition.
+\end{abstract}
+\begin{keyword}
+competitive influence maximization \sep directed multiplex \sep influence maximization \sep competitive diffusion \sep multi-objective optimization \sep grey wolf optimizer
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction} \label{sec_1}
+
+Selecting the initial adopters of a behavior, or the sentinels of an outbreak, is a standard seeding decision \cite{leskovec2007cost}. The decision becomes more difficult when an opposing campaign has already activated part of the network. The value of a positive seed set then depends on the additional population it can reach after competition, rather than on the spread it would achieve in isolation. At the same time, recruiting a seed with many outgoing ties may require greater deployment effort across communication channels. A useful seeding strategy must therefore balance residual positive spread against the cost of deploying the selected seeds.
+
+Classical influence maximization selects a small seed set on a directed graph so that the expected number of eventually active nodes is maximized \cite{kempe2003maximizing}. Greedy constructions provide approximation guarantees when the set function is monotone and submodular \cite{nemhauser1978analysis}. Later methods estimate the greedy step from paths under the linear threshold model, solve the single-campaign task in near-linear time, and obtain scalable implementations on large graphs \cite{goyal2010simpath,tang2014influence,chen2010scalable}. These guarantees concern one campaign and one spreading objective.
+
+Adoption in the threshold tradition depends on how many neighbors have already adopted \cite{granovetter1978threshold}. On a random graph, a small seed can trip a global cascade once local thresholds fall below a critical range \cite{watts2002simple}. Direction determines which neighbors can transmit that influence. An arc from $u$ to $v$ carries influence only toward $v$, so $v$ is reached only through its in-neighborhood \cite{newman2003structure}. Out-degree measures the opposite quantity, namely how many nodes a recruited seed is in a position to address, and least-cost influence maximization treats that reach as the resource being spent across more than one social network \cite{zhang2015least}. Static centrality indices, such as $K$-shell \cite{kitsak2010identification}, betweenness \cite{freeman1977betweenness}, and PageRank \cite{brin1998anatomy}, provide computationally efficient rankings, yet they evaluate nodes individually and do not account for competitive interactions among candidate seeds. A node with high structural centrality does not necessarily yield a high positive spread when competing seeds and deployment costs are jointly considered.
+
+Multiplex networks store distinct relations on a shared node set as separate layers \cite{kivela2014multilayer}. Studies of diffusion on coupled layers show that layer switching, coupling strength, and interacting processes can change spreading outcomes relative to a single aggregated graph \cite{de2013mathematical,boccaletti2014structure,salehi2015spreading,de2016physics,dedomenico2015structural}. In the model considered here, all layers share the same node set and each node has a single activation state. Incoming influence is the weighted sum of contributions from the layers, whereas deployment cost is counted on the original layer arcs. Under these assumptions, the diffusion calculation is equivalent to diffusion on a layer-weighted effective matrix. Empirical multiplexes provide such layered relations, including departmental social ties \cite{magnani2013combinatorial}, synaptic types in \textit{C.\ elegans} \cite{chen2006wiring}, and genetic interaction layers in BioGRID \cite{stark2006biogrid}. Seed selection on multiplex inputs has considered heterogeneous layer dynamics, cross-network activation, community reduction, memetic search, rank refinement, adaptive coupling, and discrete particle-swarm search \cite{kuhnle2018multiplex,li2016influence,rao2022cbim,wang2019finding,czuba2025rank,zhang2025influence,wang2025influence}. These studies generally optimize one spreading objective. When an opposing campaign is already active, a seed set that performs well without competition can lose part of its spread, and selecting seeds by spread alone leaves out the resources required to recruit them. Although these studies show that influence can depend on several relation layers, they do not jointly address a fixed opposing campaign, residual positive spread, and deployment cost measured across the original layer arcs. The present formulation brings these decisions into one Pareto optimization problem.
+
+An active opponent restricts the available positive seeds and makes blocking strategies computationally difficult under a competitive linear threshold model \cite{bharathi2007competitive,he2012influence}. Community structure \cite{bozorgi2017community}, bipolar opinion scores \cite{bagheri2024community}, and trust weights \cite{calio2018trust} extend the propagation setting, while the output remains a single seed set. Multi-objective search can instead return a set of trade-offs, using non-dominated sorting in NSGA-II \cite{deb2002fast}, decomposition in MOEA/D \cite{zhang2007moea}, or strength Pareto ranking \cite{zitzler1999multiobjective}. Evolutionary multi-objective influence maximization is commonly treated as an expensive simulation-based problem \cite{bucur2020survey}.
+
+Multi-objective influence maximization has mostly been studied as a trade-off on an ordinary graph. Evolutionary search has balanced spread against seed-set size \cite{bucur2017moeim,bucur2018moeim}, and MOEIM extends NSGA-II with graph-aware operators to consider influence together with seed-set size, an out-degree budget, fairness, communities, and time, in a non-competitive setting with variable seed-set size \cite{cunegatti2024moeim}. Cost-aware evolutionary influence maximization has also been studied with discrete differential evolution \cite{tang2023modde} and with a modified NSGA-II \cite{qian2020prnsga}, and hypergraph search has balanced spread against seed selection cost \cite{qu2025hypergraph}. On multi-layer networks, Lu and coauthors used NSGA-II to optimize harmonic centrality and accessibility \cite{lu2020multilayer}. Robust seed selection on multi-layer networks has been formulated as multifactorial evolutionary search \cite{wang2022mfea}, and competitive robust seed selection under structural failures has been treated in the same multifactorial framework \cite{wang2025mfearcim}. The multi-objective swarm method of Olivares and coauthors addresses a non-competitive single-layer setting \cite{olivares2021multi}. The formulation studied here combines a fixed opposing campaign with residual positive spread and deployment cost on the original layer arcs. This setting calls for a search method that can preserve feasible fixed-size seed sets while exploring trade-offs under repeated stochastic evaluations.
+
+Grey wolf optimization coordinates continuous search around three leaders \cite{mirjalili2014grey}, and MOGWO \cite{mirjalili2016mogwo} and MOPSO \cite{coello2004mopso} extend swarm search to multiple objectives. Ranking continuous random-key vectors can map distinct vectors to the same fixed-size seed set \cite{bean1994random}. The duplicate rates in Section~\ref{sec_4} show that this occurs across all four continuous baselines, although the frequency varies by algorithm and network, motivating direct search in the feasible seed-set space.
+
+A second opportunity arises from the diffusion evaluation itself. Each simulated cascade records which positive seed lies at the root of each positively activated branch, and which inactive nodes remain adjacent to the positive cascade at termination. The first observation is root-seed attribution, and the second is cascade-frontier exposure frequency. These observations contain information about the contribution of selected seeds and the remaining opportunities for spread. MO-IGWO uses these signals to guide recombination and seed exchanges within the feasible fixed-cardinality space. Leaders are selected according to gaps in the current archive, allowing the search to respond to the distribution of current trade-off solutions. Archive truncation follows crowding distance \cite{deb2002fast}, and adaptive archives provide a related way to retain non-dominated solutions \cite{knowles2003archive}.
+
+The main contributions of this work are threefold.
+
+First, we formulate competitive influence maximization on directed multiplex networks as a bi-objective fixed-cardinality seed-selection problem. The formulation maximizes expected positive spread against a fixed negative campaign while minimizing deployment cost measured by outgoing arcs across the original layers.
+
+Second, we develop MO-IGWO, a trace-guided discrete multi-objective grey wolf optimizer that searches feasible seed sets directly. Its recombination and swap operators draw on the two trace signals extracted from diffusion evaluations, and leader selection based on gaps in the hypervolume works with a deduplicated external archive to retain diverse trade-off solutions.
+
+Third, experiments on ten networks compare MO-IGWO with four continuous random-key optimizers under a common evaluation protocol. The results show consistent improvements in fixed-reference hypervolume and inverted generational distance, while cost-cap analysis and four empirical multiplex case studies show how the resulting archives support spread-cost decisions. Additional analyses examine the agreement of root-seed attribution with leave-one-out marginal gain and the network-dependent effects of the two trace signals.
+
+Section~\ref{sec_2} defines the directed multiplex, the competitive threshold process, and the two objectives. Section~\ref{sec_3} describes MO-IGWO. Section~\ref{sec_4} reports the comparisons and the four case studies, and Section~\ref{sec_conclusion} summarizes the findings.
+
+\section{Problem Formulation and Preliminaries} \label{sec_2}
+
+\subsection{Multi-layer network representation}
+
+A multi-layer network is any collection of graphs that share context. The object studied here is a multiplex, the special case in which every layer is one relation on the same node set. The multiplex is the collection $\mathcal{G} = \{\mathcal{G}_l\}_{l=1}^{L}$. The layer $\mathcal{G}_l = (V, E_l)$ shares the node set $V = \{1, 2, \ldots, N\}$ and keeps its own edge set $E_l \subseteq V \times V$. Here $N = |V|$ is the number of nodes. Each layer is represented by an $N \times N$ raw adjacency matrix $\mathbf{B}^{(l)}$, where $B_{ij}^{(l)} > 0$ indicates a directed arc from node $i$ to node $j$ in layer $l$ and $B_{ij}^{(l)} = 0$ otherwise. For unweighted networks, including all experiments in Section~\ref{sec_4} where raw edge records are binarized prior to normalization, $\mathbf{B}^{(l)} \in \{0,1\}^{N \times N}$; for weighted networks, $B_{ij}^{(l)} \geq 0$ records the raw strength of the tie from $i$ to $j$. To ensure valid linear-threshold activation probabilities, we separate $\mathbf{B}^{(l)}$ from the column-normalized influence-weight matrix $\mathbf{W}^{(l)} \in [0,1]^{N \times N}$, defined for each column $j \in V$ as
+\begin{equation}
+W_{ij}^{(l)} = \frac{B_{ij}^{(l)}}{\max\!\bigl(1,\; \sum_{u=1}^{N} B_{uj}^{(l)}\bigr)}.
+\label{eq:col_norm}
+\end{equation}
+Equation~\eqref{eq:col_norm} leaves any column whose sum is at most $1$ unchanged and normalizes columns with sum strictly exceeding $1$, thereby guaranteeing $\sum_{i=1}^{N} W_{ij}^{(l)} \leq 1$ for every node $j$ and layer $l$ without contradicting the binary nature of $\mathbf{B}^{(l)}$. Throughout the paper, $\mathbf{B}^{(l)}$ and $\mathbf{W}^{(l)}$ denote per-layer matrices, $\mathbf{W}^{\mathrm{eff}}$ denotes the effective matrix in Section~\ref{sec:trace}, and $\mathcal{A}$ denotes the external archive.
+
+Deployment cost, defined in Eq.~\eqref{eq:mop}, prices a seed by its summed outgoing layer arcs across all layers, namely the total out-degree
+\begin{equation}
+d_i^{\text{out}} = \sum_{l=1}^{L} \sum_{j=1}^{N} \mathbb{I}\{B_{ij}^{(l)} > 0\}
+\label{eq:outdeg}
+\end{equation}
+where $\mathbb{I}\{\cdot\}$ denotes the indicator function, equivalently $\mathbb{I}\{W_{ij}^{(l)} > 0\}$. Eq.~\eqref{eq:outdeg} sums outgoing arcs per layer without cross-layer deduplication of unique neighbors, so if node $i$ connects to node $j$ on two distinct layers, both arcs contribute to $d_i^{\text{out}}$. This reflects a multi-channel outreach setting in which each layer represents a separate communication or interaction channel, so recruiting a hub with more cross-channel outgoing ties demands higher incentive or messaging effort \cite{zhang2015least}. Out-degree is available directly from the edge lists in $O(\sum_{l=1}^{L} |E_l|)$ time without running diffusion simulations, and it serves as the cost proxy in the objective, decoding weights, and low-cost mutation.
+
+\subsection{Competitive linear threshold model on multi-layer networks}
+
+We model the competition between positive influence, denoted by $P$ with state $+1$, and negative influence, denoted by the subscript $N$ with state $-1$. The negative seed set $S_N$ is fixed before the positive-side search begins, consisting of the $k_N$ nodes of highest total out-degree $d_i^{\text{out}}$. The positive side $P$ then selects a disjoint seed set $S_P$ of size $k_P$ from $V \setminus S_N$. In all main experiments in Section~\ref{sec_4}, the two budgets are matched via $k_N = k_P = \max(1, \operatorname{round}(0.05 N))$, with exact values listed in Table~\ref{tab:dataset_construction}. The search population is written $\mathrm{Pop}$, and the external archive is $\mathcal{A}$. Each non-seed node $v$ draws a threshold $\theta_v \sim \mathcal{U}(0,1)$ independently in each Monte Carlo run \cite{kempe2003maximizing}.
+
+At time step $T = 0$, nodes in $S_P$ take state $+1$, nodes in $S_N$ take state $-1$, and every other node stays at $0$. At each step $T \geq 1$, every inactive node $v$ aggregates incoming influence from positively and negatively activated in-neighbors across all layers
+\begin{subequations}
+\label{eq:influence}
+\begin{align}
+I_P(v, T) &= \sum_{l=1}^{L} w_l \sum_{u \in \mathcal{N}_{\text{in}}^{(l)}(v)} W_{uv}^{(l)} \cdot \mathbb{I}\{\text{state}_T(u) = +1\}
+\label{eq:pos_influence}\\
+I_N(v, T) &= \sum_{l=1}^{L} w_l \sum_{u \in \mathcal{N}_{\text{in}}^{(l)}(v)} W_{uv}^{(l)} \cdot \mathbb{I}\{\text{state}_T(u) = -1\}
+\label{eq:neg_influence}
+\end{align}
+\end{subequations}
+In these sums, $\mathcal{N}_{\text{in}}^{(l)}(v) = \{u \in V \mid B_{uv}^{(l)} > 0\}$ is the in-neighborhood of $v$ in layer $l$, and $W_{uv}^{(l)}$ is the column-normalized influence weight from Eq.~\eqref{eq:col_norm}. The layer weights are positive and normalized, $\sum_{l=1}^{L} w_l = 1$, $w_l > 0$, with the experimental choice stated in Section~\ref{sec:protocol}.
+
+The activation rule is progressive and irreversible, and follows a winner-take-all convention: once a node enters state $+1$ or $-1$, it remains in that state for the remainder of the realization. Writing $I_P$ and $I_N$ for the two influences at the current step,
+\begin{equation}
+\text{state}_{T+1}(v) =
+\begin{cases}
++1 & \text{if } I_P \geq \theta_v \text{ and } I_N < \theta_v,\\
+-1 & \text{if } I_N \geq \theta_v \text{ and } I_P < \theta_v,\\
+\operatorname{sign}(I_P - I_N) & \text{if } I_P \geq \theta_v,\ I_N \geq \theta_v,\ \text{and } I_P \neq I_N,\\
+\pm 1 \text{ with equal probability} & \text{if } I_P = I_N \geq \theta_v,\\
+0 & \text{if } I_P < \theta_v \text{ and } I_N < \theta_v.
+\end{cases}
+\label{eq:activation_rule}
+\end{equation}
+The first two branches adopt the only side that crosses $\theta_v$, and the fifth leaves $v$ inactive. Three modeling choices govern Eq.~\eqref{eq:activation_rule}. First, when both sides simultaneously cross $\theta_v$, the winner-take-all rule assigns $v$ to the side exerting strictly larger aggregate influence, reflecting exclusive adoption such as choosing one competing product or opinion rather than dual membership. Second, on an exact tie $I_P = I_N \geq \theta_v$, choosing $\pm 1$ with equal probability avoids systematic bias toward either campaign. Third, the process may run synchronously or asynchronously; in asynchronous mode, each sweep visits inactive nodes in a fresh random permutation and updates the state vector immediately upon activation, eliminating artificial simultaneity artifacts. This competitive linear threshold model extends the established progressive competitive linear-threshold paradigm \cite{kempe2003maximizing,he2012influence} to directed multiplexes and serves as the evaluation environment for the bi-objective search framework in Section~\ref{sec_3}. Algorithm~\ref{alg:cltm} keeps these states in a vector $\mathbf{s}$. All experiments in Section~\ref{sec_4} use the asynchronous update.
+
+\begin{algorithm}[!htbp]
+\footnotesize
+\caption{Competitive Linear Threshold Propagation on Multi-layer Networks}
+\label{alg:cltm}
+\SetAlgoLined
+\KwIn{$\{\mathbf{W}^{(l)}\}_{l=1}^{L}$, $S_P$, $S_N$, layer weights $\{w_l\}$, Monte Carlo runs $R$, useAsync $\in \{\text{true}, \text{false}\}$}
+\KwOut{Expected positive influence $\sigma_P(S_P, S_N)$, expected negative influence $\sigma_N(S_P, S_N)$}
+
+\For{$r = 1$ \KwTo $R$}{
+    Initialize states to $\mathbf{s}[S_P] \gets +1$, $\mathbf{s}[S_N] \gets -1$, and $0$ otherwise\;
+    Sample thresholds $\theta_v \sim \mathcal{U}(0,1)$ for all $v \notin S_P \cup S_N$\;
+    \Repeat{no new activations}{
+        \For{each inactive node $v$, in random order if useAsync}{
+            Compute $I_P(v), I_N(v)$ via Eqs.~\eqref{eq:pos_influence}--\eqref{eq:neg_influence}\;
+            Apply the activation rule in Eq.~\eqref{eq:activation_rule} to update $\mathbf{s}[v]$\;
+        }
+    }
+    Record $\sigma_P^{(r)} \gets |\{v \mid \mathbf{s}[v] = +1\}|$, $\sigma_N^{(r)} \gets |\{v \mid \mathbf{s}[v] = -1\}|$\;
+}
+\Return $\sigma_P = \frac{1}{R}\sum_{r=1}^{R} \sigma_P^{(r)}$, $\sigma_N = \frac{1}{R}\sum_{r=1}^{R} \sigma_N^{(r)}$\;
+\end{algorithm}
+
+Figure~\ref{fig:cltm} shows one realization of Algorithm~\ref{alg:cltm} on a three-layer directed multiplex whose layers share $V=\{A,B,C,D,E\}$ but not the arc sets. Activation is a single state vector, so a node in state $+1$ or $-1$ has the same color on every layer. The dashed vertical segments mark that identity and carry no influence. Incoming influence on an inactive node is the layer-weighted sum in Eqs.~\eqref{eq:influence}. At $T=0$, $S_P=\{A\}$ is positive and $S_N=\{B\}$ is the negative seed, while $C$, $D$, and $E$ remain inactive. At $T=1$, node $C$ receives positive input along $A\to C$ on all three layers and negative input along $B\to C$ on Layers~1 and~2. Both sides exceed the threshold, and the larger positive input sets $C$ to $+1$. At $T=2$, node $D$ is reached from this newly activated $C$ on every layer and likewise becomes $+1$. Node $E$ is still inactive, and the ellipsis marks continuation until no further activation occurs.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/CLTM_vector.pdf}
+\caption{Competitive linear threshold diffusion on a directed multiplex.
+\protect\positivecircle~denotes a positive seed ($S_P$).
+\protect\negativecircle~denotes a negative seed ($S_N$).
+\protect\posactivatedcircle~denotes a later positive activation.
+\protect\unactivatedcircle~denotes an inactive node.
+Orange and red arcs mark positive and negative input received up to step~$T$.}
+\label{fig:cltm}
+\end{figure}
+
+\subsection{Multi-objective problem formulation}
+
+The negative seed set $S_N$ is fixed before the positive side searches. The positive side then seeks a seed set $S_P$ that increases expected positive influence and lowers deployment cost. Deployment cost is the summed layer out-degree of the selected seeds, reflecting the higher cost of recruiting nodes with more outgoing channel arcs \cite{zhang2015least}. The bi-objective problem is
+\begin{equation}
+\begin{aligned}
+\max_{S_P \subseteq V \setminus S_N} \quad & f_1(S_P) = \sigma_P(S_P, S_N)\\
+\min_{S_P \subseteq V \setminus S_N} \quad & f_2(S_P) = \sum_{v \in S_P} d_v^{\text{out}}\\
+\text{subject to} \quad & |S_P| = k_P
+\end{aligned}
+\label{eq:mop}
+\end{equation}
+
+Negating the first objective puts the problem into standard bi-objective minimization
+\begin{equation}
+\mathbf{F}(S_P) = \bigl(g_1(S_P),\; g_2(S_P)\bigr)^{\mathsf{T}} = \bigl(-\sigma_P(S_P, S_N),\; \sum_{v \in S_P} d_v^{\text{out}}\bigr)^{\mathsf{T}}
+\label{eq:minimization_form}
+\end{equation}
+A seed set $S_P^{(a)}$ Pareto-dominates $S_P^{(b)}$, written $S_P^{(a)} \prec S_P^{(b)}$, when $g_i(S_P^{(a)}) \leq g_i(S_P^{(b)})$ for $i \in \{1,2\}$ and at least one inequality is strict. The seed sets that no other feasible set dominates form the Pareto front $\mathcal{PF}^*$. In the minimization plane the preferred direction is toward smaller cost and smaller negated spread. Three regions of that front are named once and kept distinct below. The front is the full non-dominated set. The low-cost end is the part of the front at small deployment cost. The low-cost envelope, Eq.~\eqref{eq:lowcost_envelope}, is the best positive spread attainable at each cost cap. The algorithmic goal is to approximate $\mathcal{PF}^*$.
+
+\subsection{Hypervolume and inverted generational distance}
+
+Hypervolume, abbreviated HV \cite{zitzler1999multiobjective}, and inverted generational distance, abbreviated IGD \cite{coello2005immune}, compare archive approximations. Hypervolume is the volume enclosed by the non-dominated set $\mathcal{A}$ and a reference point $\mathbf{r} = (r_1, r_2)$ that is worse than every compared archive point
+\begin{equation}
+\text{HV}(\mathcal{A}, \mathbf{r}) = \Lambda\Bigl(\bigcup_{\mathbf{a} \in \mathcal{A}} [a_1, r_1] \times [a_2, r_2]\Bigr)
+\label{eq:hv}
+\end{equation}
+The operator $\Lambda$ denotes Lebesgue measure. Larger hypervolume means that $\mathcal{A}$ dominates a greater portion of the objective space relative to $\mathbf{r}$. The evaluation normalizes both objectives with fixed bounds determined by the network, as defined in Eq.~\eqref{eq:fixed_norm}, and uses the reference point $\mathbf{r} = (1.05, 1.05)$.
+
+Inverted generational distance is the average Euclidean distance in the normalized objective space from each point of a reference front $\mathcal{P}^*$ to its nearest point in $\mathcal{A}$:
+\begin{equation}
+\text{IGD}(\mathcal{A}, \mathcal{P}^*) = \frac{1}{|\mathcal{P}^*|} \sum_{\mathbf{p} \in \mathcal{P}^*} \min_{\mathbf{a} \in \mathcal{A}} \|\mathbf{p} - \mathbf{a}\|_2
+\label{eq:igd}
+\end{equation}
+Smaller inverted generational distance indicates closer agreement with $\mathcal{P}^*$. On Dolphins and CS-Aarhus, the reference front is obtained by enumerating every feasible seed set and evaluating those sets on a common evaluation stream. For the other networks, the reference front is an empirical approximation assembled from separate high-budget searches that include MO-IGWO, as described in Section~\ref{sec:protocol}. Hypervolume uses the fixed normalization bounds and the fixed reference point, so it does not depend on a reference front. Inverted generational distance depends on the reference front and is used alongside hypervolume to describe the quality of an archive.
+
+\subsection{Low-cost envelope and recommended seeds} \label{sec:lowcost_eval}
+
+Budget-sensitive seeding treats the deployment cost as a co-primary objective alongside spread \cite{zhang2015least}. At each cap $g_2^{\mathrm{cap}}$ on the grid $\mathcal{C}$,
+\begin{equation}
+\sigma_P^+(g_2^{\mathrm{cap}}) = \max \bigl\{ \sigma_P(S_P) \mid S_P \in \mathcal{A}_{\mathrm{ND}},\; g_2(S_P) \leq g_2^{\mathrm{cap}} \bigr\},
+\label{eq:lowcost_envelope}
+\end{equation}
+where $\mathcal{A}_{\mathrm{ND}}$ is that method's non-dominated archive. The resulting curve is the low-cost envelope. At a single cap, the method with the larger value is ahead at that cap. An envelope comparison reports how many tested caps one archive leads, and how many are level, and does not require the lead at every cap. Given a cost ceiling, the decision maker selects the archive member with the largest positive spread under that ceiling. The recommended seed set used below is the member with minimum $g_1$, and therefore with maximum positive spread \cite{deb2002fast}. The same archive also contains lower-cost members, so the high-spread choice, the low-cost choice, and the compromises between them come from one search.
+
+\section{Proposed Method} \label{sec_3}
+
+\subsection{Overview of trace-guided discrete MO-IGWO}
+
+Standard multi-objective swarm optimizers for influence maximization encode a candidate solution as a continuous vector $\mathbf{x} \in [0,1]^N$ and recover a seed set through $\operatorname{TopK}$ decoding \cite{bean1994random,mirjalili2016mogwo,coello2004mopso}. In discrete seeding, different continuous vectors can decode to the same seed set, while black-box evaluation discards which seeds are associated with positive activations and which inactive nodes remained adjacent to the positive cascade at termination. Fixed cost-cap grids also require manual adjustment whenever the degree scale changes across networks.
+
+MO-IGWO searches directly over feasible $k_P$-element subsets $S \in \binom{V \setminus S_N}{k_P}$ under an exact unique-evaluation budget $B$, with no network-specific cost profiles. Figure~\ref{fig:framework} illustrates the overall workflow and Algorithm~\ref{alg:moigwo} gives the complete loop. Each Monte Carlo evaluation already simulates the full cascade, and structural traces extracted from those same realizations steer subsequent candidate generation directly inside discrete set space. All concrete hyperparameter values are held fixed across networks and are given in Section~\ref{sec:protocol}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/framework.pdf}
+\caption{MO-IGWO workflow from the directed multiplex through competitive linear threshold evaluation with cascade-trace extraction to the bi-objective Pareto archive.}
+\label{fig:framework}
+\end{figure}
+
+\begin{algorithm}[!htbp]
+\footnotesize
+\caption{Trace-Guided Discrete MO-IGWO under an Exact Evaluation Budget}
+\label{alg:moigwo}
+\SetAlgoLined
+\KwIn{$\{\mathbf{W}^{(l)}\}_{l=1}^{L}$, $\{w_l\}_{l=1}^{L}$, $S_N$, out-degree $\mathbf{d}^{\mathrm{out}}$, budget $k_P$, unique-evaluation budget $B$, archive capacity $N_a$, population size $N_p$, MC replicates $R$}
+\KwOut{Sorted non-dominated archive $\mathcal{A}$, ordered by ascending $g_2$}
+Compute $\mathbf{W}^{\mathrm{eff}} \gets \sum_{l=1}^{L} w_l \mathbf{W}^{(l)}$ and its compressed sparse row representation\;
+Compute static 1-hop residual reach $r_0$ and efficiency $e_0$ via Eq.~\eqref{eq:static_prior}; set $U = V \setminus S_N$ and $U_+ = \{v \in U \mid d_v^{\mathrm{out}} > 0\}$\;
+Draw unified CRN seed vector $\boldsymbol{\zeta} = (\zeta_1, \ldots, \zeta_R)$; initialize cache $\mathcal{H} \gets \emptyset$, $\mathcal{A} \gets \emptyset$, $e \gets 0$\;
+Generate $N_p$ initial seed sets $\mathcal{S}^{(0)}$ via stratified initialization as described in Section~\ref{sec:init}\;
+\ForEach{$S \in \mathcal{S}^{(0)}$ while $e < B$}{
+    \If{$\operatorname{key}(S) \notin \mathcal{H}$}{
+        Evaluate $(\sigma_P, g_2, \mathbf{c}_S, \boldsymbol{\phi}_S)$ with $\mathbf{W}^{\mathrm{eff}}$ and $\boldsymbol{\zeta}$; store in $\mathcal{H}$; $e \gets e + 1$\;
+        Insert $S$ into $\mathcal{A}$ and prune to $N_a$ if needed as described in Section~\ref{sec:archive}\;
+    }
+}
+\While{$e < B$ and $\mathcal{A} \neq \emptyset$}{
+    Set progress $\rho \gets e / B$ and $p_{\mathrm{cross}} \gets p_{\mathrm{hi}} - (p_{\mathrm{hi}} - p_{\mathrm{lo}})\rho$\;
+    Select leaders $(\alpha, \beta, \delta)$ and direction $d \in \{\mathrm{left}, \mathrm{mid}, \mathrm{right}\}$ from $\mathcal{A}$ as described in Section~\ref{sec:leaders}\;
+    \Repeat{$\operatorname{key}(S') \notin \mathcal{H}$ or $T_{\mathrm{retry}}$ attempts reached}{
+        \eIf{$|\mathcal{A}| \ge 2$ and $\operatorname{rand}() < p_{\mathrm{cross}}$}{
+            $S_{\mathrm{rec}} \gets \operatorname{GWORecombine}(\alpha, \beta, \delta, d)$ as described in Section~\ref{sec:crossover}\;
+            $S' \gets \operatorname{TraceSwap}(S_{\mathrm{rec}}, \alpha, d, \text{standalone}=\mathrm{false})$ as described in Section~\ref{sec:mutation}\;
+        }{
+            $S' \gets \operatorname{TraceSwap}(\alpha, \alpha, d, \text{standalone}=\mathrm{true})$ as described in Section~\ref{sec:mutation}\;
+        }
+    }
+    \If{$\operatorname{key}(S') \in \mathcal{H}$}{
+        Apply a random $2$-swap to a random member of $\mathcal{A}$, or draw a fresh subset of $U_+$ if the swapped set is still cached\;
+    }
+    \If{$\operatorname{key}(S') \notin \mathcal{H}$}{
+        Evaluate $S'$ with $\boldsymbol{\zeta}$; store in $\mathcal{H}$; $e \gets e + 1$; insert $S'$ into $\mathcal{A}$ as described in Section~\ref{sec:archive}\;
+    }
+}
+\Return $\mathcal{A}$\;
+\end{algorithm}
+
+\subsection{Effective multiplex aggregation, cascade-trace extraction, and caching} \label{sec:trace}
+
+A diffusion simulator normally returns only a scalar spread count, yet each trajectory also records which seeds sustained positive branches and which inactive nodes bordered them. Every node maintains a single state vector shared across all $L$ layers in Eq.~\eqref{eq:influence}, so exchanging the order of summation yields
+\begin{equation}
+I_P(v, T) = \sum_{u=1}^{N} W_{uv}^{\mathrm{eff}} \cdot \mathbb{I}\{\text{state}_T(u) = +1\}, \qquad
+I_N(v, T) = \sum_{u=1}^{N} W_{uv}^{\mathrm{eff}} \cdot \mathbb{I}\{\text{state}_T(u) = -1\},
+\label{eq:weff_equiv}
+\end{equation}
+where $\mathbf{W}^{\mathrm{eff}} = \sum_{l=1}^{L} w_l \mathbf{W}^{(l)} \in [0,1]^{N \times N}$ is the layer-weighted effective influence matrix. Because node activation is shared across layers and total incoming influence is a linear combination of layer-specific contributions, this aggregation preserves the CLTM activation dynamics considered in this study. Deployment cost $d_v^{\mathrm{out}}$ in Eq.~\eqref{eq:outdeg} is still evaluated on the uncollapsed adjacency matrices $\mathbf{B}^{(l)}$ prior to aggregation. Precomputing $\mathbf{W}^{\mathrm{eff}}$ in compressed sparse row format once before optimization avoids repeated multi-layer traversal.
+
+Before calling the evaluator, MO-IGWO computes a static one-hop residual reach $r_0(v)$ and cost-efficiency $e_0(v)$ for every available node $v \in U = V \setminus S_N$ without running any Monte Carlo simulations:
+\begin{equation}
+r_0(v) = 1 + \sum_{u \in U} W_{vu}^{\mathrm{eff}}, \qquad
+e_0(v) = \frac{r_0(v)}{d_v^{\mathrm{out}} + 1},
+\label{eq:static_prior}
+\end{equation}
+with $r_0(v) = e_0(v) = 0$ for all $v \in S_N$. We write their normalized values over $U$ as $\tilde{r}_0(v) = r_0(v)/\max_{u \in U} r_0(u)$ and $\tilde{d}_v = d_v^{\mathrm{out}}/\max_{u \in U} d_u^{\mathrm{out}}$, and denote the connected available subset by $U_+ = \{v \in U \mid d_v^{\mathrm{out}} > 0\}$, falling back to $U$ whenever $|U_+| < k_P$.
+
+During each Monte Carlo realization $r \in \{1, \ldots, R\}$ of Algorithm~\ref{alg:cltm} for a candidate seed set $S$, two auxiliary vectors are collected without additional diffusion simulations or random draws. First, to compute root-seed attribution, whenever an inactive node $u$ adopts state $+1$, we record its strongest currently positive in-neighbor $\pi_r(u) = \arg\max_{x:\,\text{state}(x)=+1} W_{xu}^{\mathrm{eff}}$ as its parent. At convergence, tracing $\pi_r$ backward from every positively activated node $u$ reaches a unique root seed $\operatorname{root}_r(u) \in S$; the same mapping can equivalently be recorded directly upon activation via $\operatorname{root}_r(u) = \operatorname{root}_r(\pi_r(u))$ without altering any simulation state or output. The attributed activation credit of seed $v \in S$ is defined as
+\begin{equation}
+c_S(v) = \frac{1}{R} \sum_{r=1}^{R} \bigl|\{u \in V \mid \text{state}_T^{(r)}(u) = +1,\; \operatorname{root}_r(u) = v\}\bigr|, \qquad v \in S,
+\label{eq:credit}
+\end{equation}
+which provides an exact additive accounting of the simulated positive spread, $\sum_{v \in S} c_S(v) = \sigma_P(S, S_N)$, rather than a counterfactual measure of each seed's marginal causal contribution.
+
+Second, to measure cascade-frontier exposure frequency, we record for each node $u \in V$ the fraction of realizations in which $u$ remains inactive at termination while having at least one positively activated in-neighbor:
+\begin{equation}
+\phi_S(u) = \frac{1}{R} \sum_{r=1}^{R} \mathbb{I}\!\left\{\text{state}_T^{(r)}(u) = 0 \;\land\; \exists\, x \in V : W_{xu}^{\mathrm{eff}} > 0 \land \text{state}_T^{(r)}(x) = +1\right\}.
+\label{eq:frontier}
+\end{equation}
+By construction, $\phi_S(u) \in [0,1]$. Root-seed attribution assigns simulated positive activations to seeds and is used as a score for nodes already present in leader sets. Cascade-frontier exposure frequency identifies inactive nodes adjacent to the positive cascade at termination. It does not compute the distance between incoming influence and the activation threshold. Section~\ref{sec_4} compares root-seed attribution with leave-one-out marginal gain and examines the effect of both signals through ablation.
+
+To suppress Monte Carlo ranking noise during search, a single random-seed vector $\boldsymbol{\zeta} = (\zeta_1, \ldots, \zeta_R)$ is drawn once per run and shared across every candidate evaluation, following the principle of common random numbers, abbreviated CRN. All candidates in $\mathcal{A}$ are thus compared on identical node thresholds and asynchronous sweep orders. A hash table $\mathcal{H}$ keyed by the canonically sorted seed list stores $(\sigma_P, g_2, \mathbf{c}_S, \boldsymbol{\phi}_S)$, so duplicate proposals hit $\mathcal{H}$ and do not consume the evaluation budget $B$. In the experiments of Section~\ref{sec_4}, all baselines share the same CRN vector and caching protocol, and every final archive is re-evaluated on an independent test seed set of size $R_{\mathrm{test}}$.
+
+\subsection{Cap-free stratified initialization} \label{sec:init}
+
+Uniform random seeding concentrates initial solutions around the average network degree and leaves the extreme low-cost and high-spread ends of the trade-off poorly sampled, especially on large graphs. To span the full cost--spread spectrum without network-specific cost caps, the initial population $\mathcal{S}^{(0)}$ of size $N_p$ combines three deterministic anchors with three stochastic cohorts. The three anchors consist of the $k_P$ nodes in $U$ with smallest $d_v^{\mathrm{out}}$, which automatically attains $g_2 = 0$ whenever $|U \setminus U_+| \ge k_P$, the $k_P$ nodes in $U_+$ with largest $r_0(v)$, and the $k_P$ nodes in $U_+$ with largest $e_0(v)$.
+
+The remaining $N_p - 3$ initial sets are partitioned into three stochastic cohorts. First, an efficiency cohort draws $\lfloor (N_p - 3)/3 \rfloor$ subsets without replacement from $U$ using weights proportional to $e_0(v) + \varepsilon_1$ via Efraimidis--Spirakis weighted reservoir sampling, where $\varepsilon_1 > 0$ is a small smoothing constant; this populates the low-cost region. Second, a scalarized-sweep cohort draws $\lfloor (N_p - 3)/3 \rfloor$ subsets without replacement from $U$ to bridge the intermediate front. Writing $n_{\mathrm{sweep}} = \lfloor (N_p - 3)/3 \rfloor$, the $i$-th member uses trade-off weight $\lambda_i = (i - 1/2)/n_{\mathrm{sweep}} \in (0,1)$ and sampling weights proportional to $\lambda_i \tilde{r}_0(v) + (1 - \lambda_i)(1 - \tilde{d}_v) + \varepsilon_2$, where $\varepsilon_2 > 0$ is a smoothing constant. Third, the remaining subsets form a uniform connected cohort sampled uniformly without replacement from $U_+$ to preserve structural diversity.
+
+\subsection{Hypervolume-gap three-leader selection} \label{sec:leaders}
+
+Selecting leaders purely by crowding distance favors isolated endpoints or single points, whereas the empty rectangles between adjacent Pareto points directly determine where new solutions can enlarge dominated hypervolume. Related hypervolume-based selection uses exact hypervolume contribution in SMS-EMOA \cite{beume2007smsemoa,emmerich2005emo} and sampled hypervolume ranking in HypE \cite{bader2011hype}. The rule below assigns selection weights to the gaps between adjacent archive points. Let the current non-dominated archive $\mathcal{A} = \{a^{(1)}, \ldots, a^{(m)}\}$ be sorted in strictly ascending order of deployment cost $g_2^{(1)} < \cdots < g_2^{(m)}$, and hence strictly ascending positive spread $f_1^{(1)} < \cdots < f_1^{(m)}$. When $m \ge 2$, normalizing both objectives to $[0,1]$ gives $\tilde{g}_2^{(j)} = (g_2^{(j)} - g_2^{(1)})/\max(g_2^{(m)} - g_2^{(1)}, \varepsilon)$ and $\tilde{f}_1^{(j)} = (f_1^{(j)} - f_1^{(1)})/\max(f_1^{(m)} - f_1^{(1)}, \varepsilon)$ for a small positive safeguard constant $\varepsilon$. We assign selection weights to the left boundary, the $m-1$ interior gaps, and the right boundary as
+\begin{equation}
+\omega_j =
+\begin{cases}
+\gamma_b\bigl(\delta_b + \tilde{f}_1^{(1)}\bigr), & j = 0,\\
+\bigl(\tilde{g}_2^{(j+1)} - \tilde{g}_2^{(j)}\bigr)\bigl(\tilde{f}_1^{(j+1)} - \tilde{f}_1^{(j)}\bigr), & j \in \{1, \ldots, m-1\},\\
+\gamma_b\bigl(1 + \delta_b - \tilde{g}_2^{(m)}\bigr), & j = m,
+\end{cases}
+\label{eq:hvgap}
+\end{equation}
+where $\gamma_b > 0$ and $\delta_b > 0$ control the relative priority and offset of the two extreme boundaries.
+
+To prevent any interval from starving, a floor $\eta_{\mathrm{floor}} \max_\ell \omega_\ell$ with $\eta_{\mathrm{floor}} > 0$ is added to every weight, and one target interval $j^*$ is drawn by roulette selection. The target search direction $d$ is set to $\mathrm{left}$ if $j^* = 0$, $\mathrm{right}$ if $j^* = m$, and $\mathrm{mid}$ otherwise. Leaders $\alpha$ and $\beta$ are then assigned to the archive endpoints bracketing $j^*$, taking $(a^{(1)}, a^{(2)})$ when $j^* = 0$, $(a^{(m)}, a^{(m-1)})$ when $j^* = m$, and a random ordering of $\{a^{(j^*)}, a^{(j^*+1)}\}$ for interior gaps. Whenever $m \ge 3$, adjacent archive members on large graphs may differ by only a few nodes and stall search. To avoid premature stagnation, $\beta$ is replaced with probability $p_{\mathrm{lr}}$ by a uniformly random member of $\mathcal{A} \setminus \{\alpha\}$, referred to as long-range pairing. The third leader $\delta$ is drawn uniformly from $\mathcal{A} \setminus \{\alpha, \beta\}$.
+
+\subsection{Trace-weighted discrete grey wolf recombination} \label{sec:crossover}
+
+Single-node swaps move only one vertex at a time and can therefore traverse large seed budgets slowly. To combine building-block seeds across cost regimes, MO-IGWO applies discrete three-leader recombination with a probability that decreases linearly over the evaluation budget,
+\begin{equation}
+p_{\mathrm{cross}}(\rho) = p_{\mathrm{hi}} - (p_{\mathrm{hi}} - p_{\mathrm{lo}})\,\rho, \qquad \rho = \frac{e}{B},
+\label{eq:pcross}
+\end{equation}
+where $1 \ge p_{\mathrm{hi}} \ge p_{\mathrm{lo}} \ge 0$ shift effort from global front expansion early in the run toward fine-grained local swaps later.
+
+Given leaders $S_\alpha, S_\beta, S_\delta$ with positive grey wolf weights $w_\alpha > w_\beta > w_\delta > 0$ summing to one \cite{mirjalili2014grey}, let $V_{\mathrm{all}} = S_\alpha \cup S_\beta \cup S_\delta$. For each leader $j \in \{\alpha, \beta, \delta\}$ and $v \in S_j$, define the normalized quality score $\tilde{q}_j(v)$ as $c_{S_j}(v) / (d_v^{\mathrm{out}} + 1)$ when $d = \mathrm{left}$ and $c_{S_j}(v)$ otherwise, divided by its maximum over $S_j$. Each candidate node $v \in V_{\mathrm{all}}$ receives the consensus score
+\begin{equation}
+s(v) = \sum_{j \in \{\alpha, \beta, \delta\}} w_j \cdot \mathbb{I}\{v \in S_j\} \cdot \bigl((1 - \beta_q) + \beta_q\,\tilde{q}_j(v)\bigr),
+\label{eq:consensus}
+\end{equation}
+where $\beta_q \in (0, 1)$ balances leader membership against normalized seed quality. Recombination first preserves the consensus core $S_{\mathrm{core}} = S_\alpha \cap S_\beta$. If $|S_{\mathrm{core}}| > \lfloor \tau_{\mathrm{core}} k_P \rfloor$ for a retention cap $\tau_{\mathrm{core}} \in (0, 1)$, only the $\lfloor \tau_{\mathrm{core}} k_P \rfloor$ highest-scoring nodes in $S_{\mathrm{core}}$ are kept so that the offspring leaves room to enter the target gap. The remaining $k_P - |S_{\mathrm{core}}|$ slots are drawn without replacement from $V_{\mathrm{all}} \setminus S_{\mathrm{core}}$ with weights proportional to $s(v) + \varepsilon_1$, falling back to $U_+ \setminus S_{\mathrm{core}}$ with weights proportional to $e_0(v) + \varepsilon_1$ whenever $|V_{\mathrm{all}}| < k_P$. One follow-up swap from Section~\ref{sec:mutation} is then applied to break symmetry and improve uniqueness.
+
+\subsection{Bidirectional trace-guided randomized swap} \label{sec:mutation}
+
+Recombination can only assemble nodes already present in the three leaders, so local swaps remain essential for introducing unexplored vertices and pushing the front toward lower cost or larger spread. A single-node swap modifies a seed set $S$ using the cached trace $(\mathbf{c}, \boldsymbol{\phi})$ of the reference leader $\alpha$. First, a swap mode $\mu \in \{\mathrm{left}, \mathrm{right}, \mathrm{explore}\}$ is sampled from a direction-dependent probability distribution $\mathbf{q}_d$ conditioned on the target gap direction $d \in \{\mathrm{left}, \mathrm{mid}, \mathrm{right}\}$. When the swap serves as a mutation immediately after recombination, the mode switches to $\mathrm{explore}$ with probability $p_{\mathrm{exp}}$.
+
+In a leftward swap, where $\mu = \mathrm{left}$, each seed $v \in S$ receives efficiency credit $\psi_{\mathrm{left}}(v) = c(v)/(d_v^{\mathrm{out}} + 1)$. One outgoing seed $v_{\mathrm{out}}$ is drawn from the $\min(K_c, k_P)$ lowest-$\psi_{\mathrm{left}}$ seeds with probability proportional to $(\psi_{\mathrm{left}}(v) + \varepsilon_2)^{-1}$. Let $P_{\mathrm{in}} = \{u \in U \setminus S \mid d_u^{\mathrm{out}} < d_{v_{\mathrm{out}}}^{\mathrm{out}}\}$ denote the strictly cheaper non-seeds, falling back to $U \setminus S$ if that set is empty. Each candidate $u \in P_{\mathrm{in}}$ is scored by
+\begin{equation}
+\kappa_{\mathrm{left}}(u) = \bigl(\phi(u) + c_\phi\bigr)\, e_0(u),
+\label{eq:swap_left}
+\end{equation}
+and the incoming seed $u_{\mathrm{in}}$ is sampled from the top $\min(K_c, |P_{\mathrm{in}}|)$ candidates with probability proportional to $\kappa_{\mathrm{left}}(u) + \varepsilon_1$. In a rightward swap, where $\mu = \mathrm{right}$, each seed is scored by its raw credit $\psi_{\mathrm{right}}(v) = c(v)$, $v_{\mathrm{out}}$ is drawn from the bottom $\min(K_c, k_P)$ seeds with probability proportional to $(\psi_{\mathrm{right}}(v) + \varepsilon_2)^{-1}$, and $u_{\mathrm{in}}$ is sampled from the top $\min(K_c, |U \setminus S|)$ non-seeds according to
+\begin{equation}
+\kappa_{\mathrm{right}}(u) = \bigl(\phi(u) + c_\phi\bigr)\, r_0(u).
+\label{eq:swap_right}
+\end{equation}
+
+In an exploratory swap, where $\mu = \mathrm{explore}$, a uniformly random seed $v_{\mathrm{out}} \in S$ is replaced by a uniformly random node $u_{\mathrm{in}}$ from $U_+ \setminus S$, expanding the pool to $U \setminus S$ with probability $p_{\mathrm{all}}$. Multiplying $\phi(u) + c_\phi$ by $e_0(u)$ or $r_0(u)$ in Eqs.~\eqref{eq:swap_left}--\eqref{eq:swap_right} prevents high-frontier boundary nodes with zero outgoing reach from dominating candidate selection, while the additive floor $c_\phi > 0$ and the truncated Top-$K_c$ roulette pool preserve exploration outside the current cascade boundary.
+
+\subsection{External archive maintenance} \label{sec:archive}
+
+Because the problem is bi-objective, keeping $\mathcal{A}$ sorted in ascending order of $g_2$ supports exact insertion and deduplication in $O(m)$ time, where $m = |\mathcal{A}|$. A newly evaluated candidate $\mathbf{g}' = (-\sigma_P', g_2')$ is discarded if any existing member satisfies $g_i \le g_i' + \varepsilon_{\mathrm{dom}}$ for both $i \in \{1,2\}$, where $\varepsilon_{\mathrm{dom}} > 0$ is a small dominance tolerance. Otherwise, all members weakly dominated by $\mathbf{g}'$ are removed and $\mathbf{g}'$ is inserted in sorted order. Whenever $|\mathcal{A}| > N_a$, the interior member with the smallest normalized crowding distance $(\tilde{g}_2^{(j+1)} - \tilde{g}_2^{(j-1)}) + (\tilde{f}_1^{(j+1)} - \tilde{f}_1^{(j-1)})$ is deleted, preserving both extreme endpoints \cite{deb2002fast}.
+
+\subsection{Computational complexity} \label{sec:complexity}
+
+Precomputing the effective matrix $\mathbf{W}^{\mathrm{eff}}$, its compressed sparse row layout, and the static priors $r_0$ and $e_0$ requires $O(N + \sum_{l=1}^{L} |E_l|)$ time once before search. Within each optimization step, hypervolume-gap leader selection and archive maintenance each take $O(m)$ time, discrete recombination takes $O(k_P \log k_P)$ time, and scoring and sampling a swap candidate take $O(N)$ time. By contrast, a single traced CLTM evaluation costs $O(R \cdot (N + \mathrm{nnz}(\mathbf{W}^{\mathrm{eff}})))$ for diffusion updates in the worst case. For trace bookkeeping, frontier scanning inspects each incoming arc of inactive nodes once in $O(\mathrm{nnz}(\mathbf{W}^{\mathrm{eff}}))$ time per realization, whereas backward traversal of stored parent pointers $\pi_r$ in the released C++ implementation takes $O(N \cdot h_r)$ time per realization, where $h_r \le N$ is the positive cascade depth, giving $O(N^2)$ in the worst case on a single chain and reducing to $O(N)$ if $\operatorname{root}_r(u)$ is propagated directly at activation time; neither step introduces extra random draws. Across a run of $B$ unique evaluations, algorithmic overhead is therefore negligible relative to diffusion simulation, so total runtime remains comparable to standard single-evaluation multi-objective baselines under the same budget $B$.
+
+\section{Experiments and Results} \label{sec_4}
+
+The experiments compare MO-IGWO with the four continuous random-key optimizers NSGA-II, MOPSO, MOGWO, and MOEA/D on ten networks. Hypervolume and inverted generational distance use fixed theoretical normalization bounds. Inverted generational distance is measured against reference fronts obtained by exhaustive enumeration on Dolphins and CS-Aarhus and against empirical reference fronts on the other eight networks. Further experiments examine spread under deployment-cost caps, alternative negative seed sets, the relation between root-seed attribution and marginal gains, evaluation budgets, trace ablation, threshold distributions, and the aggregation of multiplex layers. Four directed empirical multiplexes are then examined as case studies.
+
+\subsection{Datasets and preprocessing}
+
+Ten benchmark instances enter the main comparison in Table~\ref{tab:dataset_construction}. Dolphins is the Doubtful Sound bottlenose association network \cite{lusseau2003bottlenose}, and NetScience is the largest connected component of Newman's coauthorship network of network scientists \cite{newman2006finding}. Both edge lists are the Network Repository copies of those graphs \cite{rossi2015network}. WS200, ER200, and BA200 are generated three-layer graphs, respectively Watts--Strogatz \cite{watts1998collective}, Erd\H{o}s--R\'enyi \cite{erdos1960evolution}, and Barab\'asi--Albert \cite{barabasi1999emergence}. CS-Aarhus keeps the Lunch, Facebook, and Work layers of a departmental social multiplex \cite{magnani2013combinatorial}. Oryctolagus is a genetic multiplex distributed with MuxViz \cite{dedomenico2015muxviz}. \textit{C.\ elegans} joins electric, monadic, and polyadic synapses \cite{chen2006wiring} in the MuxViz layering \cite{dedomenico2015muxviz}. Plasmodium is the genetic multiplex used in the structural-reducibility study \cite{dedomenico2015structural}. The genetic layers of Oryctolagus and Plasmodium are drawn from BioGRID \cite{stark2006biogrid}. Undirected graphs are converted into directed layers by splitting each undirected edge into two reciprocal arcs. Self-loops are removed from every layer before influence normalization and cost calculation. Single-layer graphs correspond to $L = 1$ with $w_1 = 1$.
+
+CKM-Peoria comes from the Coleman--Katz--Menzel physicians innovation study \cite{coleman1966medical}. It has $N = 117$ nodes, three layers, and $k_P = k_N = 6$. The advice, discussion, and friendship layers contain $242$, $154$, and $147$ directed arcs. The survey records nominations, so nomination arcs are reversed and each nominated advisor, discussant, or friend directs influence toward the nominating physician. The resulting graph has $543$ directed arcs.
+
+Self-loop removal changes the stored arc counts of the three biological multiplexes. Oryctolagus has $2$, $0$, and $1$ self-loops on its three layers, leaving $40$, $1$, and $99$ arcs. \textit{C.\ elegans} has $3$, $0$, and $0$ self-loops, leaving $1027$, $1639$, and $3193$ arcs. Plasmodium has $61$, $0$, and $1$ self-loops, leaving $2454$, $1$, and $4$ arcs. Table~\ref{tab:dataset_construction} reports the counts after removal. MO-IGWO and the four continuous baselines were rerun on these three networks under the loop-free topology. On the seven networks without self-loops, the previously paired runs of MO-IGWO and the continuous baselines were rescored with the fixed normalization and the empirical reference fronts.
+
+\begin{table}[!htbp]
+\centering
+\caption{Statistics and preprocessing of the ten benchmark instances. Arc counts are given after self-loop removal.}
+\label{tab:dataset_construction}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabularx}{\textwidth}{@{}lrrc>{\raggedright\arraybackslash}p{4.05cm}>{\raggedright\arraybackslash}X r@{}}
+\toprule
+Instance & $N$ & $L$ & Type & Arcs per layer, total & Construction and preprocessing & $k_P=k_N$ \\
+\midrule
+Dolphins & 62 & 1 & Undir. & 318, total 318 & 159 undirected edges converted to reciprocal arcs & 3 \\
+NetScience & 379 & 1 & Undir. & 1828, total 1828 & 914 undirected edges converted to reciprocal arcs; largest connected component & 19 \\
+WS200 & 200 & 3 & Undir. & 2400, 2400, 2400, total 7200 & Three independent WS layers, $K=6$, $p=0.10$; reciprocal arcs & 10 \\
+ER200 & 200 & 3 & Undir. & 1540, 1636, 1612, total 4788 & Three independent ER layers, $p=0.04$; reciprocal arcs & 10 \\
+BA200 & 200 & 3 & Undir. & 1188, 1188, 1188, total 3564 & Three independent BA layers, $m=3$; reciprocal arcs & 10 \\
+CS-Aarhus & 61 & 3 & Undir. & 386, 248, 388, total 1022 & Lunch, Facebook, and Work; undirected edges converted to reciprocal arcs & 3 \\
+CKM-Peoria$^{*}$ & 117 & 3 & Dir. & 242, 154, 147, total 543 & Advice, discussion, and friendship; nominations reversed to influence flow & 6 \\
+Oryctolagus$^{*}$ & 144 & 3 & Dir. & 40, 1, 99, total 140 & BioGRID and MuxViz genetic layers; 3 self-loops removed & 7 \\
+\textit{C.\ elegans}$^{*}$ & 279 & 3 & Dir. & 1027, 1639, 3193, total 5859 & Electric, monadic, and polyadic synapses; 3 self-loops removed & 14 \\
+Plasmodium$^{*}$ & 1203 & 3 & Dir. & 2454, 1, 4, total 2459 & BioGRID and MuxViz genetic layers; 62 self-loops removed & 60 \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+{\footnotesize\raggedright $^{*}$Directed empirical multiplexes used in the trace, budget, threshold, negative-seed, and case-study analyses.\par}
+\end{table}
+
+\subsection{Baselines and experimental protocol} \label{sec:protocol}
+
+All optimizers share the competitive linear threshold model, the effective influence matrix, the negative seed set $S_N$, the common random-number evaluation stream, and hash-based caching. A cache hit does not consume the unique-evaluation budget. MO-IGWO follows Algorithm~\ref{alg:moigwo}. The continuous baselines use random-key encoding \cite{bean1994random} and exclusion-aware $\operatorname{TopK}$ decoding onto $V \setminus S_N$. NSGA-II uses non-dominated sorting and crowding distance \cite{deb2002fast}. MOEA/D uses Tchebycheff decomposition \cite{zhang2007moea}. MOPSO uses an external archive and grid-based leader selection \cite{coello2004mopso}. MOGWO uses three leaders selected from an external archive \cite{mirjalili2016mogwo}. Continuous baselines are also limited to $150$ outer iterations, so they may stop before using $2{,}000$ unique evaluations when decoded seed sets repeat. In the case studies, degree, closeness, betweenness, PageRank, and $K$-shell each supply one seed set of size $k_P$, evaluated on the same test stream and shown beside the optimizer fronts.
+
+MO-IGWO starts from a stratified initial population of $40$ seed sets, generated by the initialization in Section~\ref{sec:init}.
+
+The default negative seed set contains the $k_N$ nodes with the largest total out-degree, and $k_N = k_P = \max(1, \operatorname{round}(0.05N))$. Layer weights follow the square-root rule
+\begin{equation}
+w_l = \frac{\sqrt{|E_l|}}{\sum_{r=1}^{L} \sqrt{|E_r|}}, \qquad l = 1, \ldots, L.
+\label{eq:layer_weights}
+\end{equation}
+The main comparison uses $30$ paired runs, a common maximum unique-evaluation budget of $B = 2{,}000$, $R_{\mathrm{train}} = 200$ diffusion replicates during search, and $R_{\mathrm{test}} = 1{,}000$ independent replicates for re-evaluating each final archive. Every indicator reported below is computed from the re-evaluated archive.
+
+Table~\ref{tab:coeffs} lists the MO-IGWO hyperparameters, which are identical on all networks. The remaining constants are $\gamma_b = 0.25$, $\delta_b = 0.2$, and $\eta_{\mathrm{floor}} = 0.05$ in Eq.~\eqref{eq:hvgap}, $\beta_q = 0.5$ and $\tau_{\mathrm{core}} = 0.7$ in Section~\ref{sec:crossover}, $c_\phi = 0.25$, $p_{\mathrm{exp}} = 0.35$, and $p_{\mathrm{all}} = 0.10$ in Section~\ref{sec:mutation}, mode distributions $\mathbf{q}_{\mathrm{left}} = (0.70, 0.15, 0.15)$, $\mathbf{q}_{\mathrm{right}} = (0.15, 0.70, 0.15)$, and $\mathbf{q}_{\mathrm{mid}} = (0.40, 0.40, 0.20)$, retry limit $T_{\mathrm{retry}} = 10$, and tolerances $\varepsilon = \varepsilon_1 = 10^{-6}$, $\varepsilon_2 = 10^{-3}$, and $\varepsilon_{\mathrm{dom}} = 10^{-9}$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Global hyperparameters of MO-IGWO.}
+\label{tab:coeffs}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lll}
+\toprule
+Symbol & Role & Default value \\
+\midrule
+$N_p$ & Stratified initial population size & $40$ \\
+$N_a$ & Maximum external archive capacity & $100$ \\
+$(w_\alpha, w_\beta, w_\delta)$ & Discrete grey wolf leader weights in Eq.~\eqref{eq:consensus} & $(0.50,\ 0.30,\ 0.20)$ \\
+$(p_{\mathrm{hi}}, p_{\mathrm{lo}})$ & Recombination probability schedule in Eq.~\eqref{eq:pcross} & $(0.65,\ 0.30)$ \\
+$p_{\mathrm{lr}}$ & Long-range leader pairing probability & $0.25$ \\
+$K_c$ & Truncated Top-$K_c$ roulette pool size & $16$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Fixed normalization and reference fronts}
+
+The objectives are normalized with bounds that depend on the network and the feasible node set, and remain fixed across algorithms and runs:
+\begin{equation}
+\tilde f_1 = 1 - \frac{\sigma_P}{N}, \qquad
+\tilde f_2 =
+\begin{cases}
+\dfrac{g_2 - C_{\min}}{C_{\max} - C_{\min}}, & C_{\max} > C_{\min},\\[6pt]
+0, & C_{\max} = C_{\min}.
+\end{cases}
+\label{eq:fixed_norm}
+\end{equation}
+Here $C_{\min}$ is the sum of the $k_P$ smallest out-degrees among the nodes in $U$, and $C_{\max}$ is the sum of the $k_P$ largest out-degrees in $U$. Hypervolume uses the reference point $\mathbf{r} = (1.05, 1.05)$. Because $\sigma_P \leq N$ and $C_{\min} \leq g_2 \leq C_{\max}$, both normalized objectives lie in $[0,1]$, so the reference point is worse than every feasible solution.
+
+The reference fronts are built once for each network and are shared by all compared algorithms. Dolphins and CS-Aarhus have small enough feasible spaces for exhaustive enumeration. Their reference fronts are obtained by enumerating every feasible seed set and evaluating those sets on a common evaluation stream. For each remaining network, a separate reference search uses random seeds that are not used by the $30$ evaluated runs. It pools three repetitions each of MO-IGWO, a separate NSGA-II search over discrete seed sets, and a random-swap reference search, with $6{,}000$ unique evaluations per repetition and $200$ search replicates. The MO-IGWO repetitions used to construct these fronts are separate from the $30$ main-comparison runs. The candidate solutions are re-evaluated with $1{,}000$ replicates from a separate stream and then filtered for non-dominance. These fronts are approximations and are called empirical reference fronts. Hypervolume uses the normalization bounds in Eq.~\eqref{eq:fixed_norm} and the reference point $\mathbf{r} = (1.05, 1.05)$, so its value does not depend on the reference front. Hypervolume is the primary indicator. Inverted generational distance, IGD+, and generational distance depend on the reference front. Table~\ref{tab:reference} lists the bounds, front types, sizes, and hypervolumes.
+
+\begin{table}[!htbp]
+\centering
+\caption{Fixed cost bounds and reference fronts used for hypervolume and inverted generational distance.}
+\label{tab:reference}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrlrr}
+\toprule
+Instance & $C_{\min}$ & $C_{\max}$ & Reference front & Size & HV \\
+\midrule
+% BEGIN generated/reference_rows.tex
+Dolphins & 3 & 29 & Exhaustive enumeration & 24 & 0.2488 \\
+CS-Aarhus & 7 & 101 & Exhaustive enumeration & 34 & 0.1740 \\
+CKM-Peoria & 0 & 70 & Empirical reference front & 44 & 0.1959 \\
+Oryctolagus & 0 & 12 & Empirical reference front & 11 & 0.1251 \\
+WS200 & 323 & 390 & Empirical reference front & 28 & 0.2622 \\
+ER200 & 150 & 305 & Empirical reference front & 63 & 0.1741 \\
+BA200 & 90 & 352 & Empirical reference front & 79 & 0.1336 \\
+NetScience & 19 & 199 & Empirical reference front & 108 & 0.2420 \\
+\textit{C.\ elegans} & 64 & 572 & Empirical reference front & 128 & 0.1914 \\
+Plasmodium & 0 & 415 & Empirical reference front & 202 & 0.2151 \\
+% END generated/reference_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+Inverted generational distance is defined in Eq.~\eqref{eq:igd} in the normalized space of Eq.~\eqref{eq:fixed_norm}. The weakly Pareto-compliant indicator IGD+ replaces each coordinate difference by its positive part before computing the distance from a reference point to the archive. It is reported as an auxiliary indicator in the case-study tables.
+
+Paired comparisons use the exact two-sided Wilcoxon signed-rank test, paired by run index \cite{derrac2011practical}. Holm--Bonferroni adjustment controls the family-wise error rate \cite{holm1979simple}. In the main comparison, the family for each indicator contains all $40$ comparisons between MO-IGWO and the four baselines on the ten networks. A difference that is not significant after adjustment is reported as nonsignificant and is not interpreted as equivalence.
+
+\subsection{Main benchmark comparison}
+
+MO-IGWO has the higher mean fixed-reference hypervolume and the lower mean inverted generational distance than the four continuous random-key baselines in all $40$ network and baseline pairs for each indicator, as shown in Table~\ref{tab:algperf_mo}. All $40$ hypervolume differences and all $40$ inverted generational distance differences are significant after Holm--Bonferroni adjustment over the family of $40$ comparisons for that indicator. The consistent differences in both indicators show that MO-IGWO produces archive approximations with greater dominated objective-space coverage and closer proximity to the reference fronts under the evaluation protocol used here. The size of the advantage varies across networks and does not show a monotonic relationship with network size.
+
+\begin{table}[!htbp]
+\centering
+\caption{Fixed-reference hypervolume and inverted generational distance on ten networks over $30$ paired runs, reported as mean $\pm$ standard deviation.}
+\label{tab:algperf_mo}
+\footnotesize
+\setlength{\tabcolsep}{1.6pt}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{llccccc}
+\toprule
+Instance & Metric & MO-IGWO & MOPSO & MOGWO & NSGA-II & MOEA/D \\
+\midrule
+% BEGIN generated/main_rows.tex
+Dolphins & HV & $\mathbf{0.2456\pm 0.0023}$ & $0.2416\pm 0.0029^{+}$ & $0.2417\pm 0.0028^{+}$ & $0.2348\pm 0.0154^{+}$ & $0.2374\pm 0.0057^{+}$ \\
+ & IGD & $\mathbf{0.0065\pm 0.0021}$ & $0.0173\pm 0.0078^{+}$ & $0.0162\pm 0.0079^{+}$ & $0.0194\pm 0.0178^{+}$ & $0.0254\pm 0.0115^{+}$ \\
+\midrule
+CS-Aarhus & HV & $\mathbf{0.1723\pm 0.0011}$ & $0.1677\pm 0.0036^{+}$ & $0.1667\pm 0.0034^{+}$ & $0.1619\pm 0.0093^{+}$ & $0.1545\pm 0.0099^{+}$ \\
+ & IGD & $\mathbf{0.0104\pm 0.0041}$ & $0.0186\pm 0.0071^{+}$ & $0.0186\pm 0.0062^{+}$ & $0.0229\pm 0.0140^{+}$ & $0.0438\pm 0.0267^{+}$ \\
+\midrule
+CKM-Peoria & HV & $\mathbf{0.1894\pm 0.0014}$ & $0.1719\pm 0.0046^{+}$ & $0.1703\pm 0.0040^{+}$ & $0.1715\pm 0.0079^{+}$ & $0.1679\pm 0.0072^{+}$ \\
+ & IGD & $\mathbf{0.0097\pm 0.0012}$ & $0.0313\pm 0.0105^{+}$ & $0.0391\pm 0.0145^{+}$ & $0.0288\pm 0.0125^{+}$ & $0.0509\pm 0.0239^{+}$ \\
+\midrule
+Oryctolagus & HV & $\mathbf{0.1249\pm 0.0002}$ & $0.1236\pm 0.0009^{+}$ & $0.1234\pm 0.0010^{+}$ & $0.1228\pm 0.0044^{+}$ & $0.1203\pm 0.0024^{+}$ \\
+ & IGD & $\mathbf{0.0002\pm 0.0002}$ & $0.0079\pm 0.0104^{+}$ & $0.0166\pm 0.0188^{+}$ & $0.0090\pm 0.0078^{+}$ & $0.0613\pm 0.0413^{+}$ \\
+\midrule
+WS200 & HV & $\mathbf{0.2528\pm 0.0026}$ & $0.2088\pm 0.0059^{+}$ & $0.2035\pm 0.0095^{+}$ & $0.1862\pm 0.0192^{+}$ & $0.1951\pm 0.0163^{+}$ \\
+ & IGD & $\mathbf{0.0274\pm 0.0187}$ & $0.1008\pm 0.0258^{+}$ & $0.1022\pm 0.0201^{+}$ & $0.1178\pm 0.0443^{+}$ & $0.1387\pm 0.0380^{+}$ \\
+\midrule
+ER200 & HV & $\mathbf{0.1676\pm 0.0015}$ & $0.1274\pm 0.0048^{+}$ & $0.1248\pm 0.0040^{+}$ & $0.1255\pm 0.0097^{+}$ & $0.1327\pm 0.0069^{+}$ \\
+ & IGD & $\mathbf{0.0117\pm 0.0016}$ & $0.0710\pm 0.0146^{+}$ & $0.0754\pm 0.0114^{+}$ & $0.0860\pm 0.0307^{+}$ & $0.0667\pm 0.0202^{+}$ \\
+\midrule
+BA200 & HV & $\mathbf{0.1297\pm 0.0005}$ & $0.1195\pm 0.0023^{+}$ & $0.1176\pm 0.0014^{+}$ & $0.1210\pm 0.0037^{+}$ & $0.1175\pm 0.0027^{+}$ \\
+ & IGD & $\mathbf{0.0092\pm 0.0012}$ & $0.0288\pm 0.0185^{+}$ & $0.0339\pm 0.0136^{+}$ & $0.0189\pm 0.0081^{+}$ & $0.0522\pm 0.0295^{+}$ \\
+\midrule
+NetScience & HV & $\mathbf{0.2347\pm 0.0019}$ & $0.1791\pm 0.0058^{+}$ & $0.1744\pm 0.0040^{+}$ & $0.1917\pm 0.0083^{+}$ & $0.1758\pm 0.0044^{+}$ \\
+ & IGD & $\mathbf{0.0083\pm 0.0009}$ & $0.0706\pm 0.0158^{+}$ & $0.0766\pm 0.0119^{+}$ & $0.0578\pm 0.0170^{+}$ & $0.0904\pm 0.0194^{+}$ \\
+\midrule
+\textit{C.\ elegans} & HV & $\mathbf{0.1856\pm 0.0014}$ & $0.1374\pm 0.0039^{+}$ & $0.1356\pm 0.0033^{+}$ & $0.1520\pm 0.0063^{+}$ & $0.1351\pm 0.0065^{+}$ \\
+ & IGD & $\mathbf{0.0076\pm 0.0010}$ & $0.0977\pm 0.0174^{+}$ & $0.0990\pm 0.0181^{+}$ & $0.0600\pm 0.0167^{+}$ & $0.1135\pm 0.0259^{+}$ \\
+\midrule
+Plasmodium & HV & $\mathbf{0.2095\pm 0.0008}$ & $0.1384\pm 0.0029^{+}$ & $0.1346\pm 0.0024^{+}$ & $0.1647\pm 0.0051^{+}$ & $0.1349\pm 0.0039^{+}$ \\
+ & IGD & $\mathbf{0.0061\pm 0.0006}$ & $0.1412\pm 0.0130^{+}$ & $0.1441\pm 0.0132^{+}$ & $0.0614\pm 0.0088^{+}$ & $0.1648\pm 0.0191^{+}$ \\
+% END generated/main_rows.tex
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}
+{\footnotesize\raggedright $+$: MO-IGWO is significantly better after Holm--Bonferroni adjustment over $40$ comparisons for the same indicator. Bold marks the best mean in each row. Inverted generational distance uses the reference fronts in Table~\ref{tab:reference}.\par}
+\end{table}
+
+The duplicate rate and the number of unique evaluations in Table~\ref{tab:effort} describe different aspects of the search. The duplicate rate is the percentage of objective calls that returned a seed set already stored in the cache, whereas the unique-evaluation count records the number of distinct candidates actually assessed. All methods were subject to the same maximum unique-evaluation budget of $2{,}000$. The actual number of unique evaluations can differ across methods because duplicate candidates are intercepted by the evaluation cache and because the continuous baselines can stop at the outer-iteration limit before reaching the cap. MO-IGWO reaches the evaluation cap of $2{,}000$ unique evaluations on every network. NSGA-II and MOEA/D use fewer unique evaluations on several networks, and both have high duplicate rates on most networks. MOPSO and MOGWO also produce repeated candidates, with duplicate rates of $47.8\%$ and $49.7\%$ on Dolphins and $58.1\%$ and $63.7\%$ on CS-Aarhus. MO-IGWO has duplicate rates of $76.8\%$ on Dolphins and $78.1\%$ on CS-Aarhus. A repeated proposal is intercepted by the hash cache before evaluation and does not consume a unique evaluation. Algorithm~\ref{alg:moigwo} retries candidate generation when a proposal is already cached, so the repeated proposals do not reduce the number of unique evaluations used by MO-IGWO. On the larger networks, the duplicate rate of MO-IGWO falls to $1.9\%$ on Plasmodium and $3.3\%$ on NetScience.
+
+Averaged over the ten networks, mean runtime in Table~\ref{tab:runtime} is $9.96$ seconds for MO-IGWO, $9.49$ seconds for MOPSO, $9.48$ seconds for MOGWO, $12.58$ seconds for NSGA-II, and $8.18$ seconds for MOEA/D. MO-IGWO is faster than NSGA-II on every network, and its runtime stays close to that of MOPSO and MOGWO while trace bookkeeping is included.
+
+\begin{table}[!htbp]
+\centering
+\caption{Runtime in seconds over $30$ paired runs, reported as mean $\pm$ standard deviation.}
+\label{tab:runtime}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{lccccc}
+\toprule
+Instance & MO-IGWO & MOPSO & MOGWO & NSGA-II & MOEA/D \\
+\midrule
+Dolphins & $5.25\pm 1.15$ & $4.56\pm 0.69$ & $4.55\pm 1.07$ & $7.36\pm 0.61$ & $2.48\pm 0.50$ \\
+CS-Aarhus & $4.62\pm 0.31$ & $4.96\pm 0.62$ & $5.13\pm 0.88$ & $6.71\pm 0.57$ & $1.59\pm 0.31$ \\
+CKM-Peoria & $4.25\pm 0.11$ & $3.71\pm 0.41$ & $3.63\pm 0.20$ & $7.27\pm 0.49$ & $3.90\pm 0.34$ \\
+Oryctolagus & $3.24\pm 0.10$ & $3.49\pm 0.18$ & $3.23\pm 0.09$ & $6.61\pm 0.50$ & $2.60\pm 0.55$ \\
+WS200 & $10.32\pm 0.30$ & $9.56\pm 0.34$ & $9.48\pm 0.36$ & $13.66\pm 1.93$ & $4.36\pm 1.97$ \\
+ER200 & $10.23\pm 0.31$ & $9.45\pm 0.30$ & $9.50\pm 0.41$ & $13.54\pm 0.93$ & $8.80\pm 1.42$ \\
+BA200 & $9.71\pm 0.39$ & $9.10\pm 0.27$ & $9.14\pm 0.48$ & $12.41\pm 0.66$ & $8.08\pm 1.78$ \\
+NetScience & $14.00\pm 0.55$ & $13.21\pm 0.35$ & $13.17\pm 0.30$ & $16.52\pm 0.82$ & $13.55\pm 0.29$ \\
+\textit{C.\ elegans} & $9.96\pm 0.09$ & $9.39\pm 0.13$ & $9.35\pm 0.10$ & $11.64\pm 0.32$ & $8.42\pm 1.50$ \\
+Plasmodium & $28.05\pm 0.40$ & $27.52\pm 0.29$ & $27.66\pm 0.35$ & $30.07\pm 0.23$ & $27.98\pm 0.30$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Unique evaluations and duplicate rate over $30$ paired runs. Each cell gives the mean number of unique evaluations and the duplicate rate in percent.}
+\label{tab:effort}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{lccccc}
+\toprule
+Instance & MO-IGWO & MOPSO & MOGWO & NSGA-II & MOEA/D \\
+\midrule
+Dolphins & 2000; 76.8 & 1999; 47.8 & 1936; 49.7 & 615; 94.6 & 952; 84.2 \\
+CS-Aarhus & 2000; 78.1 & 1996; 58.1 & 1844; 63.7 & 593; 94.8 & 372; 93.8 \\
+CKM-Peoria & 2000; 32.7 & 2000; 2.2 & 2000; 0.1 & 1455; 87.2 & 1841; 65.4 \\
+Oryctolagus & 2000; 34.7 & 2000; 11.1 & 2000; 0.4 & 1681; 84.5 & 1397; 75.4 \\
+WS200 & 2000; 10.1 & 2000; 2.6 & 2000; 0.0 & 1565; 85.5 & 663; 89.0 \\
+ER200 & 2000; 11.2 & 2000; 0.3 & 2000; 0.0 & 1956; 76.2 & 1603; 73.2 \\
+BA200 & 2000; 6.8 & 2000; 0.6 & 2000; 0.0 & 2000; 70.3 & 1538; 74.2 \\
+NetScience & 2000; 3.3 & 2000; 0.1 & 2000; 0.0 & 2000; 65.9 & 2000; 37.9 \\
+\textit{C.\ elegans} & 2000; 4.4 & 2000; 0.1 & 2000; 0.0 & 2000; 67.7 & 1607; 73.1 \\
+Plasmodium & 2000; 1.9 & 2000; 0.0 & 2000; 0.0 & 2000; 57.9 & 2000; 16.2 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Evaluation-indicator validation}
+
+Hypervolume is the primary indicator, and inverted generational distance depends on the reference front. Three auxiliary indicators are computed on the same re-evaluated archives in the fixed normalized space of Eq.~\eqref{eq:fixed_norm}. IGD+ replaces each coordinate difference by its positive part before computing the distance from a reference-front point to the nearest archive point,
+\begin{equation}
+\mathrm{IGD}^{+}(\mathcal{A}, \mathcal{P}^{*}) = \frac{1}{|\mathcal{P}^{*}|} \sum_{\mathbf{p} \in \mathcal{P}^{*}} \min_{\mathbf{a} \in \mathcal{A}} \left\| \max\!\left(\mathbf{a} - \mathbf{p},\, \mathbf{0}\right) \right\|_2.
+\label{eq:igdp}
+\end{equation}
+Generational distance, abbreviated GD, averages the distance from each archive point to its nearest point on the reference front. Spacing is the standard deviation of the nearest-neighbor distances among archive points, measured with the $\ell_1$ distance, and describes the uniformity of the archive rather than its closeness to the reference front. Lower values are preferred for all three indicators. On Dolphins and CS-Aarhus, IGD, IGD+, and GD are measured against the reference fronts obtained by exhaustive enumeration.
+
+Supplementary Table S1 in the accompanying supplementary material reports the three auxiliary indicators. MO-IGWO has the lowest mean IGD+ on all ten networks. It has the lowest mean GD on nine of the ten networks, and the lowest mean spacing on Dolphins, CKM-Peoria, ER200, and NetScience. The auxiliary indicators agree with hypervolume and inverted generational distance in separating MO-IGWO from the continuous baselines on IGD+ and GD.
+
+\subsection{Absolute spread and deployment cost}
+
+Hypervolume summarizes the trade-off, while the largest positive spread in an archive describes the high-spread end directly. MO-IGWO has the highest mean maximum positive spread among the five algorithms on all ten networks. The mean maximum positive spread of all five algorithms on all ten networks is provided in the result archives of the supplementary archive \texttt{MO-IGWO-\allowbreak Supplementary.zip}. The four case-study tables in Section~\ref{sec:case_studies} report this quantity for the four directed empirical multiplexes.
+
+Deployment cost is examined through the low-cost envelope in Eq.~\eqref{eq:lowcost_envelope}. Six networks, namely Dolphins, CS-Aarhus, CKM-Peoria, Oryctolagus, \textit{C.\ elegans}, and Plasmodium, are evaluated at five cost caps placed at $20\%$, $40\%$, $60\%$, $80\%$, and $100\%$ of the interval from $C_{\min}$ to $C_{\max}$. These networks comprise a single-layer benchmark, two social multiplexes, two genetic multiplexes, and one neuronal multiplex. For each run and cap, the largest positive spread among archive members whose cost does not exceed the cap is recorded. Relative regret is the proportional shortfall of the mean spread from the largest spread available on the reference front of the same network under the same cap. Table~\ref{tab:cost} averages this regret over the five caps.
+
+Averaged over all six networks and five caps, relative regret is $0.0251$ for MO-IGWO, $0.0998$ for NSGA-II, $0.1484$ for MOPSO, $0.1550$ for MOGWO, and $0.1885$ for MOEA/D. MO-IGWO has the lowest mean regret on each of the six networks. On \textit{C.\ elegans}, its mean regret is $0.0431$, compared with $0.1771$ for NSGA-II, the lowest mean regret among the continuous baselines on that network. The lower average regret of MO-IGWO indicates that its archive more often retains high-spread choices across the tested cost levels on these six networks.
+
+\begin{table}[!htbp]
+\centering
+\caption{Mean relative regret of positive spread under five deployment-cost caps, averaged over $30$ runs. Lower values are better.}
+\label{tab:cost}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{lccccc}
+\toprule
+Instance & MO-IGWO & MOPSO & MOGWO & NSGA-II & MOEA/D \\
+\midrule
+% BEGIN generated/cost_rows.tex
+Dolphins & \textbf{0.0167} & 0.0397 & 0.0388 & 0.0609 & 0.0606 \\
+CS-Aarhus & \textbf{0.0147} & 0.0238 & 0.0273 & 0.0484 & 0.0938 \\
+CKM-Peoria & \textbf{0.0443} & 0.1286 & 0.1400 & 0.0746 & 0.1663 \\
+Oryctolagus & \textbf{0.0030} & 0.0229 & 0.0256 & 0.0142 & 0.0737 \\
+\textit{C.\ elegans} & \textbf{0.0431} & 0.2638 & 0.2697 & 0.1771 & 0.2987 \\
+Plasmodium & \textbf{0.0288} & 0.4115 & 0.4287 & 0.2234 & 0.4380 \\
+\midrule
+Mean & \textbf{0.0251} & 0.1484 & 0.1550 & 0.0998 & 0.1885 \\
+% END generated/cost_rows.tex
+\bottomrule
+\end{tabular}%
+}\par
+\vspace{2pt}
+{\footnotesize\raggedright Regret is measured relative to the best positive spread on the reference front of the same network under the same cost cap.\par}
+\end{table}
+
+\subsection{Negative-seed robustness}
+
+Alternative constructions of the negative seed set test whether the comparison between MO-IGWO and continuous NSGA-II is maintained. The main experiments choose the negative seeds by total out-degree. Three constructions are compared on the four directed empirical multiplexes: the highest out-degree nodes, uniformly random nodes shared by all algorithms within a run, and the nodes with the highest directed betweenness on the support of the effective matrix. Each setting uses $10$ paired runs and budget $B = 2{,}000$. The compared methods are MO-IGWO and continuous NSGA-II. Table~\ref{tab:negseed} reports fixed-reference hypervolume and the maximum positive spread in the final archive.
+
+MO-IGWO has higher mean hypervolume than continuous NSGA-II in all $12$ network and strategy combinations, and every difference is significant after Holm--Bonferroni adjustment over these $12$ comparisons. MO-IGWO also has the higher mean maximum positive spread in all $12$ combinations. On Plasmodium with random negative seeds, the mean maximum positive spread is $485.063$ for MO-IGWO and $374.781$ for NSGA-II.
+
+The cost bounds used to normalize hypervolume are computed from the nodes that remain available after the negative seeds are fixed. These bounds can therefore differ among the three negative-seed constructions, and they can differ among runs when the negative seeds are chosen at random. Within one network, one construction, and one run, MO-IGWO and continuous NSGA-II use the same bounds. The hypervolume comparison in Table~\ref{tab:negseed} is made within each negative-seed construction. Hypervolume values from different constructions are not compared directly.
+
+\begin{table}[!htbp]
+\centering
+\caption{Fixed-reference hypervolume and maximum positive spread under three negative-seed constructions over $10$ paired runs, reported as mean $\pm$ standard deviation.}
+\label{tab:negseed}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
+\toprule
+ & & \multicolumn{2}{c}{HV} & \multicolumn{2}{c}{Maximum $\sigma_P$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Instance & Negative seeds & MO-IGWO & NSGA-II & MO-IGWO & NSGA-II \\
+\midrule
+% BEGIN generated/neg_rows.tex
+CKM-Peoria & Top out-degree & $\mathbf{0.1894\pm 0.0012}$ & $0.1756\pm 0.0073$ & $\mathbf{19.505\pm 0.135}$ & $18.920\pm 0.570$ \\
+ & Random & $\mathbf{0.3034\pm 0.0247}$ & $0.2878\pm 0.0285$ & $\mathbf{37.364\pm 2.857}$ & $36.051\pm 3.252$ \\
+ & Betweenness & $\mathbf{0.1856\pm 0.0012}$ & $0.1723\pm 0.0038$ & $\mathbf{18.802\pm 0.297}$ & $18.583\pm 0.278$ \\
+\midrule
+\textit{C.\ elegans} & Top out-degree & $\mathbf{0.1855\pm 0.0018}$ & $0.1486\pm 0.0104$ & $\mathbf{47.581\pm 1.126}$ & $41.760\pm 2.220$ \\
+ & Random & $\mathbf{0.3956\pm 0.0181}$ & $0.3666\pm 0.0202$ & $\mathbf{130.128\pm 5.273}$ & $121.639\pm 6.468$ \\
+ & Betweenness & $\mathbf{0.1957\pm 0.0012}$ & $0.1625\pm 0.0064$ & $\mathbf{51.941\pm 0.870}$ & $45.898\pm 2.256$ \\
+\midrule
+Oryctolagus & Top out-degree & $\mathbf{0.1249\pm 0.0002}$ & $0.1233\pm 0.0027$ & $\mathbf{11.578\pm 0.053}$ & $11.205\pm 0.180$ \\
+ & Random & $\mathbf{0.2454\pm 0.0330}$ & $0.2430\pm 0.0331$ & $\mathbf{56.001\pm 13.472}$ & $55.459\pm 13.734$ \\
+ & Betweenness & $\mathbf{0.2170\pm 0.0005}$ & $0.2155\pm 0.0011$ & $\mathbf{57.645\pm 0.179}$ & $57.333\pm 0.192$ \\
+\midrule
+Plasmodium & Top out-degree & $\mathbf{0.2100\pm 0.0005}$ & $0.1634\pm 0.0038$ & $\mathbf{228.101\pm 1.267}$ & $189.603\pm 6.093$ \\
+ & Random & $\mathbf{0.3541\pm 0.0105}$ & $0.3013\pm 0.0133$ & $\mathbf{485.063\pm 15.742}$ & $374.781\pm 22.585$ \\
+ & Betweenness & $\mathbf{0.2644\pm 0.0011}$ & $0.2153\pm 0.0051$ & $\mathbf{330.885\pm 1.478}$ & $261.487\pm 14.383$ \\
+% END generated/neg_rows.tex
+\bottomrule
+\end{tabular}
+\par
+\vspace{2pt}
+{\footnotesize\raggedright Bold marks the higher mean for each indicator. Hypervolume is compared within the same negative-seed construction because its normalization bounds differ across constructions.\par}
+\end{table}
+
+\subsection{Validation of trace guidance}
+
+Root-seed attribution partitions the simulated positive activations among the seeds. To see whether this accounting agrees with the effect of removing a seed, the leave-one-out marginal gain is defined as
+\begin{equation}
+\Delta(v \mid S) = \sigma_P(S) - \sigma_P(S \setminus \{v\}),
+\label{eq:marginal}
+\end{equation}
+and both quantities are evaluated with the same $500$ diffusion replicates. Table~\ref{tab:attr} summarizes the comparison on random and stratified seed sets. The Spearman correlation between root-seed attribution and marginal gain ranges from $0.867$ to $0.935$ across the four networks. The attribution values sum to the simulated positive spread, with maximum conservation error below $1.5 \times 10^{-14}$. The agreement with leave-one-out marginal gain indicates that root-seed attribution provides a useful ranking signal for seeds within the sampled candidate sets. Its conservation property provides a complementary check that the simulated positive spread is fully assigned across the positive seeds.
+
+\begin{table}[H]
+\centering
+\caption{Spearman correlation between root-seed attribution and leave-one-out marginal gain on the four directed empirical multiplexes.}
+\label{tab:attr}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lrrc}
+\toprule
+Instance & Pairs & Spearman $\rho_s$ & $95\%$ confidence interval \\
+\midrule
+CKM-Peoria & 240 & 0.935 & $[0.906,\ 0.955]$ \\
+Oryctolagus & 245 & 0.867 & $[0.743,\ 0.963]$ \\
+\textit{C.\ elegans} & 280 & 0.887 & $[0.854,\ 0.915]$ \\
+Plasmodium & 600 & 0.868 & $[0.826,\ 0.906]$ \\
+\bottomrule
+\end{tabular}
+\par
+\vspace{2pt}
+{\footnotesize\raggedright Pairs counts the combinations of one seed and one seed set included in the correlation. The seed sets are random and stratified feasible sets.\par}
+\end{table}
+
+\subsection{Budget sensitivity}
+
+Budget sensitivity uses separate runs of MO-IGWO at $B = 500$, $1000$, $2000$, and $4000$, because the recombination schedule depends on the budget. Final archives are re-evaluated on the independent test stream. Table~\ref{tab:budget} reports fixed-reference hypervolume and inverted generational distance of MO-IGWO.
+
+On CKM-Peoria, \textit{C.\ elegans}, and Plasmodium, the mean hypervolume of MO-IGWO increases at every step from $B = 500$ to $B = 4000$, and its mean inverted generational distance decreases at every step. On \textit{C.\ elegans}, mean hypervolume rises from $0.1759$ at $B = 500$ to $0.1886$ at $B = 4000$, and mean inverted generational distance falls from $0.0159$ to $0.0056$. On Oryctolagus, mean hypervolume is $0.1249$ at all four budgets. MO-IGWO continues to improve its archive as the evaluation budget grows on CKM-Peoria, \textit{C.\ elegans}, and Plasmodium, while the change in archive quality with the budget differs across the four networks.
+\begin{table}[!htbp]
+\centering
+\caption{Fixed-reference hypervolume and inverted generational distance of MO-IGWO at four unique-evaluation budgets over $30$ runs, reported as mean $\pm$ standard deviation.}
+\label{tab:budget}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcc}
+\toprule
+Instance & $B$ & HV & IGD \\
+\midrule
+% BEGIN generated/budget_rows.tex
+CKM-Peoria & 500 & $0.1846\pm 0.0017$ & $0.0152\pm 0.0017$ \\
+ & 1000 & $0.1874\pm 0.0015$ & $0.0120\pm 0.0010$ \\
+ & 2000 & $0.1890\pm 0.0016$ & $0.0099\pm 0.0018$ \\
+ & 4000 & $0.1914\pm 0.0013$ & $0.0078\pm 0.0012$ \\
+\midrule
+\textit{C.\ elegans} & 500 & $0.1759\pm 0.0033$ & $0.0159\pm 0.0018$ \\
+ & 1000 & $0.1818\pm 0.0021$ & $0.0111\pm 0.0015$ \\
+ & 2000 & $0.1856\pm 0.0014$ & $0.0076\pm 0.0010$ \\
+ & 4000 & $0.1886\pm 0.0014$ & $0.0056\pm 0.0006$ \\
+\midrule
+Oryctolagus & 500 & $0.1249\pm 0.0002$ & $0.0005\pm 0.0014$ \\
+ & 1000 & $0.1249\pm 0.0002$ & $0.0002\pm 0.0002$ \\
+ & 2000 & $0.1249\pm 0.0002$ & $0.0002\pm 0.0002$ \\
+ & 4000 & $0.1249\pm 0.0002$ & $0.0002\pm 0.0002$ \\
+\midrule
+Plasmodium & 500 & $0.2031\pm 0.0015$ & $0.0136\pm 0.0021$ \\
+ & 1000 & $0.2068\pm 0.0008$ & $0.0090\pm 0.0009$ \\
+ & 2000 & $0.2095\pm 0.0008$ & $0.0061\pm 0.0006$ \\
+ & 4000 & $0.2123\pm 0.0007$ & $0.0041\pm 0.0004$ \\
+% END generated/budget_rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablation of trace guidance}
+
+The trace ablation uses $30$ paired runs on each of the four directed empirical multiplexes at $B = 2{,}000$. Variant A removes root-seed attribution from recombination and swap scoring. Variant B removes cascade-frontier exposure frequency from swap scoring. Variant C removes both signals. The other operators remain unchanged. The comparison concerns root-seed attribution and cascade-frontier exposure frequency, which records how often a node remains inactive at termination while having at least one positively activated in-neighbor. Table~\ref{tab:ablation} reports means.
+
+On \textit{C.\ elegans}, removing frontier exposure, or removing both signals, significantly lowers hypervolume and increases inverted generational distance. Removing attribution alone also lowers mean hypervolume. On Plasmodium, the two trace signals have different effects. Removing root-seed attribution lowers mean hypervolume from $0.2098$ to $0.2082$ and increases mean inverted generational distance from $0.0059$ to $0.0073$, and the full algorithm is significantly better on both indicators after Holm--Bonferroni adjustment. Removing cascade-frontier exposure frequency increases mean hypervolume to $0.2110$ and reduces mean inverted generational distance to $0.0054$. Both of these differences are significant after Holm--Bonferroni adjustment and favor the variant without cascade-frontier exposure frequency. Removing both signals increases mean hypervolume from $0.2098$ to $0.2105$, and this difference is significant in favor of the variant. On \textit{C.\ elegans}, the full algorithm has mean hypervolume $0.1854$, compared with $0.1811$ when both signals are removed. The contribution of the two trace signals therefore depends on the network.
+\begin{table}[!htbp]
+\centering
+\caption{Trace ablation over $30$ paired runs, reported as mean $\pm$ standard deviation.}
+\label{tab:ablation}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
+\toprule
+Instance & Metric & Full & A: no attribution & B: no frontier & C: no trace \\
+\midrule
+% BEGIN generated/ablation_rows.tex
+CKM-Peoria & HV & $0.1896\pm 0.0013$ & $0.1895\pm 0.0012$ & $0.1900\pm 0.0015$ & $0.1896\pm 0.0010$ \\
+ & IGD & $0.0100\pm 0.0012$ & $0.0099\pm 0.0010$ & $0.0094\pm 0.0010$ & $0.0095\pm 0.0012$ \\
+\midrule
+\textit{C.\ elegans} & HV & $0.1854\pm 0.0020$ & $0.1843\pm 0.0023$ & $0.1819\pm 0.0017^{\dagger}$ & $0.1811\pm 0.0020^{\dagger}$ \\
+ & IGD & $0.0079\pm 0.0011$ & $0.0086\pm 0.0013$ & $0.0092\pm 0.0012^{\dagger}$ & $0.0098\pm 0.0010^{\dagger}$ \\
+\midrule
+Oryctolagus & HV & $0.1249\pm 0.0002$ & $0.1249\pm 0.0002$ & $0.1249\pm 0.0002$ & $0.1249\pm 0.0002$ \\
+ & IGD & $0.0002\pm 0.0002$ & $0.0002\pm 0.0002$ & $0.0002\pm 0.0001$ & $0.0002\pm 0.0002$ \\
+\midrule
+Plasmodium & HV & $0.2098\pm 0.0008$ & $0.2082\pm 0.0010^{\dagger}$ & $0.2110\pm 0.0006^{\ddagger}$ & $0.2105\pm 0.0007^{\ddagger}$ \\
+ & IGD & $0.0059\pm 0.0005$ & $0.0073\pm 0.0007^{\dagger}$ & $0.0054\pm 0.0006^{\ddagger}$ & $0.0060\pm 0.0005$ \\
+% END generated/ablation_rows.tex
+\bottomrule
+\end{tabular}\par
+\vspace{2pt}
+{\footnotesize\raggedright $\dagger$: the full algorithm is significantly better after Holm--Bonferroni adjustment. $\ddagger$: the variant is significantly better after adjustment. Unmarked differences are nonsignificant.\par}
+\end{table}
+
+\subsection{Threshold-distribution sensitivity}
+
+The main diffusion model draws thresholds independently from $\mathcal{U}(0,1)$. To examine how the results of MO-IGWO depend on this choice, six alternative threshold laws are evaluated on the four directed empirical multiplexes over $30$ runs at $B = 2{,}000$. Search and final re-evaluation use the same threshold law. The alternatives comprise the four Beta laws $\mathrm{Beta}(0.5,0.5)$, $\mathrm{Beta}(2,2)$, $\mathrm{Beta}(2,5)$, and $\mathrm{Beta}(5,2)$, together with two degree-dependent laws. For the degree-dependent laws, $\hat d_v$ is the min-max normalized unweighted in-degree of the effective matrix, and
+\begin{equation}
+\theta_v = (1-\lambda) U_v + \lambda \hat d_v, \qquad U_v \sim \mathcal{U}(0,1),
+\label{eq:degree_threshold}
+\end{equation}
+with $\lambda = 0.4$ and $\lambda = 0.8$. If all in-degrees are equal, $\hat d_v = 0.5$. Higher in-degree increases the threshold under this perturbation. The uniform model remains the model used in the main experiments. Inverted generational distance is not reported for the alternative laws because the reference fronts were constructed under uniform thresholds.
+
+Changing the threshold law changes the attainable spread substantially, as Table~\ref{tab:threshold} shows for hypervolume and the mean maximum positive spread of MO-IGWO. Relative to the uniform case, the mean hypervolume of MO-IGWO under $\mathrm{Beta}(2,5)$ increases by $67.59\%$ on CKM-Peoria and by $66.12\%$ on \textit{C.\ elegans}. Under $\mathrm{Beta}(5,2)$, it decreases by $36.52\%$ and $35.69\%$ on the same networks. Under the degree-dependent law with $\lambda = 0.8$, it decreases by $23.11\%$ on CKM-Peoria and increases by $86.11\%$ on \textit{C.\ elegans}. The mean maximum positive spread of MO-IGWO follows the same pattern as its hypervolume. On \textit{C.\ elegans}, it ranges from $18.409$ under $\mathrm{Beta}(5,2)$ to $115.444$ under the degree-dependent law with $\lambda = 0.8$. The threshold distribution thus changes both archive quality and the scale of attainable spread.
+
+\begin{table}[!htbp]
+\centering
+\caption{Fixed-reference hypervolume and mean maximum positive spread of MO-IGWO under seven threshold laws over $30$ runs. Hypervolume is reported as mean $\pm$ standard deviation.}
+\label{tab:threshold}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{llcc}
+\toprule
+Threshold law & Instance & HV & Mean maximum $\sigma_P$ \\
+\midrule
+% BEGIN generated/threshold_rows.tex
+$\mathcal{U}(0,1)$ & CKM-Peoria & $0.1890\pm 0.0016$ & 19.374 \\
+ & \textit{C.\ elegans} & $0.1856\pm 0.0014$ & 47.718 \\
+ & Oryctolagus & $0.1249\pm 0.0002$ & 11.561 \\
+ & Plasmodium & $0.2095\pm 0.0008$ & 227.087 \\
+\midrule
+$\mathrm{Beta}(0.5,0.5)$ & CKM-Peoria & $0.2122\pm 0.0018$ & 22.805 \\
+ & \textit{C.\ elegans} & $0.2071\pm 0.0020$ & 56.199 \\
+ & Oryctolagus & $0.1252\pm 0.0003$ & 11.782 \\
+ & Plasmodium & $0.2005\pm 0.0006$ & 214.641 \\
+\midrule
+$\mathrm{Beta}(2,2)$ & CKM-Peoria & $0.1693\pm 0.0013$ & 16.346 \\
+ & \textit{C.\ elegans} & $0.1617\pm 0.0028$ & 37.098 \\
+ & Oryctolagus & $0.1245\pm 0.0003$ & 11.324 \\
+ & Plasmodium & $0.2134\pm 0.0011$ & 232.412 \\
+\midrule
+$\mathrm{Beta}(2,5)$ & CKM-Peoria & $0.3167\pm 0.0055$ & 39.404 \\
+ & \textit{C.\ elegans} & $0.3084\pm 0.0063$ & 109.493 \\
+ & Oryctolagus & $0.1425\pm 0.0002$ & 15.323 \\
+ & Plasmodium & $0.2348\pm 0.0010$ & 272.487 \\
+\midrule
+$\mathrm{Beta}(5,2)$ & CKM-Peoria & $0.1200\pm 0.0018$ & 8.027 \\
+ & \textit{C.\ elegans} & $0.1194\pm 0.0020$ & 18.409 \\
+ & Oryctolagus & $0.1086\pm 0.0003$ & 7.976 \\
+ & Plasmodium & $0.1952\pm 0.0009$ & 197.307 \\
+\midrule
+Degree, $\lambda=0.4$ & CKM-Peoria & $0.1441\pm 0.0015$ & 11.531 \\
+ & \textit{C.\ elegans} & $0.2793\pm 0.0041$ & 100.138 \\
+ & Oryctolagus & $0.1335\pm 0.0002$ & 13.239 \\
+ & Plasmodium & $0.2292\pm 0.0010$ & 262.297 \\
+\midrule
+Degree, $\lambda=0.8$ & CKM-Peoria & $0.1453\pm 0.0025$ & 11.526 \\
+ & \textit{C.\ elegans} & $0.3455\pm 0.0062$ & 115.444 \\
+ & Oryctolagus & $0.1493\pm 0.0000$ & 17.000 \\
+ & Plasmodium & $0.2463\pm 0.0009$ & 295.125 \\
+% END generated/threshold_rows.tex
+\bottomrule
+\end{tabular}
+\par
+\vspace{2pt}
+{\footnotesize\raggedright The uniform rows use the budget-sensitivity runs at $B = 2{,}000$.\par}
+\end{table}
+
+\subsection{Multiplex aggregation verification and layer-weight sensitivity}
+
+Every layer shares the node set, and each node has one activation state across all layers. Incoming influence is the layer-weighted sum in Eq.~\eqref{eq:influence}. Reordering the sums gives the effective matrix in Eq.~\eqref{eq:weff_equiv}. The equivalence was checked on $2{,}720$ diffusion trials covering the ten networks. The multi-layer calculation and the effective-matrix calculation produced identical node states in every trial, and the maximum absolute difference in incoming influence was zero. A separate synchronous check on $96$ cases also found no node-state mismatch.
+
+Deployment cost is computed from the uncollapsed layers and counts outgoing arcs separately on each layer. Supplementary Table S2 in the accompanying supplementary material compares this cost with the out-degree of the support of the effective matrix. The two quantities agree on Dolphins, NetScience, CKM-Peoria, and Plasmodium. They differ on the other six networks because an ordered pair that occurs on several layers contributes once to the support degree and once per layer to deployment cost. The largest node-level difference is $53$ on \textit{C.\ elegans}. The cost objective therefore retains cross-layer arc counts that the support of the aggregated matrix does not preserve.
+
+The present model retains layer-specific topology and layer-wise deployment cost while using a shared activation state across layers.
+
+The default layer weights follow the square-root rule in Eq.~\eqref{eq:layer_weights}. To examine how the results of MO-IGWO depend on this choice, two alternatives are evaluated on the four directed empirical multiplexes: equal weights $w_l = 1/L$ and inverse-square-root weights $w_l \propto 1/\sqrt{|E_l|}$, which assign larger weights to sparser layers. The arc counts $|E_l|$ are taken after self-loop removal. Each scheme uses MO-IGWO with $30$ runs, $B = 2{,}000$, the stratified initialization, and uniform thresholds. The effective matrix and its compressed sparse row representation are rebuilt for each scheme, so the search and the final re-evaluation use the same layer weights. The square-root rows are the budget-sensitivity runs at $B = 2{,}000$. Deployment cost and its normalization bounds depend on outgoing arcs of the uncollapsed layers and therefore remain unchanged across weighting schemes. Inverted generational distance is omitted because the reference fronts were constructed under square-root weighting.
+
+Changing the layer weights changes the attainable spread, especially on Plasmodium. Table~\ref{tab:layer_weights} gives the fixed-reference hypervolume under each scheme. The mean maximum positive spread of MO-IGWO on Plasmodium is $227.087$ under square-root weighting, $112.482$ under equal weighting, and $62.472$ under inverse-square-root weighting. Inverse-square-root weighting assigns weights $0.013$, $0.658$, and $0.329$ to the three Plasmodium layers, so the densest layer contributes little to the effective influence matrix.
+
+On \textit{C.\ elegans}, MO-IGWO has mean hypervolume $0.18563$ under square-root weighting, $0.19632$ under equal weighting, and $0.20818$ under inverse-square-root weighting. Its mean maximum positive spread under these schemes is $47.718$, $52.690$, and $56.701$, respectively. On CKM-Peoria, mean hypervolume stays between $0.18805$ and $0.18937$ across the three schemes.
+
+\begin{table}[!htbp]
+\centering
+\caption{Fixed-reference hypervolume and mean maximum positive spread of MO-IGWO under three layer-weighting schemes over $30$ runs. Hypervolume is reported as mean $\pm$ standard deviation.}
+\label{tab:layer_weights}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{llccc}
+\toprule
+Scheme & Instance & $w_1 / w_2 / w_3$ & HV & Mean maximum $\sigma_P$ \\
+\midrule
+% BEGIN generated/layer_weight_rows.tex
+Square root & CKM-Peoria & $0.388 / 0.310 / 0.302$ & $0.18898\pm 0.00163$ & 19.374 \\
+ & \textit{C.\ elegans} & $0.248 / 0.314 / 0.438$ & $0.18563\pm 0.00137$ & 47.718 \\
+ & Oryctolagus & $0.366 / 0.058 / 0.576$ & $0.12490\pm 0.00023$ & 11.561 \\
+ & Plasmodium & $0.943 / 0.019 / 0.038$ & $0.20951\pm 0.00079$ & 227.087 \\
+\midrule
+Equal & CKM-Peoria & $0.333 / 0.333 / 0.333$ & $0.18805\pm 0.00117$ & 18.916 \\
+ & \textit{C.\ elegans} & $0.333 / 0.333 / 0.333$ & $0.19632\pm 0.00111$ & 52.690 \\
+ & Oryctolagus & $0.333 / 0.333 / 0.333$ & $0.11748\pm 0.00024$ & 10.189 \\
+ & Plasmodium & $0.333 / 0.333 / 0.333$ & $0.13655\pm 0.00023$ & 112.482 \\
+\midrule
+Inverse square root & CKM-Peoria & $0.283 / 0.354 / 0.363$ & $0.18937\pm 0.00145$ & 18.913 \\
+ & \textit{C.\ elegans} & $0.424 / 0.336 / 0.240$ & $0.20818\pm 0.00116$ & 56.701 \\
+ & Oryctolagus & $0.126 / 0.795 / 0.080$ & $0.10790\pm 0.00013$ & 7.960 \\
+ & Plasmodium & $0.013 / 0.658 / 0.329$ & $0.10649\pm 0.00004$ & 62.472 \\
+% END generated/layer_weight_rows.tex
+\bottomrule
+\end{tabular}
+\par
+\vspace{2pt}
+{\footnotesize\raggedright The square-root rows use the budget-sensitivity runs at $B = 2{,}000$.\par}
+\end{table}
+
+\FloatBarrier
+\subsection{Case studies on directed empirical multiplexes} \label{sec:case_studies}
+
+Each of the four directed empirical multiplexes is shown with one Pareto figure and two tables. The figure uses the MO-IGWO run whose fixed-reference hypervolume is closest to the median hypervolume of its $30$ runs. The four continuous baselines are plotted for the same run index, together with the seed sets selected by five centrality measures. The vertical axis is the negated positive spread $g_1 = -\sigma_P$, which decreases downward, so a point farther down has larger positive spread and the lower-left region is preferred. The shaded region marks the low-cost band. The first table summarizes $30$ runs for MO-IGWO and the four continuous baselines. The second table compares the ten nodes that occur most often in the non-dominated MO-IGWO archives of all $30$ runs with five centrality shortlists. Each centrality seed set in the figure contains the $k_P$ highest-ranked nodes under the corresponding directed definition, excluding the negative seeds, and is evaluated on the same test stream as the plotted run.
+
+The centrality shortlists follow the directed definitions used for centrality-based seed sets. Degree is the summed outgoing layer arcs. Closeness is out-closeness on the directed effective graph. Betweenness and PageRank are computed on the directed effective graph. The $K$-shell index is computed on the undirected support obtained by ignoring arc direction. Each shortlist excludes the negative seeds, and ties are ordered by increasing node index. A single underline marks a node that also appears in the MO-IGWO list at a different rank, and a double underline marks a node at the same rank.
+
+\subsubsection{CKM-Peoria} \label{sec:case_ckm}
+
+CKM-Peoria combines asymmetric nomination ties with three social layers of similar size, and the negative campaign holds the six physicians with the largest out-degree. Figure~\ref{fig:ckm} shows run $6$. MO-IGWO traces a front from zero-cost isolated seeds to high-spread combinations and extends to lower $g_1$ than the continuous baselines at the high-cost end. Every centrality seed set lies above and to the right of the MO-IGWO front. Degree centrality reaches a positive spread of $15.440$ at cost $g_2 = 70$, whereas MO-IGWO reaches a higher spread at substantially lower cost. In Table~\ref{tab:ind_ckm}, MO-IGWO has the highest mean hypervolume, $0.1894$, the lowest mean inverted generational distance, $0.0097$, the highest mean maximum positive spread, $19.440$, and the lowest mean IGD+, $0.0060$, among the five algorithms.
+
+Node $56$ is the most frequent node in the MO-IGWO archives and also ranks first by directed betweenness. The overlap with the centrality shortlists ranges from $0\%$ for $K$-shell to $20\%$ for betweenness. Frequent archive nodes on this network include nodes identified by betweenness together with nodes outside all five shortlists.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_case_CKM_Peoria.pdf}
+\caption{Pareto fronts on CKM-Peoria for run $6$.}
+\label{fig:ckm}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Performance indicators on CKM-Peoria over $30$ runs. Hypervolume and inverted generational distance are mean $\pm$ standard deviation.}
+\label{tab:ind_ckm}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccc}
+\toprule
+Method & HV & IGD & Mean archive size & Mean maximum $\sigma_P$ & Mean IGD+ \\
+\midrule
+% BEGIN generated/ind_CKM_Peoria.tex
+MO-IGWO & $0.1894\pm 0.0014$ & $0.0097\pm 0.0012$ & 34.7 & 19.440 & 0.0060 \\
+MOPSO & $0.1719\pm 0.0046$ & $0.0313\pm 0.0105$ & 23.2 & 16.783 & 0.0158 \\
+MOGWO & $0.1703\pm 0.0040$ & $0.0391\pm 0.0145$ & 21.3 & 16.243 & 0.0161 \\
+NSGA-II & $0.1715\pm 0.0079$ & $0.0288\pm 0.0125$ & 28.3 & 18.947 & 0.0250 \\
+MOEA/D & $0.1679\pm 0.0072$ & $0.0509\pm 0.0239$ & 23.9 & 15.248 & 0.0165 \\
+% END generated/ind_CKM_Peoria.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Ten most frequent nodes across the non-dominated MO-IGWO archives of all $30$ runs and directed centrality shortlists on CKM-Peoria.}
+\label{tab:nodes_ckm}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccccccc}
+\toprule
+Instance & MO-IGWO & DC & BC & CC & PageRank & K-shell \\
+\midrule
+% BEGIN generated/nodes_CKM_Peoria.tex
+\multirow{10}{*}{CKM-Peoria} & 56 & 11 & \sameidx{56} & 3 & 96 & 1 \\
+ & 24 & 55 & 43 & \simidx{98} & 61 & 3 \\
+ & 86 & \simidx{98} & 54 & 54 & \simidx{56} & 5 \\
+ & 80 & 3 & \simidx{97} & 55 & 5 & 6 \\
+ & 77 & 54 & 95 & 37 & 27 & 8 \\
+ & 15 & 23 & 96 & 95 & 19 & 9 \\
+ & 93 & 37 & 61 & 41 & 10 & 11 \\
+ & 16 & 41 & 83 & 11 & 78 & 12 \\
+ & 98 & 45 & 69 & 44 & 103 & 20 \\
+ & 97 & 83 & 106 & 111 & 18 & 22 \\
+\midrule
+Overlap & -- & 10.0\% & 20.0\% & 10.0\% & 10.0\% & 0.0\% \\
+% END generated/nodes_CKM_Peoria.tex
+\bottomrule
+\end{tabular}\par
+\vspace{2pt}
+{\footnotesize\raggedright Single underline: same node at a different rank. Double underline: same node at the same rank.\par}
+\end{table}
+
+\FloatBarrier
+\subsubsection{\textit{C.\ elegans}}
+
+The \textit{C.\ elegans} multiplex has $5{,}859$ arcs after self-loop removal, more than the other empirical networks. High out-degree nodes are costly under the deployment-cost definition, and overlapping neighborhoods can limit the additional spread from selecting similar hubs. Figure~\ref{fig:celegans} shows run $10$. MO-IGWO extends further into the low-cost band, where the continuous baselines stop early, and it reaches lower $g_1$ at the high-spread end. The five centrality seed sets lie well above and to the right of the MO-IGWO front. Table~\ref{tab:ind_ce} gives mean hypervolume $0.1856$ for MO-IGWO, the highest among the five algorithms, compared with $0.1520$ for NSGA-II, the highest among the continuous baselines on this network. Mean maximum positive spread is $47.718$ for MO-IGWO and $42.656$ for NSGA-II. MO-IGWO also has the lowest mean inverted generational distance, $0.0076$.
+
+The ablation in Table~\ref{tab:ablation} supports the use of cascade-frontier exposure frequency on this network, where removing this signal significantly reduces hypervolume. The ten most frequent MO-IGWO nodes overlap the centrality shortlists by at most $10\%$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_case_CElegans.pdf}
+\caption{Pareto fronts on \textit{C.\ elegans} for run $10$.}
+\label{fig:celegans}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Performance indicators on \textit{C.\ elegans} over $30$ runs. Hypervolume and inverted generational distance are mean $\pm$ standard deviation.}
+\label{tab:ind_ce}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccc}
+\toprule
+Method & HV & IGD & Mean archive size & Mean maximum $\sigma_P$ & Mean IGD+ \\
+\midrule
+% BEGIN generated/ind_CElegans.tex
+MO-IGWO & $0.1856\pm 0.0014$ & $0.0076\pm 0.0010$ & 67.9 & 47.718 & 0.0045 \\
+MOPSO & $0.1374\pm 0.0039$ & $0.0977\pm 0.0174$ & 20.0 & 30.984 & 0.0524 \\
+MOGWO & $0.1356\pm 0.0033$ & $0.0990\pm 0.0181$ & 18.1 & 31.347 & 0.0574 \\
+NSGA-II & $0.1520\pm 0.0063$ & $0.0600\pm 0.0167$ & 48.1 & 42.656 & 0.0560 \\
+MOEA/D & $0.1351\pm 0.0065$ & $0.1135\pm 0.0259$ & 28.1 & 27.886 & 0.0472 \\
+% END generated/ind_CElegans.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Ten most frequent nodes across the non-dominated MO-IGWO archives of all $30$ runs and directed centrality shortlists on \textit{C.\ elegans}.}
+\label{tab:nodes_ce}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccccccc}
+\toprule
+Instance & MO-IGWO & DC & BC & CC & PageRank & K-shell \\
+\midrule
+% BEGIN generated/nodes_CElegans.tex
+\multirow{10}{*}{\textit{C.\ elegans}} & 177 & 14 & 168 & 168 & 168 & 1 \\
+ & 276 & 168 & 14 & 169 & 14 & 2 \\
+ & 149 & 179 & 162 & 14 & 169 & 3 \\
+ & 106 & 115 & 169 & 175 & 69 & 4 \\
+ & 192 & \simidx{177} & 198 & 179 & 115 & 7 \\
+ & 191 & 169 & 175 & 111 & 175 & 8 \\
+ & 190 & 175 & 115 & 178 & \simidx{177} & 14 \\
+ & 148 & 67 & 3 & 67 & 162 & 21 \\
+ & 195 & 69 & 163 & 1 & 67 & 22 \\
+ & 11 & 68 & 111 & 198 & 179 & 28 \\
+\midrule
+Overlap & -- & 10.0\% & 0.0\% & 0.0\% & 10.0\% & 0.0\% \\
+% END generated/nodes_CElegans.tex
+\bottomrule
+\end{tabular}\par
+\vspace{2pt}
+{\footnotesize\raggedright Single underline: same node at a different rank. Double underline: same node at the same rank.\par}
+\end{table}
+
+\FloatBarrier
+\subsubsection{Oryctolagus}
+
+Oryctolagus is sparse, with $140$ arcs after self-loop removal, and deployment costs occupy a small set of integer values from $0$ to $12$. Figure~\ref{fig:oryctolagus} shows run $24$. MO-IGWO covers the trade-off from zero cost to the high-spread end, and it reaches the lowest $g_1$ in this run. Continuous MOPSO and MOEA/D lie above the MO-IGWO front at several costs. The centrality seed sets lie above the front or require higher cost for comparable spread. In Table~\ref{tab:ind_ory}, MO-IGWO has the highest mean hypervolume, $0.1249$, the lowest mean inverted generational distance, $0.0002$, and the highest mean maximum positive spread, $11.561$, among the five algorithms. The continuous baselines have mean inverted generational distances from $0.0079$ to $0.0613$. On this compact front, MO-IGWO covers the reference points more consistently.
+
+The frequent-node overlap is $30\%$ with degree and betweenness, $20\%$ with closeness, $10\%$ with $K$-shell, and $0\%$ with PageRank. Node $29$ ranks first in both the MO-IGWO frequency list and directed betweenness.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_case_Oryctolagus.pdf}
+\caption{Pareto fronts on Oryctolagus for run $24$.}
+\label{fig:oryctolagus}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Performance indicators on Oryctolagus over $30$ runs. Hypervolume and inverted generational distance are mean $\pm$ standard deviation.}
+\label{tab:ind_ory}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccc}
+\toprule
+Method & HV & IGD & Mean archive size & Mean maximum $\sigma_P$ & Mean IGD+ \\
+\midrule
+% BEGIN generated/ind_Oryctolagus.tex
+MO-IGWO & $0.1249\pm 0.0002$ & $0.0002\pm 0.0002$ & 11.0 & 11.561 & 0.0002 \\
+MOPSO & $0.1236\pm 0.0009$ & $0.0079\pm 0.0104$ & 10.3 & 11.090 & 0.0011 \\
+MOGWO & $0.1234\pm 0.0010$ & $0.0166\pm 0.0188$ & 9.7 & 10.983 & 0.0012 \\
+NSGA-II & $0.1228\pm 0.0044$ & $0.0090\pm 0.0078$ & 10.0 & 11.277 & 0.0024 \\
+MOEA/D & $0.1203\pm 0.0024$ & $0.0613\pm 0.0413$ & 7.6 & 10.094 & 0.0037 \\
+% END generated/ind_Oryctolagus.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Ten most frequent nodes across the non-dominated MO-IGWO archives of all $30$ runs and directed centrality shortlists on Oryctolagus.}
+\label{tab:nodes_ory}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccccccc}
+\toprule
+Instance & MO-IGWO & DC & BC & CC & PageRank & K-shell \\
+\midrule
+% BEGIN generated/nodes_Oryctolagus.tex
+\multirow{10}{*}{Oryctolagus} & 29 & 24 & \sameidx{29} & 140 & 139 & 10 \\
+ & 38 & 26 & 26 & 137 & 20 & 15 \\
+ & 33 & \simidx{29} & 28 & 138 & 10 & 26 \\
+ & 120 & \simidx{38} & \simidx{1} & 139 & 4 & 27 \\
+ & 7 & 140 & 2 & 141 & 27 & 28 \\
+ & 31 & 3 & 3 & 26 & 136 & \simidx{29} \\
+ & 22 & 5 & 4 & \simidx{29} & 137 & 131 \\
+ & 1 & 6 & 5 & 24 & 138 & 132 \\
+ & 14 & \simidx{7} & 6 & \simidx{38} & 140 & 133 \\
+ & 13 & 9 & \simidx{7} & 3 & 141 & 139 \\
+\midrule
+Overlap & -- & 30.0\% & 30.0\% & 20.0\% & 0.0\% & 10.0\% \\
+% END generated/nodes_Oryctolagus.tex
+\bottomrule
+\end{tabular}\par
+\vspace{2pt}
+{\footnotesize\raggedright Single underline: same node at a different rank. Double underline: same node at the same rank.\par}
+\end{table}
+
+\FloatBarrier
+\subsubsection{Plasmodium}
+
+Plasmodium has the largest node set and seed budget, with $k_P = 60$, and its layer sizes are strongly unbalanced. After self-loop removal, the layers contain $2{,}454$, $1$, and $4$ arcs. Figure~\ref{fig:plasmodium} shows run $29$. MO-IGWO traces a wide front from zero-cost isolated seeds to high-spread combinations and lies below the continuous baselines across the cost range. Continuous MOPSO, MOGWO, and MOEA/D stop at much higher $g_1$. The five centrality seed sets lie above and to the right of the MO-IGWO front. Over $30$ runs, MO-IGWO has the highest mean hypervolume among the five algorithms, $0.2095$, and the lowest mean inverted generational distance, $0.0061$. Mean maximum positive spread is $227.087$ for MO-IGWO, the highest among the five algorithms, compared with $186.086$ for NSGA-II. Removing root-seed attribution lowers hypervolume on this network. Removing cascade-frontier exposure frequency increases mean hypervolume from $0.2098$ to $0.2110$ and lowers mean inverted generational distance from $0.0059$ to $0.0054$, and both differences are significant after Holm--Bonferroni adjustment. The two trace signals therefore have different effects on Plasmodium.
+
+The frequent MO-IGWO nodes have no overlap with degree or closeness and $10\%$ overlap with betweenness, PageRank, and $K$-shell.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_case_Plasmodium.pdf}
+\caption{Pareto fronts on Plasmodium for run $29$.}
+\label{fig:plasmodium}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Performance indicators on Plasmodium over $30$ runs. Hypervolume and inverted generational distance are mean $\pm$ standard deviation.}
+\label{tab:ind_pl}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccc}
+\toprule
+Method & HV & IGD & Mean archive size & Mean maximum $\sigma_P$ & Mean IGD+ \\
+\midrule
+% BEGIN generated/ind_Plasmodium.tex
+MO-IGWO & $0.2095\pm 0.0008$ & $0.0061\pm 0.0006$ & 97.6 & 227.087 & 0.0050 \\
+MOPSO & $0.1384\pm 0.0029$ & $0.1412\pm 0.0130$ & 21.8 & 116.313 & 0.0512 \\
+MOGWO & $0.1346\pm 0.0024$ & $0.1441\pm 0.0132$ & 17.6 & 112.731 & 0.0547 \\
+NSGA-II & $0.1647\pm 0.0051$ & $0.0614\pm 0.0088$ & 65.6 & 186.086 & 0.0505 \\
+MOEA/D & $0.1349\pm 0.0039$ & $0.1648\pm 0.0191$ & 33.4 & 109.116 & 0.0527 \\
+% END generated/ind_Plasmodium.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Ten most frequent nodes across the non-dominated MO-IGWO archives of all $30$ runs and directed centrality shortlists on Plasmodium.}
+\label{tab:nodes_pl}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccccccc}
+\toprule
+Instance & MO-IGWO & DC & BC & CC & PageRank & K-shell \\
+\midrule
+% BEGIN generated/nodes_Plasmodium.tex
+\multirow{10}{*}{Plasmodium} & 1058 & 335 & 127 & 273 & 127 & \simidx{13} \\
+ & 442 & 352 & 273 & 333 & 67 & 16 \\
+ & 13 & 469 & 81 & 684 & 106 & 18 \\
+ & 366 & 568 & 123 & 449 & 123 & 19 \\
+ & 664 & 851 & \simidx{13} & 278 & 926 & 22 \\
+ & 323 & 919 & 200 & 151 & \simidx{13} & 23 \\
+ & 629 & 1145 & 365 & 58 & 23 & 24 \\
+ & 517 & 17 & 58 & 297 & 81 & 32 \\
+ & 178 & 59 & 151 & 691 & 70 & 48 \\
+ & 494 & 68 & 63 & 491 & 469 & 58 \\
+\midrule
+Overlap & -- & 0.0\% & 10.0\% & 0.0\% & 10.0\% & 10.0\% \\
+% END generated/nodes_Plasmodium.tex
+\bottomrule
+\end{tabular}\par
+\vspace{2pt}
+{\footnotesize\raggedright Single underline: same node at a different rank. Double underline: same node at the same rank.\par}
+\end{table}
+
+\FloatBarrier
+\subsubsection{Comparison across the four case studies}
+
+On all four directed empirical multiplexes, the MO-IGWO front lies toward the lower-left region relative to the continuous baselines and the centrality seed sets. MO-IGWO has the highest mean hypervolume, the lowest mean inverted generational distance, the highest mean maximum positive spread, and the lowest mean IGD+ among the five algorithms on each of the four networks. Overlap between frequent archive nodes and centrality shortlists is at most $30\%$ on each network. The limited overlap suggests that the archive retains combinations that are not captured by ranking nodes one at a time. This distinction follows from the evaluation of seed sets jointly under competition and deployment cost, whereas centrality provides a node-level structural ranking.
+
+\section{Conclusion} \label{sec_conclusion}
+
+This study addresses competitive influence maximization on directed multiplex networks, where a positive campaign must balance residual spread against deployment cost in the presence of a fixed negative campaign. The proposed MO-IGWO searches fixed-cardinality seed sets directly and uses information recorded during diffusion to guide discrete multi-objective search. Across the benchmark networks, it provides stronger Pareto archive quality than the continuous random-key optimizers in the main comparison. It also attains the highest mean maximum positive spread on every network, and its archives offer lower-regret spread choices under deployment-cost caps. Treating seed selection as a discrete spread-cost trade-off gives decision makers alternatives alongside choices obtained by optimizing spread alone or by ranking nodes independently. The advantage of MO-IGWO over continuous NSGA-II remains under alternative constructions of the negative seed set.
+
+The trace analyses clarify the roles of the two signals. Root-seed attribution is closely associated with leave-one-out marginal gain on the empirical multiplexes. Its removal reduces mean hypervolume on the neuronal multiplex and on the largest genetic multiplex. Removing cascade-frontier exposure frequency lowers hypervolume on the neuronal multiplex, whereas on the largest genetic multiplex it improves both hypervolume and inverted generational distance.
+
+The case studies illustrate how the resulting Pareto archives select cost-aware seed combinations that differ from shortlists based on individual centrality measures. Future work can examine adaptive opposing campaigns, layer-specific activation states, and deployment costs calibrated from application data.
+
+\section*{Acknowledgment}
+{This work was supported by the Humanities and Social Sciences Youth Fund of Ministry of Education, China (Grant No. 24YJC860022), Science and Technology Planning Project of Wuhu City, Anhui Province, China (Grant No. 2024kj026), Innovation Team Project for Natural Sciences in Universities of Anhui Province (Grant No. 2024AH010005), Anhui Province Housing and Urban-Rural Construction Science and Technology Plan Project, China (Grant No.2025-YF085), Domestic Visiting Scholar Program for Young Core Teachers, China (Grant No. JNFX2025017), Research Start-Up Fund for Introducing Talents from Anhui Polytechnic University (Grant No. 2023YQQ002), Anhui Provincial Green Building and Digital Construction Engineering Research Center Open Fund Project, China (Grant No. AHSGCZX202504) and Key Enterprise Collaborative Innovation Project of Anhui Polytechnic University (Grant No. xjky2025025)}
+
+\section*{Data Availability}
+The multiplex edge lists are the public releases cited in Section~\ref{sec_4}. The implementation, baseline implementations, reference fronts, and result archives underlying the tables and figures in this paper are provided in the supplementary archive \texttt{MO-IGWO-\allowbreak Supplementary.zip} accompanying this manuscript. Supplementary Tables S1 and S2 are provided in the supplementary material \texttt{MO-IGWO-\allowbreak Supplementary-Material.pdf}, which is also included in that archive. The implementation is distributed under the MIT license.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Lu Wang}, Conceptualization, Methodology, Supervision, Writing -- review \& editing. \textbf{Yufeng Wang}, Methodology, Software, Investigation, Visualization, Writing -- original draft. \textbf{Chao Wang}, Validation, Investigation, Resources, Writing -- review \& editing. \textbf{Zhengnan Zhang}, Formal analysis, Data curation, Writing -- review \& editing.
+
+\section*{Declarations}
+{\textbf{Competing interests}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.}
+
+% Flush any remaining floats before the reference list.
+\clearpage
+\bibliographystyle{unsrt}
+%\bibliographystyle{unsrtnat}
+%\biboptions{numbers,sort&compress}
+%\setlength{\bibsep}{0pt plus 0.3ex}
+\bibliography{Rreference}
+
+\end{document}

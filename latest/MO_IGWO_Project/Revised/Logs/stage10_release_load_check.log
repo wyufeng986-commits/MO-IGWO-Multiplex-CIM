@@ -1,0 +1,11 @@
+ 
+要开始，请键入 doc。
+有关产品信息，请访问 www.mathworks.com。
+ 
+CKM_Peoria N=117 edges=[242 154 147] weights=[0.388 0.3095 0.3024]
+Oryctolagus N=144 edges=[40 1 99] weights=[0.3661 0.05789 0.576]
+CElegans N=279 edges=[1027 1639 3193] weights=[0.2484 0.3137 0.4379]
+Plasmodium N=1203 edges=[2454 1 4] weights=[0.9429 0.01903 0.03807]
+Dolphins N=62 edges=318 weights=1
+mex trace: D:\学术论文写作\多层网络多目标优化\MO_IGWO_Project\Release\MO-IGWO-Revised-Supplementary\matlab\models\cltm_mc_trace_mex.mexw64
+MO-IGWO: D:\学术论文写作\多层网络多目标优化\MO_IGWO_Project\Release\MO-IGWO-Revised-Supplementary\MO_IGWO_Project\Revised\Code\algorithms\MO_IGWO_v4_rev.m

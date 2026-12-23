@@ -1,0 +1,12 @@
+ 
+要开始，请键入 doc。
+有关产品信息，请访问 www.mathworks.com。
+ 
+=== STAGE 10: LAYER-WEIGHT SENSITIVITY START: 2026-12-21 10:41:48 ===
+datasets=CKM_Peoria | schemes=sqrt | nRuns=1 | B=2000
+
+[S10-LW] sqrt | CKM_Peoria | B=2000 | edges=[242 154 147] | weights=[0.388032 0.309542 0.302426] | seedBase=20331218
+  sqrt CKM_Peoria progress: run 1/1 (4/4 files), elapsed 21.8 s
+  done 4/4 in 21.8 s
+
+=== STAGE 10 LAYER-WEIGHT SENSITIVITY COMPLETE in 22.5 s (0.4 min) ===

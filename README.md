@@ -1,11 +1,32 @@
-# Trace-Guided Discrete MO-IGWO for Competitive Influence Maximization on Directed Multiplex Networks
+# Competitive influence maximization on directed multi-layer networks using a multi-objective improved grey wolf optimizer
 
-Official MATLAB/C++ implementation, processed datasets, reproducible experiment runners, Python plotting scripts, and archived CSV results accompanying the manuscript:
+MATLAB/C++ implementation, processed datasets, experiment runners, result archives, and manuscript sources for:
 
 > **Lu Wang, Yufeng Wang, Chao Wang, and Zhengnan Zhang**  
-> *Trace-Guided Discrete Multi-Objective Improved Grey Wolf Optimization for Competitive Influence Maximization on Directed Multiplex Networks*
+> *Competitive influence maximization on directed multi-layer networks using a multi-objective improved grey wolf optimizer*
 
-*(Update this citation and Zenodo DOI once the manuscript and archive are assigned permanent identifiers.)*
+## Latest code, results, and manuscript
+
+The current code, reference fronts, result archives, summary tables, manuscript, and supplementary material are in [`latest/`](latest/). Its contents and reproduction steps are described in [`latest/README.md`](latest/README.md).
+
+```text
+latest/
+├── dataset/                                  CKM-Peoria edge list
+├── matlab/                                   diffusion kernels, baseline implementations, and processed networks
+└── MO_IGWO_Project/Revised/
+    ├── Code/                                 MO-IGWO, experiment runners, aggregation scripts
+    ├── Results/                              run-level archives, including main benchmark, reference fronts, negative-seed robustness, trace ablation, budget sensitivity, threshold sensitivity, and layer-weight sensitivity
+    ├── Tables/                               summary tables
+    └── Manuscript/                           LaTeX source, bibliography, figures, highlights, graphical abstract, and compiled PDF
+```
+
+The manuscript source is `latest/MO_IGWO_Project/Revised/Manuscript/main.tex`, and the compiled manuscript is `latest/MO_IGWO_Project/Revised/Manuscript/build/main.pdf`.
+
+The directories `matlab/`, `figures/`, and `dataset/` at the repository root contain the earlier implementation and earlier result archives. They are retained for reference. The results reported in the current manuscript come from `latest/`.
+
+## Earlier implementation
+
+The following sections describe the earlier implementation stored at the repository root.
 
 ---
 

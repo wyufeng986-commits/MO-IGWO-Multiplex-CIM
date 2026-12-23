@@ -1,0 +1,422 @@
+\begin{thebibliography}{10}
+
+\bibitem{leskovec2007cost}
+Jure Leskovec, Andreas Krause, Carlos Guestrin, Christos Faloutsos, Jeanne
+  VanBriesen, and Natalie Glance.
+\newblock Cost-effective outbreak detection in networks.
+\newblock In {\em Proceedings of the 13th ACM SIGKDD international conference
+  on Knowledge discovery and data mining}, pages 420--429, 2007.
+
+\bibitem{kempe2003maximizing}
+David Kempe, Jon Kleinberg, and {\'E}va Tardos.
+\newblock Maximizing the spread of influence through a social network.
+\newblock In {\em Proceedings of the ninth ACM SIGKDD international conference
+  on Knowledge discovery and data mining}, pages 137--146, 2003.
+
+\bibitem{nemhauser1978analysis}
+George~L Nemhauser, Laurence~A Wolsey, and Marshall~L Fisher.
+\newblock An analysis of approximations for maximizing submodular set
+  functions-{I}.
+\newblock {\em Mathematical Programming}, 14(1):265--294, 1978.
+
+\bibitem{goyal2010simpath}
+Amit Goyal, Francesco Bonchi, and Laks V~S Lakshmanan.
+\newblock {SIMPATH}: An efficient algorithm for influence maximization under
+  the linear threshold model.
+\newblock In {\em Proceedings of the 2010 IEEE International Conference on Data
+  Mining (ICDM)}, pages 206--215. IEEE, 2010.
+
+\bibitem{tang2014influence}
+Youze Tang, Xiaokui Xiao, and Yanchen Shi.
+\newblock Influence maximization in near-linear time: A martingale approach.
+\newblock In {\em Proceedings of the 2014 ACM SIGMOD International Conference
+  on Management of Data}, pages 1393--1404. ACM, 2014.
+
+\bibitem{chen2010scalable}
+Wei Chen, Yifei Yuan, and Li~Zhang.
+\newblock Scalable influence maximization in social networks under the linear
+  threshold model.
+\newblock In {\em 2010 IEEE international conference on data mining}, pages
+  88--97. IEEE, 2010.
+
+\bibitem{granovetter1978threshold}
+Mark Granovetter.
+\newblock Threshold models of collective behavior.
+\newblock {\em American Journal of Sociology}, 83(6):1420--1443, 1978.
+
+\bibitem{watts2002simple}
+Duncan~J Watts.
+\newblock A simple model of global cascades on random networks.
+\newblock {\em Proceedings of the National Academy of Sciences},
+  99(9):5766--5771, 2002.
+
+\bibitem{newman2003structure}
+M~E~J Newman.
+\newblock The structure and function of complex networks.
+\newblock {\em SIAM Review}, 45(2):167--256, 2003.
+
+\bibitem{zhang2015least}
+Huiyuan Zhang, Dung~T Nguyen, Huiling Zhang, and My~T Thai.
+\newblock Least cost influence maximization across multiple social networks.
+\newblock {\em IEEE/ACM Transactions On Networking}, 24(2):929--939, 2015.
+
+\bibitem{kitsak2010identification}
+Maksim Kitsak, Lazaros~K Gallos, Shlomo Havlin, Fredrik Liljeros, Lev Muchnik,
+  H~Eugene Stanley, and Hern{\'a}n~A Makse.
+\newblock Identification of influential spreaders in complex networks.
+\newblock {\em Nature Physics}, 6(11):888--893, 2010.
+
+\bibitem{freeman1977betweenness}
+Linton~C Freeman.
+\newblock A set of measures of centrality based on betweenness.
+\newblock {\em Sociometry}, 40(1):35--41, 1977.
+
+\bibitem{brin1998anatomy}
+Sergey Brin and Lawrence Page.
+\newblock The anatomy of a large-scale hypertextual web search engine.
+\newblock {\em Computer Networks and ISDN Systems}, 30(1--7):107--117, 1998.
+
+\bibitem{kivela2014multilayer}
+Mikko Kivel{\"a}, Alex Arenas, Marc Barthelemy, James~P Gleeson, Yamir Moreno,
+  and Mason~A Porter.
+\newblock Multilayer networks.
+\newblock {\em Journal of Complex Networks}, 2(3):203--271, 2014.
+
+\bibitem{de2013mathematical}
+Manlio De~Domenico, Albert Sol{\'e}-Ribalta, Emanuele Cozzo, Mikko Kivel{\"a},
+  Yamir Moreno, Mason~A Porter, Sergio G{\'o}mez, and Alex Arenas.
+\newblock Mathematical formulation of multilayer networks.
+\newblock {\em Physical Review X}, 3(4):041022, 2013.
+
+\bibitem{boccaletti2014structure}
+Stefano Boccaletti, Ginestra Bianconi, Regino Criado, Charo~I Del~Genio,
+  Jes{\'u}s G{\'o}mez-Gardenes, Miguel Romance, Irene Sendina-Nadal, Zhen Wang,
+  and Massimiliano Zanin.
+\newblock The structure and dynamics of multilayer networks.
+\newblock {\em Physics reports}, 544(1):1--122, 2014.
+
+\bibitem{salehi2015spreading}
+Mostafa Salehi, Rajesh Sharma, Moreno Marzolla, Matteo Magnani, Payam Siyari,
+  and Danilo Montesi.
+\newblock Spreading processes in multilayer networks.
+\newblock {\em IEEE Transactions on Network Science and Engineering},
+  2(2):65--83, 2015.
+
+\bibitem{de2016physics}
+Manlio De~Domenico, Clara Granell, Mason~A Porter, and Alex Arenas.
+\newblock The physics of spreading processes in multilayer networks.
+\newblock {\em Nature Physics}, 12(10):901--906, 2016.
+
+\bibitem{dedomenico2015structural}
+Manlio De~Domenico, Vincenzo Nicosia, Alex Arenas, and Vito Latora.
+\newblock Structural reducibility of multilayer networks.
+\newblock {\em Nature Communications}, 6:6864, 2015.
+
+\bibitem{magnani2013combinatorial}
+Matteo Magnani, Barbora Micenkov{\'a}, and Luca Rossi.
+\newblock Combinatorial analysis of multiple networks.
+\newblock {\em arXiv preprint arXiv:1303.4986}, 2013.
+
+\bibitem{chen2006wiring}
+Beth~L Chen, David~H Hall, and Dmitri~B Chklovskii.
+\newblock Wiring optimization can relate neuronal structure and function.
+\newblock {\em Proceedings of the National Academy of Sciences},
+  103(12):4723--4728, 2006.
+
+\bibitem{stark2006biogrid}
+Chris Stark, Bobby-Joe Breitkreutz, Teresa Reguly, Lorrie Boucher, Ashton
+  Breitkreutz, and Mike Tyers.
+\newblock {BioGRID}: a general repository for interaction datasets.
+\newblock {\em Nucleic Acids Research}, 34(suppl\_1):D535--D539, 2006.
+
+\bibitem{kuhnle2018multiplex}
+Alan Kuhnle, Md~Abdul Alim, Xiang Li, Huiling Zhang, and My~T Thai.
+\newblock Multiplex influence maximization in online social networks with
+  heterogeneous diffusion models.
+\newblock {\em IEEE Transactions on Computational Social Systems},
+  5(2):418--429, 2018.
+
+\bibitem{li2016influence}
+GL~Li, YP~Chu, JH~Feng, and YQ~Xu.
+\newblock Influence maximization on multiple social networks.
+\newblock {\em Chinese Journal of Computers}, 39(4):643--656, 2016.
+
+\bibitem{rao2022cbim}
+K~Venkatakrishna Rao and C~Ravindranath Chowdary.
+\newblock {CBIM}: Community-based influence maximization in multilayer
+  networks.
+\newblock {\em Information Sciences}, 609:578--594, 2022.
+
+\bibitem{wang2019finding}
+Shuai Wang, Jing Liu, and Yaochu Jin.
+\newblock Finding influential nodes in multiplex networks using a memetic
+  algorithm.
+\newblock {\em IEEE Transactions on Cybernetics}, 51(2):900--912, 2019.
+
+\bibitem{czuba2025rank}
+Micha{\l} Czuba and Piotr Br{\'o}dka.
+\newblock Rank-refining seed selection methods for budget constrained influence
+  maximisation in multilayer networks under linear threshold model.
+\newblock {\em Social Network Analysis and Mining}, 15(1):46, 2025.
+
+\bibitem{zhang2025influence}
+Su-Su Zhang, Ming Xie, Chuang Liu, and Xiu-Xiu Zhan.
+\newblock Influence maximization in multilayer networks based on adaptive
+  coupling degree.
+\newblock {\em Chaos: An Interdisciplinary Journal of Nonlinear Science},
+  35(3), 2025.
+
+\bibitem{wang2025influence}
+Saiwei Wang, Wei Liu, Ling Chen, and Shijie Zong.
+\newblock Influence maximization based on discrete particle swarm optimization
+  on multilayer network.
+\newblock {\em Information Systems}, 127:102466, 2025.
+
+\bibitem{bharathi2007competitive}
+Shishir Bharathi, David Kempe, and Mahyar Salek.
+\newblock Competitive influence maximization in social networks.
+\newblock In {\em International workshop on web and internet economics}, pages
+  306--311. Springer, 2007.
+
+\bibitem{he2012influence}
+Xinran He, Guojie Song, Wei Chen, and Qingye Jiang.
+\newblock Influence blocking maximization in social networks under the
+  competitive linear threshold model.
+\newblock In {\em Proceedings of the 2012 siam international conference on data
+  mining}, pages 463--474. SIAM, 2012.
+
+\bibitem{bozorgi2017community}
+Arastoo Bozorgi, Saeed Samet, Johan Kwisthout, and Todd Wareham.
+\newblock Community-based influence maximization in social networks under a
+  competitive linear threshold model.
+\newblock {\em Knowledge-Based Systems}, 134:149--158, 2017.
+
+\bibitem{bagheri2024community}
+Esmaeil Bagheri and Reyhaneh~Sadat Mirtalaei.
+\newblock Community-based influence maximization in social networks under a
+  competitive linear threshold model considering positive and negative user
+  views.
+\newblock {\em International Journal of Modern Physics C}, 35(1):2450003, 2024.
+
+\bibitem{calio2018trust}
+Antonio Cali{\`o} and Andrea Tagarelli.
+\newblock Trust-based dynamic linear threshold models for non-competitive and
+  competitive influence propagation.
+\newblock In {\em 2018 17th IEEE international conference on trust, security
+  and privacy in computing and communications/12th IEEE international
+  conference on big data science and engineering (TrustCom/BigDataSE)}, pages
+  156--162. IEEE, 2018.
+
+\bibitem{deb2002fast}
+Kalyanmoy Deb, Amrit Pratap, Sameer Agarwal, and T.~Meyarivan.
+\newblock A fast and elitist multiobjective genetic algorithm: {NSGA-II}.
+\newblock {\em IEEE Transactions on Evolutionary Computation}, 6(2):182--197,
+  2002.
+
+\bibitem{zhang2007moea}
+Qingfu Zhang and Hui Li.
+\newblock {MOEA/D}: A multiobjective evolutionary algorithm based on
+  decomposition.
+\newblock {\em IEEE Transactions on Evolutionary Computation}, 11(6):712--731,
+  2007.
+
+\bibitem{zitzler1999multiobjective}
+Eckart Zitzler and Lothar Thiele.
+\newblock Multiobjective evolutionary algorithms: a comparative case study and
+  the strength {P}areto approach.
+\newblock {\em IEEE Transactions on Evolutionary Computation}, 3(4):257--271,
+  1999.
+
+\bibitem{bucur2020survey}
+Doina Bucur.
+\newblock Multi-objective evolutionary optimization for influence maximization
+  in social networks: A survey.
+\newblock {\em ACM Computing Surveys}, 53(6):1--33, 2020.
+
+\bibitem{bucur2017moeim}
+Doina Bucur, Giovanni Iacca, Andrea Marcelli, Giovanni Squillero, and Alberto
+  Tonda.
+\newblock Multi-objective evolutionary algorithms for influence maximization in
+  social networks.
+\newblock In {\em Applications of Evolutionary Computation}, pages 221--233.
+  Springer, 2017.
+
+\bibitem{bucur2018moeim}
+Doina Bucur, Giovanni Iacca, Andrea Marcelli, Giovanni Squillero, and Alberto
+  Tonda.
+\newblock Improving multi-objective evolutionary influence maximization in
+  social networks.
+\newblock In {\em Applications of Evolutionary Computation}, pages 117--124.
+  Springer, 2018.
+
+\bibitem{cunegatti2024moeim}
+Elia Cunegatti, Leonardo Custode, and Giovanni Iacca.
+\newblock Many-objective evolutionary influence maximization: Balancing spread,
+  budget, fairness, and time.
+\newblock In {\em Proceedings of the Genetic and Evolutionary Computation
+  Conference Companion}, pages 655--658. ACM, 2024.
+
+\bibitem{tang2023modde}
+Jx~Tang, L~Zhang, Pl~Lu, and Jm~Lan.
+\newblock Probing the influence maximization-cost minimization problem in
+  social networks by using a multi-objective discrete differential evolution
+  optimization.
+\newblock In {\em Proceedings of the 2023 4th International Conference on
+  Computing, Networks and Internet of Things}, pages 600--606. ACM, 2023.
+
+\bibitem{qian2020prnsga}
+Fulan Qian, Cunliang Zhu, Xi~Chen, Shu Zhao, and Yanping Zhang.
+\newblock {PRNSGA-II}: A novel approach for influence maximization and cost
+  minimization based on {NSGA-II}.
+\newblock In {\em 2020 IEEE International Conference on Knowledge Graph}, pages
+  396--403. IEEE, 2020.
+
+\bibitem{qu2025hypergraph}
+Xilong Qu, Wenbin Pei, Qianshi Wang, Yingchao Yang, Bing Xue, Mengjie Zhang,
+  and Qiang Zhang.
+\newblock Evolutionary hypergraph learning: A multiobjective influence
+  maximization approach considering seed selection costs.
+\newblock {\em IEEE Transactions on Evolutionary Computation},
+  30(5):1777--1790, 2026.
+
+\bibitem{lu2020multilayer}
+Qipeng Lu, Zhan Bu, and Yuyao Wang.
+\newblock A multiobjective evolutionary approach for influence maximization in
+  multilayer networks.
+\newblock In {\em Proceedings of the 2020 6th International Conference on
+  Computing and Artificial Intelligence}, pages 431--438. ACM, 2020.
+
+\bibitem{wang2022mfea}
+Shuai Wang and Xiaojun Tan.
+\newblock Determining seeds with robust influential ability from multi-layer
+  networks: A multi-factorial evolutionary approach.
+\newblock {\em Knowledge-Based Systems}, 246:108697, 2022.
+
+\bibitem{wang2025mfearcim}
+Shuai Wang and Yaochu Jin.
+\newblock {MFEA-RCIM}: A multifactorial evolutionary algorithm for determining
+  robust and influential seeds from competitive networks under structural
+  failures.
+\newblock {\em IEEE Transactions on Cybernetics}, 55(8):3624--3636, 2025.
+
+\bibitem{olivares2021multi}
+Rodrigo Olivares, Francisco Mu{\~n}oz, and Fabi{\'a}n Riquelme.
+\newblock A multi-objective linear threshold influence spread model solved by
+  swarm intelligence-based methods.
+\newblock {\em Knowledge-Based Systems}, 212:106623, 2021.
+
+\bibitem{mirjalili2014grey}
+Seyedali Mirjalili, Seyed~Mohammad Mirjalili, and Andrew Lewis.
+\newblock Grey wolf optimizer.
+\newblock {\em Advances in Engineering Software}, 69:46--61, 2014.
+
+\bibitem{mirjalili2016mogwo}
+Seyedali Mirjalili, Shahrzad Saremi, Seyed~Mohammad Mirjalili, and Leandro
+  dos~S. Coelho.
+\newblock Multi-objective grey wolf optimizer: A novel algorithm for
+  multi-criterion optimization.
+\newblock {\em Expert Systems with Applications}, 47:106--119, 2016.
+
+\bibitem{coello2004mopso}
+Carlos~A Coello~Coello, Gregorio~T Pulido, and Maximino~S Lechuga.
+\newblock Handling multiple objectives with particle swarm optimization.
+\newblock {\em IEEE Transactions on Evolutionary Computation}, 8(3):256--279,
+  2004.
+
+\bibitem{bean1994random}
+James~C. Bean.
+\newblock Genetic algorithms and random keys for sequencing and scheduling.
+\newblock {\em ORSA Journal on Computing}, 6(2):154--160, 1994.
+
+\bibitem{knowles2003archive}
+J.~Knowles and D.~Corne.
+\newblock Properties of an adaptive archiving algorithm for storing
+  nondominated vectors.
+\newblock {\em IEEE Transactions on Evolutionary Computation}, 7(2):100--116,
+  2003.
+
+\bibitem{coello2005immune}
+Carlos~A Coello~Coello and Nareli Cruz~Cort{\'e}s.
+\newblock Solving multiobjective optimization problems using an artificial
+  immune system.
+\newblock {\em Genetic Programming and Evolvable Machines}, 6(2):163--190,
+  2005.
+
+\bibitem{beume2007smsemoa}
+Nicola Beume, Boris Naujoks, and Michael Emmerich.
+\newblock {SMS-EMOA}: Multiobjective selection based on dominated hypervolume.
+\newblock {\em European Journal of Operational Research}, 181(3):1653--1669,
+  2007.
+
+\bibitem{emmerich2005emo}
+Michael Emmerich, Nicola Beume, and Boris Naujoks.
+\newblock An {EMO} algorithm using the hypervolume measure as selection
+  criterion.
+\newblock In {\em Evolutionary Multi-Criterion Optimization}, pages 62--76.
+  Springer, 2005.
+
+\bibitem{bader2011hype}
+Johannes Bader and Eckart Zitzler.
+\newblock {HypE}: An algorithm for fast hypervolume-based many-objective
+  optimization.
+\newblock {\em Evolutionary Computation}, 19(1):45--76, 2011.
+
+\bibitem{lusseau2003bottlenose}
+David Lusseau, Karsten Schneider, Oliver~J Boisseau, Patti Haase, Elisabeth
+  Slooten, and Steve~M Dawson.
+\newblock The bottlenose dolphin community of {Doubtful Sound} features a large
+  proportion of long-lasting associations.
+\newblock {\em Behavioral Ecology and Sociobiology}, 54(4):396--405, 2003.
+
+\bibitem{newman2006finding}
+M.~E.~J. Newman.
+\newblock Finding community structure in networks using the eigenvectors of
+  matrices.
+\newblock {\em Physical Review E}, 74(3):036104, 2006.
+
+\bibitem{rossi2015network}
+Ryan~A Rossi and Nesreen~K Ahmed.
+\newblock The network data repository with interactive graph analytics and
+  visualization.
+\newblock In {\em Proceedings of the Twenty-Ninth AAAI Conference on Artificial
+  Intelligence}, pages 4292--4293, 2015.
+
+\bibitem{watts1998collective}
+Duncan~J Watts and Steven~H Strogatz.
+\newblock Collective dynamics of `small-world' networks.
+\newblock {\em Nature}, 393(6684):440--442, 1998.
+
+\bibitem{erdos1960evolution}
+Paul Erd{\H{o}}s and Alfr{\'e}d R{\'e}nyi.
+\newblock On the evolution of random graphs.
+\newblock {\em Publications of the Mathematical Institute of the Hungarian
+  Academy of Sciences}, 5:17--61, 1960.
+
+\bibitem{barabasi1999emergence}
+Albert-L{\'a}szl{\'o} Barab{\'a}si and R{\'e}ka Albert.
+\newblock Emergence of scaling in random networks.
+\newblock {\em Science}, 286(5439):509--512, 1999.
+
+\bibitem{dedomenico2015muxviz}
+Manlio De~Domenico, Mason~A Porter, and Alex Arenas.
+\newblock {MuxViz}: a tool for multilayer analysis and visualization of
+  networks.
+\newblock {\em Journal of Complex Networks}, 3(2):159--176, 2015.
+
+\bibitem{coleman1966medical}
+James~S Coleman, Elihu Katz, and Herbert Menzel.
+\newblock {\em Medical Innovation: A Diffusion Study}.
+\newblock Bobbs-Merrill, Indianapolis, 1966.
+
+\bibitem{derrac2011practical}
+Joaqu{\'i}n Derrac, Salvador Garc{\'i}a, Daniel Molina, and Francisco Herrera.
+\newblock A practical tutorial on the use of nonparametric statistical tests as
+  a methodology for comparing evolutionary and swarm intelligence algorithms.
+\newblock {\em Swarm and Evolutionary Computation}, 1(1):3--18, 2011.
+
+\bibitem{holm1979simple}
+Sture Holm.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock {\em Scandinavian Journal of Statistics}, 6(2):65--70, 1979.
+
+\end{thebibliography}

@@ -1,0 +1,10 @@
+ 
+要开始，请键入 doc。
+有关产品信息，请访问 www.mathworks.com。
+ 
+Beta05 MO_IGWO_v4 evals=200 HV=0.19890 maxSp=21.587 meanSp=13.755 runtime=1.89 nan=0
+Beta22 MO_IGWO_v4 evals=200 HV=0.15631 maxSp=15.579 meanSp=10.101 runtime=1.19 nan=0
+Beta25 MO_IGWO_v4 evals=200 HV=0.27837 maxSp=39.080 meanSp=22.504 runtime=1.19 nan=0
+Beta52 MO_IGWO_v4 evals=200 HV=0.11515 maxSp=7.339 meanSp=6.478 runtime=1.02 nan=0
+Deg04 MO_IGWO_v4 evals=200 HV=0.13191 maxSp=9.807 meanSp=7.754 runtime=0.47 nan=0
+Deg08 MO_IGWO_v4 evals=200 HV=0.12551 maxSp=8.452 meanSp=7.121 runtime=0.43 nan=0

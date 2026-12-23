@@ -1,0 +1,156 @@
+=== STAGE 6: ANYTIME + BUDGET SENSITIVITY START: 2026-12-19 16:27:05 ===
+datasets=CKM_Peoria | budgets=500 | nRuns=1
+
+[S6] CKM_Peoria | B=500 (N=117, k=6, seedBase=20331218)
+  CKM_Peoria B=500 progress: run 1/1 (4/4 files), elapsed 5.9 s
+  done 4/4 in 5.9 s
+
+=== STAGE 6 COMPLETE in 6.0 s (0.1 min) ===
+=== STAGE 6: ANYTIME + BUDGET SENSITIVITY START: 2026-12-19 16:28:05 ===
+datasets=CKM_Peoria,Oryctolagus,CElegans,Plasmodium | budgets=[500 1000 2000 4000] | nRuns=30
+
+[S6] CKM_Peoria | B=500 (N=117, k=6, seedBase=20331218)
+  CKM_Peoria B=500 progress: run 5/30 (20/120 files), elapsed 22.5 s
+  CKM_Peoria B=500 progress: run 10/30 (40/120 files), elapsed 52.7 s
+  CKM_Peoria B=500 progress: run 15/30 (60/120 files), elapsed 79.5 s
+  CKM_Peoria B=500 progress: run 20/30 (80/120 files), elapsed 105.5 s
+  CKM_Peoria B=500 progress: run 25/30 (100/120 files), elapsed 131.5 s
+  CKM_Peoria B=500 progress: run 30/30 (120/120 files), elapsed 156.9 s
+  done 120/120 in 157.0 s
+
+[S6] CKM_Peoria | B=1000 (N=117, k=6, seedBase=20331218)
+  CKM_Peoria B=1000 progress: run 5/30 (20/120 files), elapsed 51.6 s
+  CKM_Peoria B=1000 progress: run 10/30 (40/120 files), elapsed 100.4 s
+  CKM_Peoria B=1000 progress: run 15/30 (60/120 files), elapsed 149.1 s
+  CKM_Peoria B=1000 progress: run 20/30 (80/120 files), elapsed 197.4 s
+  CKM_Peoria B=1000 progress: run 25/30 (100/120 files), elapsed 246.5 s
+  CKM_Peoria B=1000 progress: run 30/30 (120/120 files), elapsed 295.3 s
+  done 120/120 in 295.3 s
+
+[S6] CKM_Peoria | B=2000 (N=117, k=6, seedBase=20331218)
+  CKM_Peoria B=2000 progress: run 5/30 (20/120 files), elapsed 100.2 s
+  CKM_Peoria B=2000 progress: run 10/30 (40/120 files), elapsed 200.6 s
+  CKM_Peoria B=2000 progress: run 15/30 (60/120 files), elapsed 303.2 s
+  CKM_Peoria B=2000 progress: run 20/30 (80/120 files), elapsed 403.3 s
+  CKM_Peoria B=2000 progress: run 25/30 (100/120 files), elapsed 503.6 s
+  CKM_Peoria B=2000 progress: run 30/30 (120/120 files), elapsed 603.4 s
+  done 120/120 in 603.4 s
+
+[S6] CKM_Peoria | B=4000 (N=117, k=6, seedBase=20331218)
+  CKM_Peoria B=4000 progress: run 5/30 (20/120 files), elapsed 230.4 s
+  CKM_Peoria B=4000 progress: run 10/30 (40/120 files), elapsed 459.0 s
+  CKM_Peoria B=4000 progress: run 15/30 (60/120 files), elapsed 689.3 s
+  CKM_Peoria B=4000 progress: run 20/30 (80/120 files), elapsed 918.6 s
+  CKM_Peoria B=4000 progress: run 25/30 (100/120 files), elapsed 1152.4 s
+  CKM_Peoria B=4000 progress: run 30/30 (120/120 files), elapsed 1381.4 s
+  done 120/120 in 1381.4 s
+
+[S6] Oryctolagus | B=500 (N=144, k=7, seedBase=20331217)
+  Oryctolagus B=500 progress: run 5/30 (20/120 files), elapsed 17.7 s
+  Oryctolagus B=500 progress: run 10/30 (40/120 files), elapsed 35.4 s
+  Oryctolagus B=500 progress: run 15/30 (60/120 files), elapsed 53.1 s
+  Oryctolagus B=500 progress: run 20/30 (80/120 files), elapsed 70.7 s
+  Oryctolagus B=500 progress: run 25/30 (100/120 files), elapsed 88.3 s
+  Oryctolagus B=500 progress: run 30/30 (120/120 files), elapsed 106.3 s
+  done 120/120 in 106.3 s
+
+[S6] Oryctolagus | B=1000 (N=144, k=7, seedBase=20331217)
+  Oryctolagus B=1000 progress: run 5/30 (20/120 files), elapsed 37.4 s
+  Oryctolagus B=1000 progress: run 10/30 (40/120 files), elapsed 74.1 s
+  Oryctolagus B=1000 progress: run 15/30 (60/120 files), elapsed 110.3 s
+  Oryctolagus B=1000 progress: run 20/30 (80/120 files), elapsed 146.7 s
+  Oryctolagus B=1000 progress: run 25/30 (100/120 files), elapsed 183.0 s
+  Oryctolagus B=1000 progress: run 30/30 (120/120 files), elapsed 219.5 s
+  done 120/120 in 219.5 s
+
+[S6] Oryctolagus | B=2000 (N=144, k=7, seedBase=20331217)
+  Oryctolagus B=2000 progress: run 5/30 (20/120 files), elapsed 80.8 s
+  Oryctolagus B=2000 progress: run 10/30 (40/120 files), elapsed 161.4 s
+  Oryctolagus B=2000 progress: run 15/30 (60/120 files), elapsed 241.3 s
+  Oryctolagus B=2000 progress: run 20/30 (80/120 files), elapsed 323.2 s
+  Oryctolagus B=2000 progress: run 25/30 (100/120 files), elapsed 402.9 s
+  Oryctolagus B=2000 progress: run 30/30 (120/120 files), elapsed 482.7 s
+  done 120/120 in 482.7 s
+
+[S6] Oryctolagus | B=4000 (N=144, k=7, seedBase=20331217)
+  Oryctolagus B=4000 progress: run 5/30 (20/120 files), elapsed 194.4 s
+  Oryctolagus B=4000 progress: run 10/30 (40/120 files), elapsed 391.3 s
+  Oryctolagus B=4000 progress: run 15/30 (60/120 files), elapsed 584.6 s
+  Oryctolagus B=4000 progress: run 20/30 (80/120 files), elapsed 781.2 s
+  Oryctolagus B=4000 progress: run 25/30 (100/120 files), elapsed 976.1 s
+  Oryctolagus B=4000 progress: run 30/30 (120/120 files), elapsed 1170.3 s
+  done 120/120 in 1170.3 s
+
+[S6] CElegans | B=500 (N=279, k=14, seedBase=20341217)
+  CElegans B=500 progress: run 5/30 (20/120 files), elapsed 73.2 s
+  CElegans B=500 progress: run 10/30 (40/120 files), elapsed 145.0 s
+  CElegans B=500 progress: run 15/30 (60/120 files), elapsed 215.9 s
+  CElegans B=500 progress: run 20/30 (80/120 files), elapsed 287.4 s
+  CElegans B=500 progress: run 25/30 (100/120 files), elapsed 357.6 s
+  CElegans B=500 progress: run 30/30 (120/120 files), elapsed 427.7 s
+  done 120/120 in 427.7 s
+
+[S6] CElegans | B=1000 (N=279, k=14, seedBase=20341217)
+  CElegans B=1000 progress: run 5/30 (20/120 files), elapsed 133.1 s
+  CElegans B=1000 progress: run 10/30 (40/120 files), elapsed 262.8 s
+  CElegans B=1000 progress: run 15/30 (60/120 files), elapsed 393.7 s
+  CElegans B=1000 progress: run 20/30 (80/120 files), elapsed 524.7 s
+  CElegans B=1000 progress: run 25/30 (100/120 files), elapsed 655.1 s
+  CElegans B=1000 progress: run 30/30 (120/120 files), elapsed 784.5 s
+  done 120/120 in 784.5 s
+
+[S6] CElegans | B=2000 (N=279, k=14, seedBase=20341217)
+  CElegans B=2000 progress: run 5/30 (20/120 files), elapsed 250.4 s
+  CElegans B=2000 progress: run 10/30 (40/120 files), elapsed 504.0 s
+  CElegans B=2000 progress: run 15/30 (60/120 files), elapsed 753.4 s
+  CElegans B=2000 progress: run 20/30 (80/120 files), elapsed 1003.5 s
+  CElegans B=2000 progress: run 25/30 (100/120 files), elapsed 1253.3 s
+  CElegans B=2000 progress: run 30/30 (120/120 files), elapsed 1502.4 s
+  done 120/120 in 1502.4 s
+
+[S6] CElegans | B=4000 (N=279, k=14, seedBase=20341217)
+  CElegans B=4000 progress: run 5/30 (20/120 files), elapsed 507.8 s
+  CElegans B=4000 progress: run 10/30 (40/120 files), elapsed 1014.2 s
+  CElegans B=4000 progress: run 15/30 (60/120 files), elapsed 1522.7 s
+  CElegans B=4000 progress: run 20/30 (80/120 files), elapsed 2030.0 s
+  CElegans B=4000 progress: run 25/30 (100/120 files), elapsed 2536.7 s
+  CElegans B=4000 progress: run 30/30 (120/120 files), elapsed 3043.4 s
+  done 120/120 in 3043.4 s
+
+[S6] Plasmodium | B=500 (N=1203, k=60, seedBase=20351217)
+  Plasmodium B=500 progress: run 5/30 (20/120 files), elapsed 231.0 s
+  Plasmodium B=500 progress: run 10/30 (40/120 files), elapsed 461.3 s
+  Plasmodium B=500 progress: run 15/30 (60/120 files), elapsed 696.7 s
+  Plasmodium B=500 progress: run 20/30 (80/120 files), elapsed 932.4 s
+  Plasmodium B=500 progress: run 25/30 (100/120 files), elapsed 1168.0 s
+  Plasmodium B=500 progress: run 30/30 (120/120 files), elapsed 1400.9 s
+  done 120/120 in 1400.9 s
+
+[S6] Plasmodium | B=1000 (N=1203, k=60, seedBase=20351217)
+  Plasmodium B=1000 progress: run 5/30 (20/120 files), elapsed 410.2 s
+  Plasmodium B=1000 progress: run 10/30 (40/120 files), elapsed 822.0 s
+  Plasmodium B=1000 progress: run 15/30 (60/120 files), elapsed 1231.8 s
+  Plasmodium B=1000 progress: run 20/30 (80/120 files), elapsed 1641.7 s
+  Plasmodium B=1000 progress: run 25/30 (100/120 files), elapsed 2052.5 s
+  Plasmodium B=1000 progress: run 30/30 (120/120 files), elapsed 2462.7 s
+  done 120/120 in 2462.7 s
+
+[S6] Plasmodium | B=2000 (N=1203, k=60, seedBase=20351217)
+  Plasmodium B=2000 progress: run 5/30 (20/120 files), elapsed 734.6 s
+  Plasmodium B=2000 progress: run 10/30 (40/120 files), elapsed 1467.1 s
+  Plasmodium B=2000 progress: run 15/30 (60/120 files), elapsed 2195.2 s
+  Plasmodium B=2000 progress: run 20/30 (80/120 files), elapsed 2922.1 s
+  Plasmodium B=2000 progress: run 25/30 (100/120 files), elapsed 3643.1 s
+  Plasmodium B=2000 progress: run 30/30 (120/120 files), elapsed 4337.8 s
+  done 120/120 in 4337.8 s
+
+[S6] Plasmodium | B=4000 (N=1203, k=60, seedBase=20351217)
+  Plasmodium B=4000 progress: run 5/30 (20/120 files), elapsed 1293.8 s
+  Plasmodium B=4000 progress: run 10/30 (40/120 files), elapsed 2623.9 s
+  Plasmodium B=4000 progress: run 15/30 (60/120 files), elapsed 3916.5 s
+  Plasmodium B=4000 progress: run 20/30 (80/120 files), elapsed 5208.4 s
+  Plasmodium B=4000 progress: run 25/30 (100/120 files), elapsed 6516.4 s
+  Plasmodium B=4000 progress: run 30/30 (120/120 files), elapsed 7819.6 s
+  done 120/120 in 7819.6 s
+
+=== STAGE 6 COMPLETE in 26195.7 s (436.6 min) ===

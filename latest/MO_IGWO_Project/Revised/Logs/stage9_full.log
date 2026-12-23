@@ -1,0 +1,224 @@
+ 
+要开始，请键入 doc。
+有关产品信息，请访问 www.mathworks.com。
+ 
+=== STAGE 9: THRESHOLD SENSITIVITY START: 2026-12-20 00:52:42 ===
+datasets=CKM_Peoria,Oryctolagus,CElegans,Plasmodium | modes=Beta05,Beta22,Beta25,Beta52,Deg04,Deg08 | nRuns=30 | B=2000
+
+[S9] Beta05 | CKM_Peoria | B=2000 (N=117, k=6, seedBase=20331218, mean=0.5000, var=0.1250)
+  Beta05 CKM_Peoria progress: run 5/30 (20/120 files), elapsed 341.3 s
+  Beta05 CKM_Peoria progress: run 10/30 (40/120 files), elapsed 665.7 s
+  Beta05 CKM_Peoria progress: run 15/30 (60/120 files), elapsed 976.7 s
+  Beta05 CKM_Peoria progress: run 20/30 (80/120 files), elapsed 1284.9 s
+  Beta05 CKM_Peoria progress: run 25/30 (100/120 files), elapsed 1596.2 s
+  Beta05 CKM_Peoria progress: run 30/30 (120/120 files), elapsed 1903.4 s
+  done 120/120 in 1903.4 s
+
+[S9] Beta05 | Oryctolagus | B=2000 (N=144, k=7, seedBase=20331217, mean=0.5000, var=0.1250)
+  Beta05 Oryctolagus progress: run 5/30 (20/120 files), elapsed 324.4 s
+  Beta05 Oryctolagus progress: run 10/30 (40/120 files), elapsed 659.4 s
+  Beta05 Oryctolagus progress: run 15/30 (60/120 files), elapsed 982.3 s
+  Beta05 Oryctolagus progress: run 20/30 (80/120 files), elapsed 1301.1 s
+  Beta05 Oryctolagus progress: run 25/30 (100/120 files), elapsed 1618.7 s
+  Beta05 Oryctolagus progress: run 30/30 (120/120 files), elapsed 1941.6 s
+  done 120/120 in 1941.6 s
+
+[S9] Beta05 | CElegans | B=2000 (N=279, k=14, seedBase=20341217, mean=0.5000, var=0.1250)
+  Beta05 CElegans progress: run 5/30 (20/120 files), elapsed 769.1 s
+  Beta05 CElegans progress: run 10/30 (40/120 files), elapsed 1542.0 s
+  Beta05 CElegans progress: run 15/30 (60/120 files), elapsed 2314.7 s
+  Beta05 CElegans progress: run 20/30 (80/120 files), elapsed 3091.6 s
+  Beta05 CElegans progress: run 25/30 (100/120 files), elapsed 3869.7 s
+  Beta05 CElegans progress: run 30/30 (120/120 files), elapsed 4641.1 s
+  done 120/120 in 4641.1 s
+
+[S9] Beta05 | Plasmodium | B=2000 (N=1203, k=60, seedBase=20351217, mean=0.5000, var=0.1250)
+  Beta05 Plasmodium progress: run 5/30 (20/120 files), elapsed 3156.5 s
+  Beta05 Plasmodium progress: run 10/30 (40/120 files), elapsed 6312.6 s
+  Beta05 Plasmodium progress: run 15/30 (60/120 files), elapsed 9464.4 s
+  Beta05 Plasmodium progress: run 20/30 (80/120 files), elapsed 12617.8 s
+  Beta05 Plasmodium progress: run 25/30 (100/120 files), elapsed 15764.2 s
+  Beta05 Plasmodium progress: run 30/30 (120/120 files), elapsed 18937.9 s
+  done 120/120 in 18937.9 s
+
+[S9] Beta22 | CKM_Peoria | B=2000 (N=117, k=6, seedBase=20331218, mean=0.5000, var=0.0500)
+  Beta22 CKM_Peoria progress: run 5/30 (20/120 files), elapsed 221.9 s
+  Beta22 CKM_Peoria progress: run 10/30 (40/120 files), elapsed 452.0 s
+  Beta22 CKM_Peoria progress: run 15/30 (60/120 files), elapsed 672.9 s
+  Beta22 CKM_Peoria progress: run 20/30 (80/120 files), elapsed 898.2 s
+  Beta22 CKM_Peoria progress: run 25/30 (100/120 files), elapsed 1118.9 s
+  Beta22 CKM_Peoria progress: run 30/30 (120/120 files), elapsed 1343.6 s
+  done 120/120 in 1343.6 s
+
+[S9] Beta22 | Oryctolagus | B=2000 (N=144, k=7, seedBase=20331217, mean=0.5000, var=0.0500)
+  Beta22 Oryctolagus progress: run 5/30 (20/120 files), elapsed 226.3 s
+  Beta22 Oryctolagus progress: run 10/30 (40/120 files), elapsed 460.2 s
+  Beta22 Oryctolagus progress: run 15/30 (60/120 files), elapsed 687.1 s
+  Beta22 Oryctolagus progress: run 20/30 (80/120 files), elapsed 919.0 s
+  Beta22 Oryctolagus progress: run 25/30 (100/120 files), elapsed 1148.8 s
+  Beta22 Oryctolagus progress: run 30/30 (120/120 files), elapsed 1380.2 s
+  done 120/120 in 1380.2 s
+
+[S9] Beta22 | CElegans | B=2000 (N=279, k=14, seedBase=20341217, mean=0.5000, var=0.0500)
+  Beta22 CElegans progress: run 5/30 (20/120 files), elapsed 565.7 s
+  Beta22 CElegans progress: run 10/30 (40/120 files), elapsed 1138.1 s
+  Beta22 CElegans progress: run 15/30 (60/120 files), elapsed 1722.0 s
+  Beta22 CElegans progress: run 20/30 (80/120 files), elapsed 2308.7 s
+  Beta22 CElegans progress: run 25/30 (100/120 files), elapsed 2891.6 s
+  Beta22 CElegans progress: run 30/30 (120/120 files), elapsed 3474.4 s
+  done 120/120 in 3474.4 s
+
+[S9] Beta22 | Plasmodium | B=2000 (N=1203, k=60, seedBase=20351217, mean=0.5000, var=0.0500)
+  Beta22 Plasmodium progress: run 5/30 (20/120 files), elapsed 2227.3 s
+  Beta22 Plasmodium progress: run 10/30 (40/120 files), elapsed 4427.1 s
+  Beta22 Plasmodium progress: run 15/30 (60/120 files), elapsed 6618.6 s
+  Beta22 Plasmodium progress: run 20/30 (80/120 files), elapsed 8853.2 s
+  Beta22 Plasmodium progress: run 25/30 (100/120 files), elapsed 11128.0 s
+  Beta22 Plasmodium progress: run 30/30 (120/120 files), elapsed 13370.0 s
+  done 120/120 in 13370.0 s
+
+[S9] Beta25 | CKM_Peoria | B=2000 (N=117, k=6, seedBase=20331218, mean=0.2857, var=0.0255)
+  Beta25 CKM_Peoria progress: run 5/30 (20/120 files), elapsed 211.7 s
+  Beta25 CKM_Peoria progress: run 10/30 (40/120 files), elapsed 425.4 s
+  Beta25 CKM_Peoria progress: run 15/30 (60/120 files), elapsed 635.1 s
+  Beta25 CKM_Peoria progress: run 20/30 (80/120 files), elapsed 844.3 s
+  Beta25 CKM_Peoria progress: run 25/30 (100/120 files), elapsed 1053.4 s
+  Beta25 CKM_Peoria progress: run 30/30 (120/120 files), elapsed 1263.8 s
+  done 120/120 in 1263.8 s
+
+[S9] Beta25 | Oryctolagus | B=2000 (N=144, k=7, seedBase=20331217, mean=0.2857, var=0.0255)
+  Beta25 Oryctolagus progress: run 5/30 (20/120 files), elapsed 203.9 s
+  Beta25 Oryctolagus progress: run 10/30 (40/120 files), elapsed 407.9 s
+  Beta25 Oryctolagus progress: run 15/30 (60/120 files), elapsed 611.7 s
+  Beta25 Oryctolagus progress: run 20/30 (80/120 files), elapsed 816.1 s
+  Beta25 Oryctolagus progress: run 25/30 (100/120 files), elapsed 1021.2 s
+  Beta25 Oryctolagus progress: run 30/30 (120/120 files), elapsed 1224.6 s
+  done 120/120 in 1224.6 s
+
+[S9] Beta25 | CElegans | B=2000 (N=279, k=14, seedBase=20341217, mean=0.2857, var=0.0255)
+  Beta25 CElegans progress: run 5/30 (20/120 files), elapsed 487.8 s
+  Beta25 CElegans progress: run 10/30 (40/120 files), elapsed 981.8 s
+  Beta25 CElegans progress: run 15/30 (60/120 files), elapsed 1470.5 s
+  Beta25 CElegans progress: run 20/30 (80/120 files), elapsed 1956.1 s
+  Beta25 CElegans progress: run 25/30 (100/120 files), elapsed 2442.6 s
+  Beta25 CElegans progress: run 30/30 (120/120 files), elapsed 2932.7 s
+  done 120/120 in 2932.7 s
+
+[S9] Beta25 | Plasmodium | B=2000 (N=1203, k=60, seedBase=20351217, mean=0.2857, var=0.0255)
+  Beta25 Plasmodium progress: run 5/30 (20/120 files), elapsed 2054.5 s
+  Beta25 Plasmodium progress: run 10/30 (40/120 files), elapsed 4112.2 s
+  Beta25 Plasmodium progress: run 15/30 (60/120 files), elapsed 6166.3 s
+  Beta25 Plasmodium progress: run 20/30 (80/120 files), elapsed 8221.3 s
+  Beta25 Plasmodium progress: run 25/30 (100/120 files), elapsed 10274.6 s
+  Beta25 Plasmodium progress: run 30/30 (120/120 files), elapsed 12327.6 s
+  done 120/120 in 12327.6 s
+
+[S9] Beta52 | CKM_Peoria | B=2000 (N=117, k=6, seedBase=20331218, mean=0.7143, var=0.0255)
+  Beta52 CKM_Peoria progress: run 5/30 (20/120 files), elapsed 179.3 s
+  Beta52 CKM_Peoria progress: run 10/30 (40/120 files), elapsed 357.0 s
+  Beta52 CKM_Peoria progress: run 15/30 (60/120 files), elapsed 535.8 s
+  Beta52 CKM_Peoria progress: run 20/30 (80/120 files), elapsed 712.8 s
+  Beta52 CKM_Peoria progress: run 25/30 (100/120 files), elapsed 890.6 s
+  Beta52 CKM_Peoria progress: run 30/30 (120/120 files), elapsed 1068.4 s
+  done 120/120 in 1068.4 s
+
+[S9] Beta52 | Oryctolagus | B=2000 (N=144, k=7, seedBase=20331217, mean=0.7143, var=0.0255)
+  Beta52 Oryctolagus progress: run 5/30 (20/120 files), elapsed 204.8 s
+  Beta52 Oryctolagus progress: run 10/30 (40/120 files), elapsed 410.6 s
+  Beta52 Oryctolagus progress: run 15/30 (60/120 files), elapsed 616.2 s
+  Beta52 Oryctolagus progress: run 20/30 (80/120 files), elapsed 821.2 s
+  Beta52 Oryctolagus progress: run 25/30 (100/120 files), elapsed 1026.7 s
+  Beta52 Oryctolagus progress: run 30/30 (120/120 files), elapsed 1232.4 s
+  done 120/120 in 1232.4 s
+
+[S9] Beta52 | CElegans | B=2000 (N=279, k=14, seedBase=20341217, mean=0.7143, var=0.0255)
+  Beta52 CElegans progress: run 5/30 (20/120 files), elapsed 401.7 s
+  Beta52 CElegans progress: run 10/30 (40/120 files), elapsed 807.0 s
+  Beta52 CElegans progress: run 15/30 (60/120 files), elapsed 1207.6 s
+  Beta52 CElegans progress: run 20/30 (80/120 files), elapsed 1610.9 s
+  Beta52 CElegans progress: run 25/30 (100/120 files), elapsed 2015.1 s
+  Beta52 CElegans progress: run 30/30 (120/120 files), elapsed 2418.0 s
+  done 120/120 in 2418.0 s
+
+[S9] Beta52 | Plasmodium | B=2000 (N=1203, k=60, seedBase=20351217, mean=0.7143, var=0.0255)
+  Beta52 Plasmodium progress: run 5/30 (20/120 files), elapsed 1994.5 s
+  Beta52 Plasmodium progress: run 10/30 (40/120 files), elapsed 3983.7 s
+  Beta52 Plasmodium progress: run 15/30 (60/120 files), elapsed 5967.6 s
+  Beta52 Plasmodium progress: run 20/30 (80/120 files), elapsed 7945.6 s
+  Beta52 Plasmodium progress: run 25/30 (100/120 files), elapsed 9941.3 s
+  Beta52 Plasmodium progress: run 30/30 (120/120 files), elapsed 11934.3 s
+  done 120/120 in 11934.3 s
+
+[S9] Deg04 | CKM_Peoria | B=2000 (N=117, k=6, seedBase=20331218, mean=0.5321, var=0.0393)
+  Deg04 CKM_Peoria progress: run 5/30 (20/120 files), elapsed 83.0 s
+  Deg04 CKM_Peoria progress: run 10/30 (40/120 files), elapsed 165.7 s
+  Deg04 CKM_Peoria progress: run 15/30 (60/120 files), elapsed 248.8 s
+  Deg04 CKM_Peoria progress: run 20/30 (80/120 files), elapsed 331.5 s
+  Deg04 CKM_Peoria progress: run 25/30 (100/120 files), elapsed 414.4 s
+  Deg04 CKM_Peoria progress: run 30/30 (120/120 files), elapsed 493.7 s
+  done 120/120 in 493.7 s
+
+[S9] Deg04 | Oryctolagus | B=2000 (N=144, k=7, seedBase=20331217, mean=0.3750, var=0.0333)
+  Deg04 Oryctolagus progress: run 5/30 (20/120 files), elapsed 73.5 s
+  Deg04 Oryctolagus progress: run 10/30 (40/120 files), elapsed 147.1 s
+  Deg04 Oryctolagus progress: run 15/30 (60/120 files), elapsed 220.2 s
+  Deg04 Oryctolagus progress: run 20/30 (80/120 files), elapsed 293.6 s
+  Deg04 Oryctolagus progress: run 25/30 (100/120 files), elapsed 367.3 s
+  Deg04 Oryctolagus progress: run 30/30 (120/120 files), elapsed 440.9 s
+  done 120/120 in 440.9 s
+
+[S9] Deg04 | CElegans | B=2000 (N=279, k=14, seedBase=20341217, mean=0.3633, var=0.0330)
+  Deg04 CElegans progress: run 5/30 (20/120 files), elapsed 228.3 s
+  Deg04 CElegans progress: run 10/30 (40/120 files), elapsed 455.0 s
+  Deg04 CElegans progress: run 15/30 (60/120 files), elapsed 682.6 s
+  Deg04 CElegans progress: run 20/30 (80/120 files), elapsed 911.1 s
+  Deg04 CElegans progress: run 25/30 (100/120 files), elapsed 1139.3 s
+  Deg04 CElegans progress: run 30/30 (120/120 files), elapsed 1368.0 s
+  done 120/120 in 1368.0 s
+
+[S9] Deg04 | Plasmodium | B=2000 (N=1203, k=60, seedBase=20351217, mean=0.3157, var=0.0307)
+  Deg04 Plasmodium progress: run 5/30 (20/120 files), elapsed 748.0 s
+  Deg04 Plasmodium progress: run 10/30 (40/120 files), elapsed 1499.1 s
+  Deg04 Plasmodium progress: run 15/30 (60/120 files), elapsed 2305.5 s
+  Deg04 Plasmodium progress: run 20/30 (80/120 files), elapsed 3110.4 s
+  Deg04 Plasmodium progress: run 25/30 (100/120 files), elapsed 3913.7 s
+  Deg04 Plasmodium progress: run 30/30 (120/120 files), elapsed 4716.7 s
+  done 120/120 in 4716.7 s
+
+[S9] Deg08 | CKM_Peoria | B=2000 (N=117, k=6, seedBase=20331218, mean=0.5641, var=0.0403)
+  Deg08 CKM_Peoria progress: run 5/30 (20/120 files), elapsed 74.7 s
+  Deg08 CKM_Peoria progress: run 10/30 (40/120 files), elapsed 151.7 s
+  Deg08 CKM_Peoria progress: run 15/30 (60/120 files), elapsed 231.7 s
+  Deg08 CKM_Peoria progress: run 20/30 (80/120 files), elapsed 306.5 s
+  Deg08 CKM_Peoria progress: run 25/30 (100/120 files), elapsed 381.1 s
+  Deg08 CKM_Peoria progress: run 30/30 (120/120 files), elapsed 456.2 s
+  done 120/120 in 456.2 s
+
+[S9] Deg08 | Oryctolagus | B=2000 (N=144, k=7, seedBase=20331217, mean=0.2500, var=0.0166)
+  Deg08 Oryctolagus progress: run 5/30 (20/120 files), elapsed 72.1 s
+  Deg08 Oryctolagus progress: run 10/30 (40/120 files), elapsed 144.5 s
+  Deg08 Oryctolagus progress: run 15/30 (60/120 files), elapsed 224.0 s
+  Deg08 Oryctolagus progress: run 20/30 (80/120 files), elapsed 296.0 s
+  Deg08 Oryctolagus progress: run 25/30 (100/120 files), elapsed 368.6 s
+  Deg08 Oryctolagus progress: run 30/30 (120/120 files), elapsed 445.5 s
+  done 120/120 in 445.5 s
+
+[S9] Deg08 | CElegans | B=2000 (N=279, k=14, seedBase=20341217, mean=0.2265, var=0.0154)
+  Deg08 CElegans progress: run 5/30 (20/120 files), elapsed 203.1 s
+  Deg08 CElegans progress: run 10/30 (40/120 files), elapsed 408.8 s
+  Deg08 CElegans progress: run 15/30 (60/120 files), elapsed 607.9 s
+  Deg08 CElegans progress: run 20/30 (80/120 files), elapsed 814.2 s
+  Deg08 CElegans progress: run 25/30 (100/120 files), elapsed 1014.5 s
+  Deg08 CElegans progress: run 30/30 (120/120 files), elapsed 1221.4 s
+  done 120/120 in 1221.4 s
+
+[S9] Deg08 | Plasmodium | B=2000 (N=1203, k=60, seedBase=20351217, mean=0.1314, var=0.0063)
+  Deg08 Plasmodium progress: run 5/30 (20/120 files), elapsed 730.8 s
+  Deg08 Plasmodium progress: run 10/30 (40/120 files), elapsed 1462.9 s
+  Deg08 Plasmodium progress: run 15/30 (60/120 files), elapsed 2192.6 s
+  Deg08 Plasmodium progress: run 20/30 (80/120 files), elapsed 2927.0 s
+  Deg08 Plasmodium progress: run 25/30 (100/120 files), elapsed 3650.7 s
+  Deg08 Plasmodium progress: run 30/30 (120/120 files), elapsed 4385.3 s
+  done 120/120 in 4385.3 s
+
+=== STAGE 9 COMPLETE in 94924.2 s (1582.1 min) ===

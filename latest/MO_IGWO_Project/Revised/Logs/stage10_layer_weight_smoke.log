@@ -1,0 +1,21 @@
+ 
+要开始，请键入 doc。
+有关产品信息，请访问 www.mathworks.com。
+ 
+loader CSR check rp=1 ci=1 av=0
+=== STAGE 10: LAYER-WEIGHT SENSITIVITY START: 2026-12-21 10:40:58 ===
+datasets=CKM_Peoria | schemes=equal,invsqrt,sqrt | nRuns=1 | B=100
+
+[S10-LW] equal | CKM_Peoria | B=100 | edges=[242 154 147] | weights=[0.333333 0.333333 0.333333] | seedBase=20331218
+  equal CKM_Peoria progress: run 1/1 (4/4 files), elapsed 2.3 s
+  done 4/4 in 2.3 s
+
+[S10-LW] invsqrt | CKM_Peoria | B=100 | edges=[242 154 147] | weights=[0.282755 0.354452 0.362793] | seedBase=20331218
+  invsqrt CKM_Peoria progress: run 1/1 (4/4 files), elapsed 1.5 s
+  done 4/4 in 1.5 s
+
+[S10-LW] sqrt | CKM_Peoria | B=100 | edges=[242 154 147] | weights=[0.388032 0.309542 0.302426] | seedBase=20331218
+  sqrt CKM_Peoria progress: run 1/1 (4/4 files), elapsed 1.6 s
+  done 4/4 in 1.6 s
+
+=== STAGE 10 LAYER-WEIGHT SENSITIVITY COMPLETE in 5.6 s (0.1 min) ===

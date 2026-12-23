@@ -1,0 +1,28 @@
+=== STAGE 9: THRESHOLD SENSITIVITY START: 2026-12-20 00:49:12 ===
+datasets=CKM_Peoria | modes=Beta05,Beta22,Beta25,Beta52,Deg04,Deg08 | nRuns=1 | B=200
+
+[S9] Beta05 | CKM_Peoria | B=200 (N=117, k=6, seedBase=20331218, mean=0.5000, var=0.1250)
+  Beta05 CKM_Peoria progress: run 1/1 (4/4 files), elapsed 10.3 s
+  done 4/4 in 10.3 s
+
+[S9] Beta22 | CKM_Peoria | B=200 (N=117, k=6, seedBase=20331218, mean=0.5000, var=0.0500)
+  Beta22 CKM_Peoria progress: run 1/1 (4/4 files), elapsed 6.3 s
+  done 4/4 in 6.3 s
+
+[S9] Beta25 | CKM_Peoria | B=200 (N=117, k=6, seedBase=20331218, mean=0.2857, var=0.0255)
+  Beta25 CKM_Peoria progress: run 1/1 (4/4 files), elapsed 6.7 s
+  done 4/4 in 6.7 s
+
+[S9] Beta52 | CKM_Peoria | B=200 (N=117, k=6, seedBase=20331218, mean=0.7143, var=0.0255)
+  Beta52 CKM_Peoria progress: run 1/1 (4/4 files), elapsed 4.9 s
+  done 4/4 in 4.9 s
+
+[S9] Deg04 | CKM_Peoria | B=200 (N=117, k=6, seedBase=20331218, mean=0.5321, var=0.0393)
+  Deg04 CKM_Peoria progress: run 1/1 (4/4 files), elapsed 2.1 s
+  done 4/4 in 2.1 s
+
+[S9] Deg08 | CKM_Peoria | B=200 (N=117, k=6, seedBase=20331218, mean=0.5641, var=0.0403)
+  Deg08 CKM_Peoria progress: run 1/1 (4/4 files), elapsed 1.8 s
+  done 4/4 in 1.8 s
+
+=== STAGE 9 COMPLETE in 32.7 s (0.5 min) ===
