@@ -1,9 +1,9 @@
-# Competitive influence maximization on directed multi-layer networks using a multi-objective improved grey wolf optimizer
+# Competitive influence maximization on directed multiplex networks using a multi-objective improved grey wolf optimizer
 
 MATLAB/C++ implementation, processed datasets, experiment runners, result archives, and manuscript sources for:
 
 > **Lu Wang, Yufeng Wang, Chao Wang, and Zhengnan Zhang**  
-> *Competitive influence maximization on directed multi-layer networks using a multi-objective improved grey wolf optimizer*
+> *Competitive influence maximization on directed multiplex networks using a multi-objective improved grey wolf optimizer*
 
 ## Latest code, results, and manuscript
 

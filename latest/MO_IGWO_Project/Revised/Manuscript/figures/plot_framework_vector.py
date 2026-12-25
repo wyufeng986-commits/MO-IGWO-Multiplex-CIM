@@ -110,10 +110,10 @@ def node(cx, cy, r=0.85, fc="white", ec=NAVY_DARK, lw=0.9, z=6, label=None, lsiz
 
 
 # ==============================================================================
-# ROW 1: Inputs & adversarial setting  (y: 60.0 .. 79.0, h = 19.0 = 1.90 in)
+# ROW 1: Inputs and competition setting  (y: 60.0 .. 79.0, h = 19.0 = 1.90 in)
 # ==============================================================================
 rbox(0.5, 60.0, W - 1.0, 19.0, fc=NAVY_BG, ec=NAVY, lw=1.25, r=0.85, z=1)
-ax.text(W / 2, 77.2, "Inputs & adversarial setting", ha="center", va="center",
+ax.text(W / 2, 77.2, "Inputs and competition setting", ha="center", va="center",
         fontsize=12.0, fontweight="bold", color=NAVY_DARK, zorder=3)
 
 # 2x2 sub-boxes (each w = 29.0, gap = 1.2)
@@ -125,8 +125,8 @@ rbox(bxR, 67.2, bw, 8.4, fc="white", ec=NAVY, lw=0.9, r=0.6, z=2)
 rbox(bxL, 60.8, bw, 5.6, fc="white", ec=NAVY, lw=0.9, r=0.6, z=2)
 rbox(bxR, 60.8, bw, 5.6, fc="white", ec=NAVY, lw=0.9, r=0.6, z=2)
 
-# --- 1A. Multi-layer network (5 shared nodes, 3 distinct directed layers) ---
-ax.text(bxL + bw / 2, 74.2, "Multi-layer network", ha="center", va="center",
+# --- 1A. Multiplex network (5 shared nodes, 3 distinct directed layers) ---
+ax.text(bxL + bw / 2, 74.2, "Multiplex network", ha="center", va="center",
         fontsize=11.0, fontweight="bold", color=NAVY_DARK, zorder=3)
 
 y_layers = [71.95, 70.05, 68.15]
@@ -165,7 +165,7 @@ ax.text(38.2, 71.5, r"$S_P$", ha="left", va="center", fontsize=11.0, color=ORANG
 ax.text(41.2, 71.5, "to be selected", ha="left", va="center", fontsize=11.0, color=TEXT_DARK)
 node(36.0, 68.9, r=0.95, fc=RED, ec=RED_DARK, lw=0.9)
 ax.text(38.2, 68.9, r"$S_N$", ha="left", va="center", fontsize=11.0, color=RED, fontweight="bold")
-ax.text(41.2, 68.9, "fixed negative seed", ha="left", va="center", fontsize=11.0, color=TEXT_DARK)
+ax.text(41.2, 68.9, "fixed negative seeds", ha="left", va="center", fontsize=11.0, color=TEXT_DARK)
 
 # --- 1C. Budgets ---
 ax.text(bxL + bw / 2, 65.05, "Budgets & cost", ha="center", va="center",
@@ -411,7 +411,7 @@ ax.text(o2x + o2w / 2, 13.5, "Recommended seed", ha="center", va="center",
 rbox(o2x + 1.4, 6.2, o2w - 2.8, 4.4, fc=GREEN_CARD, ec=GREEN, lw=0.75, r=0.5, z=3)
 ax.text(o2x + o2w / 2, 8.4, "Best spread on\nthe archive", ha="center", va="center",
         fontsize=10.0, color=TEXT_DARK, linespacing=1.2)
-ax.text(o2x + o2w / 2, 3.8, "Nondominated", ha="center", va="center",
+ax.text(o2x + o2w / 2, 3.8, "Non-dominated", ha="center", va="center",
         fontsize=10.0, color=TEXT_DARK)
 
 # --- 4C. Stakeholder decision ---

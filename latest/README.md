@@ -2,7 +2,7 @@
 
 This archive contains the implementation, reference fronts, result archives, summary tables, and manuscript sources for
 
-> Competitive influence maximization on directed multi-layer networks using a multi-objective improved grey wolf optimizer
+> Competitive influence maximization on directed multiplex networks using a multi-objective improved grey wolf optimizer
 
 The code is distributed under the MIT license in `LICENSE`. Dataset files retain the licenses of their public sources, which are included where the source distribution provides them.
 
